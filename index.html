@@ -241,6 +241,14 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .lab-hint{padding:12px 14px;border-radius:13px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
 @media(max-width:660px){.practice-grid{grid-template-columns:1fr}.code-editor{min-height:220px;font-size:13px}}
 
+
+.lessonbox.question-enter{animation:lessonEnter .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lessonEnter{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.answers .answer{animation:answerEnter .28s ease both}
+.answers .answer:nth-child(2){animation-delay:.025s}.answers .answer:nth-child(3){animation-delay:.05s}.answers .answer:nth-child(4){animation-delay:.075s}
+@keyframes answerEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.lesson-actions .btn{transition:transform .17s,box-shadow .17s}.lesson-actions .btn:hover{transform:translateY(-2px)}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -662,7 +670,7 @@ function mathPack(section,stage){
  ];
  if(section===5)return [
   mc('What is the x-coordinate of ('+(-3-k)+', '+(5+k)+')?',[String(-3-k),String(3+k),String(5+k),String(-5-k)],0,'The first coordinate is x.'),
-  numeric('Find the gradient between (0, '+(2+k)+') and (3, '+(8+2*k)+').',(6+k)/3,'Gradient = change in y divided by change in x.'),
+  numeric('Find the gradient between (0, '+(2+k)+') and (3, '+(8+2*k)+'), to 2 decimal places.',(6+k)/3,'Gradient = change in y divided by change in x.'),
   numeric('For y = '+(3+k)+'x − 4, find y when x = 5.',(3+k)*5-4,'Substitute x = 5.'),
   mc('What is the y-intercept of y = '+(-2-k)+'x + '+(7+k)+'?',[String(-2-k),String(2+k),String(7+k),String(-7-k)],2,'The y-intercept is the constant term.'),
   mc('Find the midpoint of (2, 4) and (8, 10).',['(4, 6)','(5, 7)','(6, 8)','(10, 14)'],1,'Average the x-coordinates and the y-coordinates.'),
@@ -1155,7 +1163,7 @@ function unitMarkup(u,s){
   return '<button class="lesson-node '+cl+'" style="left:'+p[0]+';top:'+p[1]+'" '+(lock?'disabled':'onclick="showLessonPreview('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l])+' lesson '+(l+1)+'">'+
    '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l])+'</span></button>';
  }).join('');
- const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a'];
+ const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a','#2ba6a4','#d16e51','#7793d4','#88aa42','#b06ac7','#3995ac','#d18c3b','#597dba','#c35d66','#4f9b77','#8f73c9'];
  const title=u.title;
  return '<section class="unit" style="--unit-a:'+palette[s%5]+';--unit-b:'+palette[(s+1)%5]+'">'+
   '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+'</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit info"></button></div>'+
