@@ -1458,21 +1458,79 @@ h3{letter-spacing:-.75px;font-weight:950}
  .music-status{font-size:9px;margin-top:7px}
 }
 
+
+/* APP-FRAME POLISH — wider desktop canvas, hidden browser chrome, anchored utilities */
+html{scrollbar-width:none!important;overscroll-behavior-y:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+body{overflow-x:hidden;min-height:100vh;padding-bottom:125px}
+.top{position:sticky;top:0;z-index:40}
+.wrap{width:min(94vw,1480px)!important;max-width:1480px!important;margin:clamp(22px,3vw,44px) auto 150px!important}
+.pathhead{max-width:100%;gap:clamp(24px,5vw,90px)}
+.pathhead-copy{max-width:1000px}
+.pathhead-copy p{max-width:900px}
+.path-scene{width:min(100%,1320px)!important;max-width:1320px!important}
+.unit{overflow:visible}
+.unitbar{position:relative}
+.bottom{z-index:60;bottom:14px!important;width:min(650px,calc(100vw - 30px))!important;height:82px!important;border-radius:27px!important}
+.bottom button{font-size:23px!important}
+.bottom button span{font-size:11px!important}
+.music-dock{right:22px!important;left:auto!important;bottom:22px!important;z-index:75!important;width:300px!important;max-width:calc(100vw - 28px);padding:11px 13px!important;border-radius:20px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),padding .28s,transform .22s,box-shadow .22s}
+.music-dock-head{display:flex;align-items:center;gap:10px;min-width:0}
+.music-mini-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:12px;color:#eaffef;background:linear-gradient(145deg,#69e59a,#16834b);box-shadow:0 3px 0 #12623a;font-size:20px}
+.music-dock-head .music-row{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.music-dock-head .music-title{max-width:100%;font-size:12px}
+.music-dock-head .music-time{font-size:9px}
+.music-collapse{width:30px;height:30px;flex:0 0 30px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--deep);font-weight:1000;font-size:16px;transition:transform .2s,background .2s}
+.music-collapse:hover{transform:scale(1.08);background:color-mix(in srgb,var(--deep) 15%,var(--soft))}
+.music-details{display:grid;grid-template-rows:1fr;transition:opacity .2s,margin .25s;opacity:1}
+.music-dock.collapsed{width:250px!important;padding:9px 11px!important}
+.music-dock.collapsed .music-details{display:none}
+.music-dock.collapsed .music-mini-mark{width:31px;height:31px;flex-basis:31px}
+.music-dock.collapsed .music-collapse{transform:rotate(180deg)}
+.music-dock:not(.collapsed){box-shadow:0 20px 55px #0005,0 0 0 1px #ffffff0a}
+.music-seek{margin:10px 0 5px!important}
+.language-switch{left:22px!important;right:auto!important;bottom:22px!important;z-index:75!important;display:flex;align-items:center;gap:9px;padding:11px 14px!important;border-radius:17px!important;font-size:12px!important}
+.language-switch .language-option{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:9px}
+.language-switch .language-option.selected{background:var(--soft);color:var(--deep)}
+.language-flag{font-size:16px;line-height:1}
+.language-divider{opacity:.35}
+@media(min-width:900px){
+ .wrap{width:min(94vw,1480px)!important}
+ .path-scene{width:min(100%,1320px)!important}
+ .unit{margin:38px 0 54px!important}
+ .unitbar{padding:29px 36px!important;min-height:124px!important}
+ .path-scene .lesson-node{width:122px!important;height:122px!important;min-width:122px!important;min-height:122px!important}
+ .path-scene .lesson-node .node-icon{font-size:42px!important}
+ .path-scene .path-wire .under{stroke-width:29px}
+ .path-scene .path-wire .dots{stroke-width:9px;stroke-dasharray:1 23}
+}
+@media(max-width:760px){
+ body{padding-bottom:150px}
+ .wrap{width:calc(100% - 22px)!important;margin:18px auto 160px!important}
+ .bottom{bottom:8px!important;width:calc(100vw - 16px)!important;height:68px!important}
+ .music-dock,.music-dock.collapsed{right:10px!important;bottom:86px!important;width:min(250px,calc(100vw - 20px))!important}
+ .music-dock:not(.collapsed){bottom:86px!important;width:min(290px,calc(100vw - 20px))!important}
+ .language-switch{left:10px!important;bottom:86px!important;padding:7px 9px!important;font-size:10px!important}
+ .language-flag{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.music-dock,.music-details,.music-collapse{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
-<aside class="music-dock waiting" id="musicDock" aria-label="Background music">
- <div class="music-row"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-time" id="musicTime">0:00 / 1:00</div></div>
- <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
- <div class="music-controls">
-  <button id="musicPrev" type="button" aria-label="Play previous song" title="Previous song">|◀</button>
-  <button id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
-  <button id="musicNext" type="button" aria-label="Play next song" title="Next song">▶|</button>
+<aside class="music-dock waiting collapsed" id="musicDock" aria-label="Background music">
+ <div class="music-dock-head"><div class="music-mini-mark">♫</div><div class="music-row"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-time" id="musicTime">0:00 / 1:00</div></div><button class="music-collapse" id="musicCollapse" type="button" aria-label="Expand music player" title="Expand player" onclick="toggleMusicDock()">⌃</button></div>
+ <div class="music-details" id="musicDetails">
+  <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
+  <div class="music-controls">
+   <button id="musicPrev" type="button" aria-label="Play previous song" title="Previous song">|◀</button>
+   <button id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
+   <button id="musicNext" type="button" aria-label="Play next song" title="Next song">▶|</button>
+  </div>
+  <div class="music-status" id="musicStatus" aria-live="polite">Tap play to listen</div>
  </div>
- <div class="music-status" id="musicStatus" aria-live="polite">Tap play to listen</div>
 </aside>
-<button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-globe">◎</span><span class="language-option">EN</span><span class="language-divider">/</span><span class="language-option">ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
+<button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-option"><span class="language-flag">🇺🇸</span> EN</span><span class="language-divider">·</span><span class="language-option"><span class="language-flag">🇮🇩</span> ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
 const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!Array.isArray(state.skippedUnits))state.skippedUnits=[];if(!Array.isArray(state.checkpointUnlockedUnits))state.checkpointUnlockedUnits=[];if(!state.bestScores||typeof state.bestScores!=='object'||Array.isArray(state.bestScores))state.bestScores={};if(!['en','id'].includes(state.language))state.language='en';if(!state.hasStarted)page='welcome';
@@ -3305,6 +3363,7 @@ function musicPosition(){
  if(!localMusicContext)return musicOffset;
  return Math.min(musicDuration(musicIndex),Math.max(0,musicOffset+(musicPlaying?localMusicContext.currentTime-musicStartedAt:0)));
 }
+function toggleMusicDock(){const dock=$('#musicDock');if(!dock)return;const collapsed=dock.classList.toggle('collapsed');const button=$('#musicCollapse');if(button){button.textContent=collapsed?'⌃':'⌄';button.setAttribute('aria-label',collapsed?'Expand music player':'Collapse music player');button.title=collapsed?'Expand player':'Collapse player'}dock.setAttribute('aria-expanded',String(!collapsed))}
 function updateMusicDock(){
  const trackInfo=studyPlaylist[musicIndex],title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay');
  if(!trackInfo)return;
