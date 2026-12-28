@@ -1578,12 +1578,19 @@ function renderQuestion(){
  };
 }
 function completeLesson(items,failed){
- const id=doneId(track,unit,lesson);
- if(!failed&&!lessonDone(track,unit,lesson))state.done.push(id);
- const earned=failed?0:score*10+15;
- if(!failed){markDailyActivity();state.xp+=earned;state.gems+=5;playSound('complete');sayLine('aha','scilly')}
+ const wasReview=reviewMode,id=doneId(track,unit,lesson);
+ if(!wasReview&&!failed&&!lessonDone(track,unit,lesson))state.done.push(id);
+ const earned=failed?0:wasReview?score*8+10:score*10+15;
+ if(!failed){
+  markDailyActivity();state.xp+=earned;state.gems+=wasReview?2:5;
+  playSound(wasReview?'review':'complete');
+  sayRandom(wasReview?'lumi':randomPick(['jak','scilly','milo']),'correct');
+ }
  save();
- shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':'🏆')+'</div><div class="eyebrow">'+(failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this lesson.':'+'+earned+' XP · +5 gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="go(\'learn\')">Back to path</button><button class="btn alt" onclick="startLesson('+unit+','+lesson+')">Try again</button></div></div>');
+ const retryAction=wasReview?'startReview('+unit+')':'startLesson('+unit+','+lesson+')';
+ const backAction="reviewMode=false;reviewQueue=null;reviewSources=[];go('learn')";
+ shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':wasReview?'🪄':'🏆')+'</div><div class="eyebrow">'+(wasReview?'MEMORY REVIEW':failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':wasReview?'Memory strengthened!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this challenge.':'+'+earned+' XP · +'+(wasReview?2:5)+' gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="'+backAction+'">Back to path</button><button class="btn alt" onclick="'+retryAction+'">Try again</button></div></div>');
+ if(wasReview&&!failed){reviewMode=false;reviewQueue=null;reviewSources=[];}
 }
 function practice(){
  shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit a learning path or try a short hands-on programming exercise.</p><div class="practice-grid">'+
