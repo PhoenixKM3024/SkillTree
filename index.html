@@ -920,7 +920,7 @@ function olympiadPack(section,stage){
   mc('What is the remainder when '+(n+2)+'^'+(2*n+3)+' is divided by '+(n+3)+'?',[String(((n+2)**(2*n+3))%(n+3)+2),String(((n+2)**(2*n+3))%(n+3)+1),String(((n+2)**(2*n+3))%(n+3)),String(((n+2)**(2*n+3))%(n+3)-1)],2,'Reduce the base modulo the divisor, then use the repeating powers.','quick'),
   mc('How many positive divisors does p²q have when p and q are distinct primes?',['4','5','6','8'],2,'Its divisor count is (2 + 1)(1 + 1) = 6.','quick'),
   numeric('If gcd(a,b) = '+(n+2)+' and lcm(a,b) = '+((n+2)*10)+', what is ab?',(n+2)*(n+2)*10,'For positive integers, gcd(a,b) × lcm(a,b) = ab.','quick'),
-  mc('What is the units digit of 7^'+(20+n)+'?',['1','3','7','9'],([1,7,9,3][((20+n)%4)]),'The units digits of powers of 7 repeat 7, 9, 3, 1.','quick'),
+  mc('What is the units digit of 7^'+(20+n)+'?',['1','3','7','9'],['1','3','7','9'].indexOf(String([1,7,9,3][((20+n)%4)])),'The units digits of powers of 7 repeat 7, 9, 3, 1.','quick'),
   numeric('How many integers from 1 to '+(60+20*n)+' are divisible by 4 or 6?',Math.floor((60+20*n)/4)+Math.floor((60+20*n)/6)-Math.floor((60+20*n)/12),'Use inclusion-exclusion: count each set, then subtract the overlap.','quick'),
   mc('Which is the prime factorisation of '+(2**(n%3+2)*3**2)+'?',['2² × 3²','2³ × 3²','2⁴ × 3²','2 × 3³'],n%3,'The exponents record how many times each prime occurs.','quick'),
   numeric('If an integer leaves remainder '+(n+1)+' when divided by 7, what remainder does three times that integer leave?',(3*(n+1))%7,'Multiply the congruence by 3 and reduce modulo 7.','quick'),
@@ -1527,7 +1527,7 @@ function unitSubtitle(t,s){
 function learn(){
  const choices=subject==='math'?[['core','Core mathematics'],['olympiad','Olympiad mathematics']]:[['coding','Foundations'],['python','Python'],['javascript','JavaScript'],['c','C'],['mixed','Mixed']];
  if(!(bank[track]))track=subject==='math'?'core':'coding';
- const data=curriculumUnits(track),total=data.length*5,completed=completedCount(track,data);
+ const data=curriculumUnits(track),total=data.reduce((sum,u,s)=>sum+unitNodeCount(track,s),0),completed=completedCount(track,data);
  const title=subject==='math'?'Mathematics':'Programming';
  const pct=total?completed/total*100:0;
  shell('<div class="pathhead"><div class="pathhead-copy"><div class="eyebrow">YOUR LEARNING PATH</div><h1>'+title+'</h1><p class="muted">Follow the winding trail. Every glowing circle is a new lesson, and every star moves you forward.</p><div class="course-progress"><span style="width:'+pct+'%"></span></div><div class="course-progress-label">'+completed+' STARS EARNED</div></div><button class="btn alt subject-switch" onclick="changeSubject()">⇄ Switch subject</button></div>'+
