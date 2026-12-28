@@ -641,6 +641,202 @@ body{padding-bottom:154px}
  .chapter-skip-footer{align-items:flex-end}
 }
 
+
+/* Skilltree UI refresh: consistent surfaces, typography, controls and spacing */
+:root{
+ --bg:#f5f8f5;--panel:#fff;--ink:#263b2e;--muted:#718477;--line:#e1e9e2;
+ --deep:#269b59;--soft:#eaf7ed;--shadow:0 4px 0 #e1e9e2;
+ --ui-radius:22px;--ui-ease:cubic-bezier(.2,.8,.2,1);
+}
+body{background:radial-gradient(ellipse at 50% -15%,#e8f7eb 0,transparent 46%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.1px}
+body.dark{--bg:#101a14;--panel:#1a2920;--ink:#eff8f0;--muted:#a0b2a5;--line:#2d4033;--deep:#76d991;--soft:#213b2a;--shadow:0 4px 0 #0b140e;background:radial-gradient(ellipse at 50% -15%,#1a3927 0,transparent 48%),var(--bg)}
+button,input,select,textarea{font:inherit}
+button{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7acb96;outline-offset:3px}
+.top{height:70px;background:color-mix(in srgb,var(--panel) 91%,transparent);border-bottom:1px solid var(--line);box-shadow:0 3px 20px #163d2410}
+.brand{font-weight:1000;letter-spacing:-1px}
+.mark{border-radius:14px;box-shadow:0 4px 0 #258d50,0 7px 14px #23965322}
+.stats{gap:7px}
+.pill,.iconbtn{border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 2px 0 color-mix(in srgb,var(--line) 78%,transparent);transition:transform .16s,border-color .16s,background .16s}
+.pill{font-size:12px}
+.iconbtn:hover,.pill:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--deep) 38%,var(--line))}
+.wrap{width:min(calc(100% - 36px),1000px);margin:28px auto 45px}
+h1{font-weight:1000;letter-spacing:-1.9px}h2,h3{font-weight:950;letter-spacing:-.75px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--deep)}
+.muted{color:var(--muted)}
+.btn,.tab,.text-link,.world-sub-link,.iconbtn,.unit-emblem{font-weight:900}
+.btn{min-height:45px;border-radius:14px;padding:11px 18px;box-shadow:0 4px 0 #279653,0 8px 18px #39b8641d;transition:transform .18s var(--ui-ease),box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #279653,0 12px 22px #39b8642a}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #279653}
+.btn.alt{box-shadow:0 3px 0 var(--line);border:1px solid var(--line)}
+.btn.alt:hover{box-shadow:0 5px 0 var(--line),0 10px 18px #142d1c12}
+.card,.practice-card{border-radius:var(--ui-radius);background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 0 var(--line),0 12px 28px #173b2310;transition:transform .2s var(--ui-ease),box-shadow .2s,border-color .2s}
+.card:hover,.practice-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--deep) 20%,var(--line));box-shadow:0 6px 0 var(--line),0 17px 32px #173b2318}
+.dark .card:hover,.dark .practice-card:hover{box-shadow:0 6px 0 #0b140e,0 17px 32px #0005}
+.subjecticon,.practice-card .subjecticon{border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--deep) 12%,var(--panel)),var(--soft));box-shadow:inset 0 1px 0 #ffffff80}
+.grid,.practice-grid{gap:17px}
+.home-wrap{max-width:960px}
+.home-hero{border-radius:30px;border:1px solid #cfe8d5;box-shadow:0 6px 0 #d4e8d8,0 16px 36px #1d613218;padding:clamp(23px,4vw,36px)}
+.dark .home-hero{border-color:#31543c;box-shadow:0 6px 0 #0b160e,0 16px 36px #0004}
+.home-hero h1{line-height:1.08}
+.home-hero-actions .btn{min-height:46px}
+.home-active-track{border:1px solid #ffffffb5;box-shadow:0 4px 12px #234a2d10}
+.dark .home-active-track{border-color:#ffffff18}
+.home-stats{gap:13px;margin:24px 0 34px}
+.home-stat{border-radius:18px;padding:14px 15px;box-shadow:0 3px 0 var(--line),0 7px 18px #183d2410;transition:transform .18s var(--ui-ease),box-shadow .18s}
+.home-stat:hover{transform:translateY(-3px);box-shadow:0 5px 0 var(--line),0 12px 22px #183d2418}
+.home-stat>span{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--soft)}
+.home-stat b{font-size:23px;letter-spacing:-.8px}
+.home-section-head{margin-bottom:16px}
+.home-section-head h2{line-height:1.15}
+.home-worlds{gap:17px}
+.world-card{border-radius:23px;box-shadow:0 4px 0 var(--line),0 10px 22px #183d240d;transition:transform .2s var(--ui-ease),box-shadow .2s,border-color .2s}
+.world-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--deep) 26%,var(--line));box-shadow:0 7px 0 var(--line),0 17px 29px #183d2418}
+.world-art{min-width:0}
+.world-content{padding:20px}
+.world-content h3{letter-spacing:-.7px}
+.world-content p{line-height:1.5}
+.home-tip{border-radius:19px;box-shadow:0 3px 0 var(--line);transition:transform .18s,box-shadow .18s}
+.home-tip:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--line),0 12px 22px #183d2415}
+.pathhead{align-items:center;margin-bottom:16px}
+.pathhead h1{margin-bottom:7px}
+.pathhead-copy{max-width:650px}
+.course-progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:17px 0 6px}
+.course-progress span{border-radius:99px;background:linear-gradient(90deg,#50c879,#9be6ad)}
+.tabs{gap:9px;margin:20px 0}
+.tab{min-height:40px;border-radius:13px;padding:9px 15px;background:var(--panel);transition:transform .16s,border-color .16s,background .16s,color .16s}
+.tab:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--deep) 45%,var(--line))}
+.tab.active{background:var(--soft);color:var(--deep);border-color:color-mix(in srgb,var(--deep) 40%,var(--line));box-shadow:inset 0 1px 0 #ffffffa0}
+.unit{margin:20px 0 27px;border-radius:25px;border:1px solid var(--line);background:var(--panel);overflow:hidden;box-shadow:0 4px 0 var(--line),0 12px 30px #173b230e}
+.unit-current{border-color:color-mix(in srgb,var(--deep) 30%,var(--line))}
+.unit-upcoming{border-color:color-mix(in srgb,var(--unit-a) 26%,var(--line))}
+.unitbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;background:linear-gradient(112deg,color-mix(in srgb,var(--unit-a) 14%,var(--panel)),color-mix(in srgb,var(--unit-b) 9%,var(--panel)) 75%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--unit-a) 17%,var(--line))}
+.unitbar-copy{min-width:0;flex:1}
+.unitbar-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.unitbar .eyebrow{color:var(--deep);font-size:10px;letter-spacing:1.25px}
+.unitbar h3{font-size:clamp(18px,2.5vw,23px);line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.7px}
+.unitbar p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5;max-width:560px;opacity:1}
+.unit-status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:9px;font-weight:1000;letter-spacing:.7px;white-space:nowrap}
+.unit-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.unit-status.current{color:#239753;background:#eaf8ee;border-color:#d1ecd9}
+.unit-status.upcoming{color:#9a6815;background:#fff7df;border-color:#f1e2b8}
+.unit-status.cleared,.unit-status.skipped{color:#218451;background:#e8f7ee;border-color:#cdebd7}
+.unit-status.locked{color:var(--muted)}
+.dark .unit-status.current{background:#193d29;color:#9ce7b3;border-color:#315c40}
+.dark .unit-status.upcoming{background:#40351d;color:#f2d28a;border-color:#675229}
+.dark .unit-status.cleared,.dark .unit-status.skipped{background:#193d29;color:#9ce7b3;border-color:#315c40}
+.unit-emblem{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(145deg,var(--panel),var(--soft));border:1px solid color-mix(in srgb,var(--unit-a) 30%,var(--line));color:var(--deep);box-shadow:0 4px 0 color-mix(in srgb,var(--unit-a) 22%,var(--line)),0 8px 17px #172c1713,inset 0 2px 0 #ffffff9b;transition:transform .18s,box-shadow .18s}
+.unit-emblem:hover{transform:translateY(-2px) rotate(-4deg);box-shadow:0 6px 0 color-mix(in srgb,var(--unit-a) 22%,var(--line)),0 11px 18px #172c1718}
+.chapter-checkpoint{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:13px;margin:15px 17px 0;padding:14px 15px;border:1px solid color-mix(in srgb,var(--unit-a) 32%,var(--line));border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--unit-a) 12%,var(--panel)),color-mix(in srgb,var(--unit-b) 8%,var(--panel)));box-shadow:0 3px 0 color-mix(in srgb,var(--unit-a) 16%,var(--line)),inset 0 1px 0 #ffffff72}
+.chapter-checkpoint-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#fff,#e9f4ea);font-size:23px;box-shadow:0 3px 0 #d6e6d8,0 7px 14px #173b2315}
+.chapter-checkpoint-copy{min-width:0}
+.chapter-checkpoint-kicker{font-size:9px;font-weight:1000;letter-spacing:1.2px;color:var(--deep);margin-bottom:3px}
+.chapter-checkpoint-copy strong{display:block;font-size:13px;line-height:1.3;color:var(--ink)}
+.chapter-checkpoint-copy p{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+.chapter-checkpoint-copy p b{color:var(--ink)}
+.chapter-checkpoint-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:0 15px;border:0;border-radius:13px;background:linear-gradient(145deg,#83e2a0,#45c675);color:#124329;font-size:12px;font-weight:1000;white-space:nowrap;box-shadow:0 4px 0 #269653,0 8px 16px #35b76627;transition:transform .17s,box-shadow .17s,filter .17s}
+.chapter-checkpoint-button span{font-size:16px;transition:transform .17s}
+.chapter-checkpoint-button:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 6px 0 #269653,0 12px 20px #35b76635}
+.chapter-checkpoint-button:hover span{transform:translateX(3px)}
+.chapter-checkpoint-button:active{transform:translateY(2px);box-shadow:0 1px 0 #269653}
+.path-scene{border-radius:0 0 24px 24px}
+.lessonbox{border-radius:25px;border:1px solid var(--line);padding:clamp(18px,3vw,26px);background:var(--panel);box-shadow:0 5px 0 var(--line),0 14px 32px #183d2410}
+.question{font-size:clamp(20px,3vw,25px);line-height:1.4;letter-spacing:-.55px}
+.answers{gap:11px}
+.answer{min-height:52px;border-width:1.5px;border-radius:15px;padding:14px 16px;line-height:1.4}
+.answer:hover:not(:disabled){transform:translateY(-1px)}
+.answer.correct{background:#e8f8ed;color:#1d6d3c}
+.answer.wrong{background:#fff0ee;color:#9b4a42}
+.dark .answer.correct{background:#193e2a;color:#a9efbd}
+.dark .answer.wrong{background:#472a2a;color:#ffd0cb}
+.character-feedback{border-radius:17px}
+#feedback{line-height:1.5}
+.lesson-actions{margin-top:17px}
+.bottom{height:72px;width:min(570px,calc(100vw - 22px));bottom:10px;padding:6px;border-radius:23px;border:1px solid color-mix(in srgb,var(--line) 90%,#fff);background:color-mix(in srgb,var(--panel) 91%,transparent);box-shadow:0 13px 34px #10281926,0 3px 8px #10281912;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.bottom button{border-radius:16px;transition:background .18s,color .18s,transform .18s}
+.bottom button:hover{transform:translateY(-2px);background:var(--soft);color:var(--deep)}
+.bottom button.active{background:var(--soft);color:var(--deep);box-shadow:inset 0 1px 0 #ffffffa6}
+.profile-row{padding:16px 2px}
+.profile-row .btn{min-height:40px}
+.modalbox{border-radius:25px;padding:clamp(20px,4vw,29px);box-shadow:0 26px 75px #0005,0 5px 0 var(--line)}
+.music-dock{border:1px solid var(--line);box-shadow:0 12px 32px #10281926}
+.chapter-skip-overlay{display:none!important}
+.chapter-skip-card{display:none!important}
+/* New checkpoint dialog */
+.chapter-check-overlay{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;overflow-y:auto;padding:20px 15px calc(25px + env(safe-area-inset-bottom));background:#06130ddd;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);animation:previewFadeIn .16s ease-out both}
+.chapter-check-dialog{box-sizing:border-box;width:min(560px,100%);max-height:calc(100dvh - 48px);overflow:auto;padding:clamp(18px,3vw,25px);border:1px solid color-mix(in srgb,var(--deep) 20%,var(--line));border-radius:25px;background:linear-gradient(150deg,var(--panel),color-mix(in srgb,var(--soft) 52%,var(--panel)));box-shadow:0 28px 85px #0008,0 6px 0 var(--line),inset 0 1px 0 #ffffff70;animation:previewCardIn .22s var(--ui-ease) both}
+.chapter-check-top{display:flex;align-items:center;justify-content:space-between;gap:13px}
+.chapter-check-top h2{font-size:clamp(22px,4vw,27px);margin:4px 0 0;letter-spacing:-.9px}
+.chapter-check-close{width:39px;height:39px;flex:0 0 39px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);font-size:25px;cursor:pointer}
+.chapter-check-context{display:flex;align-items:center;gap:11px;margin:17px 0;padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:var(--soft)}
+.chapter-check-context>span{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--panel);font-size:20px;box-shadow:0 3px 0 var(--line)}
+.chapter-check-context div{display:grid;gap:3px;min-width:0}
+.chapter-check-context small{font-size:9px;font-weight:1000;letter-spacing:1px;color:var(--muted)}
+.chapter-check-context b{font-size:13px;color:var(--ink);line-height:1.35}
+.chapter-check-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;color:var(--muted);font-size:10px;font-weight:1000;letter-spacing:.7px}
+.chapter-check-progress b{color:var(--deep)}
+.chapter-check-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.chapter-check-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4cc878,#9ae8ae);transition:width .22s}
+.chapter-check-question{margin:21px 0 15px;font-size:clamp(18px,3.8vw,23px);font-weight:1000;line-height:1.38;letter-spacing:-.45px}
+.chapter-check-answers{display:grid;gap:9px}
+.chapter-check-choice{width:100%;min-height:53px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 13px;border:1.5px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:800;line-height:1.4;cursor:pointer;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
+.chapter-check-choice>span{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:var(--soft);color:var(--deep);font-size:11px;font-weight:1000}
+.chapter-check-choice:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--deep) 55%,var(--line));box-shadow:0 4px 10px #173b2310}
+.chapter-check-choice.selected{border-color:var(--deep);background:var(--soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--deep) 13%,transparent)}
+.chapter-check-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.chapter-check-footer>span{font-size:10px;color:var(--muted);font-weight:900}
+.chapter-check-next{min-height:44px;padding-inline:17px}
+.chapter-check-next:disabled{opacity:.45;filter:grayscale(.35);cursor:not-allowed;transform:none;box-shadow:0 2px 0 #279653}
+.chapter-check-result{text-align:center;padding-top:29px}
+.chapter-check-result-icon{font-size:56px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 8px 12px #173b2325)}
+.chapter-check-result h2{font-size:27px;margin:5px 0 8px}
+.chapter-check-score{font-size:55px;line-height:1.1;font-weight:1000;letter-spacing:-2px;color:var(--deep);margin:16px 0}
+.chapter-check-score span{font-size:22px;color:var(--muted);letter-spacing:0}
+.chapter-check-result>p{max-width:420px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.6}
+.chapter-check-result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chapter-check-review{margin:17px 0 0;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.chapter-check-review summary{padding:12px 14px;font-size:12px;font-weight:950;cursor:pointer;color:var(--deep)}
+.chapter-check-missed{padding:12px 14px;border-top:1px solid var(--line)}
+.chapter-check-missed b{display:block;font-size:12px;line-height:1.45}
+.chapter-check-missed p{margin:6px 0 3px;font-size:11px;color:var(--deep);font-weight:900}
+.chapter-check-missed small{font-size:11px;line-height:1.5;color:var(--muted)}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 22px);margin:17px auto 36px}
+ .home-hero{grid-template-columns:minmax(0,1fr) 110px;gap:8px;padding:21px 18px}
+ .home-hero-character{width:112px!important;height:128px!important}
+ .home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:17px 0 26px}
+ .home-stat{padding:11px 12px;gap:8px}
+ .home-stat small{font-size:8px}
+ .home-worlds{grid-template-columns:1fr}
+ .world-card{grid-template-columns:88px minmax(0,1fr)}
+ .world-content{padding:15px}
+ .home-bottom-grid{grid-template-columns:1fr}
+ .unitbar{padding:16px 15px}
+ .unitbar-meta{gap:7px}
+ .unitbar .eyebrow{font-size:9px}
+ .unitbar h3{font-size:18px}
+ .unitbar p{font-size:11px}
+ .unit-emblem{width:42px;height:42px;flex-basis:42px}
+ .chapter-checkpoint{grid-template-columns:40px minmax(0,1fr);gap:10px;margin:12px 10px 0;padding:11px}
+ .chapter-checkpoint-icon{width:40px;height:40px;font-size:20px}
+ .chapter-checkpoint-copy strong{font-size:12px}
+ .chapter-checkpoint-copy p{font-size:10px}
+ .chapter-checkpoint-button{grid-column:1/-1;width:100%;min-height:41px}
+ .chapter-check-dialog{border-radius:21px}
+ .chapter-check-footer{align-items:flex-end}
+ .bottom{height:66px}
+}
+@media(max-width:390px){
+ .home-hero{grid-template-columns:minmax(0,1fr) 82px;padding:18px 15px}
+ .home-hero-character{width:88px!important;height:112px!important}
+ .home-hero-actions .btn{font-size:11px;padding:10px 12px}
+ .unit-status{font-size:8px;padding:4px 6px}
+ .chapter-check-context{margin:13px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -1432,10 +1628,15 @@ function stableHash(value){
 function unitNodeCount(t,s){return 10+(stableHash(t+'::unit::'+s)%3)}
 function lessonDone(t,s,l){return state.done.includes(doneId(t,s,l))||(l===0&&state.done.includes(t+'-'+s))}
 function sectionDone(t,s){for(let l=0;l<unitNodeCount(t,s);l++)if(!lessonDone(t,s,l))return false;return true}
+function unitWasSkipped(t,s){return Array.isArray(state.skippedUnits)&&state.skippedUnits.includes(t+'-'+s)}
+function activeUnitIndex(t,data){
+ for(let s=0;s<data.length;s++)if(!sectionDone(t,s)&&!unitWasSkipped(t,s))return s;
+ return data.length;
+}
 function unlocked(t,s,l){
  if(l>0)return lessonDone(t,s,l-1);
- if(Array.isArray(state.skippedUnits)&&state.skippedUnits.includes(t+'-'+s))return true;
- for(let p=0;p<s;p++)if(!sectionDone(t,p))return false;
+ if(unitWasSkipped(t,s))return true;
+ for(let p=0;p<s;p++)if(!sectionDone(t,p)&&!unitWasSkipped(t,p))return false;
  return true;
 }
 function completedCount(t,data){
@@ -2157,6 +2358,9 @@ function reviewNodeMarkup(s,threshold,index,points,height){
 
 function unitMarkup(u,s){
  const count=unitNodeCount(track,s),done=Array.from({length:count},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
+ const data=curriculumUnits(track),active=activeUnitIndex(track,data);
+ const cleared=sectionDone(track,s),skipped=unitWasSkipped(track,s),isCurrent=s===active;
+ const isUpcoming=s===active+1&&s>0&&s<data.length&&!unlocked(track,s,0)&&!cleared&&!skipped;
  const layout=buildPathPoints(track,s,count),points=layout.points,height=layout.height;
  const icons=['✦','▤','⚙','★','♛','✧','⌘','◈','✺','✦','⚡','✹'];
  const nodes=points.map((p,l)=>{
@@ -2168,8 +2372,13 @@ function unitMarkup(u,s){
  const theme=palette[s%palette.length],next=palette[(s+1)%palette.length];
  const chests=chestThresholds(count).map((threshold,index)=>chestMarkup(s,threshold,index,points,height)).join('');
  const reviews=[4,8].filter(n=>n<count).map((n,i)=>reviewNodeMarkup(s,n,i,points,height)).join('');
- return '<section class="unit" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
-  '<div class="unitbar"><div class="unitbar-copy"><div class="eyebrow">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+done+' / '+count+' '+tr('STARS','BINTANG')+'</div><h3>'+localUnitTitle(u.title)+'</h3><p>'+ (state.language==='id'?tr('Build knowledge step by step.','Bangun pemahaman selangkah demi selangkah.'):unitSubtitle(track,s))+'</p></div><div class="unitbar-actions">'+(s+1<curriculumUnits(track).length&&!unlocked(track,s+1,0)?'<button class="chapter-jump" onclick="showChapterSkip('+s+')"><span>✦</span> '+tr('Jump ahead','Lompat bab')+' <b>→</b></button>':'')+'<button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="'+tr('Unit guidebook','Panduan unit')+'">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div></div>'+
+ const status=cleared?tr('CHAPTER CLEARED','BAB SELESAI'):skipped?tr('CHECKPOINT PASSED','TES LULUS'):isCurrent?tr('IN PROGRESS','SEDANG DIPELAJARI'):isUpcoming?tr('UP NEXT','BERIKUTNYA'):tr('LOCKED','TERKUNCI');
+ const statusClass=cleared?'cleared':skipped?'skipped':isCurrent?'current':isUpcoming?'upcoming':'locked';
+ const checkpoint=isUpcoming?
+  '<div class="chapter-checkpoint"><div class="chapter-checkpoint-icon">📘</div><div class="chapter-checkpoint-copy"><div class="chapter-checkpoint-kicker">'+tr('CHAPTER CHECKPOINT','TES AKHIR BAB')+' · '+tr('UNIT','BAB')+' '+s+'</div><strong>'+tr('Already know the previous chapter?','Sudah menguasai bab sebelumnya?')+'</strong><p>'+tr('Take a 10-question summary test on','Kerjakan tes rangkuman 10 soal dari')+' <b>'+chapterSkipText(localUnitTitle(data[s-1].title))+'</b>. '+tr('Score 8/10 to unlock this chapter.','Raih nilai 8/10 untuk membuka bab ini.')+'</p></div><button class="chapter-checkpoint-button" onclick="showChapterSkip('+s+')">'+tr('Take test','Mulai tes')+' <span>→</span></button></div>':'';
+ return '<section class="unit '+(isCurrent?'unit-current':'')+' '+(isUpcoming?'unit-upcoming':'')+'" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
+  '<div class="unitbar"><div class="unitbar-copy"><div class="unitbar-meta"><span class="eyebrow">'+tr('UNIT','BAB')+' '+(s+1)+' · '+done+' / '+count+' '+tr('STARS','BINTANG')+'</span><span class="unit-status '+statusClass+'">'+status+'</span></div><h3>'+localUnitTitle(u.title)+'</h3><p>'+ (state.language==='id'?tr('Build knowledge step by step.','Bangun pemahaman selangkah demi selangkah.'):unitSubtitle(track,s))+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="'+tr('Unit guidebook','Panduan unit')+'">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
+  checkpoint+
   '<div class="path-scene" style="height:'+height+'px">'+
    '<svg class="path-wire" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="glow" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/><path class="under" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/><path class="dots" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/></svg>'+
    '<span class="path-star" style="left:13%;top:13%">✦</span><span class="path-star" style="right:12%;top:48%;animation-delay:-1s">✧</span>'+
@@ -2177,12 +2386,28 @@ function unitMarkup(u,s){
   '</div></section>';
 }
 
-function showChapterSkip(from){
- const target=from+1,units=curriculumUnits(track);
- if(target>=units.length){toast(tr('You are already at the final chapter.','Kamu sudah berada di bab terakhir.'));return}
- if(unlocked(track,target,0)){toast(tr('This chapter is already unlocked.','Bab ini sudah terbuka.'));return}
- const pool=lessonItems(track,target,0);
- chapterSkipSession={track,from,target,items:shuffle(pool).slice(0,5),index:0,score:0,answered:false};
+function chapterSummaryItems(t,sourceUnit){
+ const lessonCount=unitNodeCount(t,sourceUnit),questionCount=10,selected=[];
+ for(let i=0;i<questionCount;i++){
+  const lessonIndex=Math.round(i*(lessonCount-1)/(questionCount-1));
+  const group=lessonItems(t,sourceUnit,lessonIndex);
+  selected.push(randomPick(group));
+ }
+ return selected;
+}
+function showChapterSkip(target){
+ const data=curriculumUnits(track),active=activeUnitIndex(track,data);
+ if(target<=0||target>=data.length||target!==active+1||unlocked(track,target,0)||sectionDone(track,target)||unitWasSkipped(track,target)){
+  toast(tr('This chapter does not need a checkpoint.','Bab ini tidak memerlukan tes pembuka.'));
+  return;
+ }
+ const source=target-1;
+ chapterSkipSession={
+  track,source,target,
+  items:chapterSummaryItems(track,source),
+  answers:Array(10).fill(null),
+  index:0
+ };
  playSound('click');
  renderChapterSkip();
 }
@@ -2198,39 +2423,38 @@ function chapterSkipText(value){
 function renderChapterSkip(){
  const session=chapterSkipSession;if(!session)return;
  let layer=document.querySelector('.chapter-skip-overlay');
- if(!layer){layer=document.createElement('div');layer.className='chapter-skip-overlay';layer.addEventListener('click',e=>{if(e.target===layer)closeChapterSkip()});document.body.appendChild(layer)}
- const item=session.items[session.index],units=curriculumUnits(session.track),count=session.items.length;
- layer.innerHTML='<section class="chapter-skip-card" role="dialog" aria-modal="true" aria-label="'+tr('Chapter placement test','Tes penempatan bab')+'"><div class="chapter-skip-top"><div><div class="eyebrow">'+tr('OPTIONAL CHALLENGE','TANTANGAN OPSIONAL')+'</div><h2>'+tr('Jump ahead','Lompat bab')+'</h2></div><button class="chapter-skip-x" type="button" aria-label="'+tr('Close','Tutup')+'" onclick="closeChapterSkip()">×</button></div><p class="chapter-skip-sub">'+tr('Prove what you already know to unlock the next chapter.','Buktikan pemahamanmu untuk membuka bab berikutnya.')+' <b>'+chapterSkipText(localUnitTitle(units[session.target].title))+'</b></p><div class="chapter-skip-progress"><span style="width:'+((session.index/count)*100)+'%"></span></div><div class="chapter-skip-count">'+tr('QUESTION','PERTANYAAN')+' '+(session.index+1)+' / '+count+'</div><div class="chapter-skip-question">'+chapterSkipText(translateLearningText(item[0]))+'</div><div class="chapter-skip-answers">'+item[1].map((answer,i)=>'<button type="button" class="chapter-skip-choice" data-chapter-choice="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+chapterSkipText(translateLearningText(answer))+'</button>').join('')+'</div><div class="chapter-skip-feedback" id="chapterSkipFeedback">'+tr('Choose the best answer.','Pilih jawaban yang paling tepat.')+'</div><div class="chapter-skip-footer"><span>'+tr('Pass mark: 4 out of 5','Nilai lulus: 4 dari 5')+'</span><button type="button" class="btn chapter-skip-next" id="chapterSkipNext" disabled>'+tr('Check answer','Periksa jawaban')+'</button></div></section>';
+ if(!layer){layer=document.createElement('div');layer.className='chapter-check-overlay';layer.addEventListener('click',e=>{if(e.target===layer)closeChapterSkip()});document.body.appendChild(layer)}
+ const item=session.items[session.index],data=curriculumUnits(session.track),count=session.items.length,selected=session.answers[session.index];
+ const picked=selected===null?null:Number(selected);
+ layer.innerHTML='<section class="chapter-check-dialog" role="dialog" aria-modal="true" aria-label="'+tr('Chapter checkpoint','Tes akhir bab')+'"><div class="chapter-check-top"><div><div class="eyebrow">'+tr('CHAPTER CHECKPOINT','TES AKHIR BAB')+'</div><h2>'+tr('Prove what you know','Buktikan pemahamanmu')+'</h2></div><button class="chapter-check-close" type="button" aria-label="'+tr('Close','Tutup')+'" onclick="closeChapterSkip()">×</button></div><div class="chapter-check-context"><span>📚</span><div><small>'+tr('TESTING YOUR KNOWLEDGE OF','MENGUJI PEMAHAMANMU TENTANG')+'</small><b>'+chapterSkipText(localUnitTitle(data[session.source].title))+'</b></div></div><div class="chapter-check-progress"><div><span>'+tr('QUESTION','SOAL')+' '+(session.index+1)+' / '+count+'</span><b>'+tr('PASS: 8/10','LULUS: 8/10')+'</b></div><div class="chapter-check-track"><span style="width:'+(((session.index+(picked!==null?1:0))/count)*100)+'%"></span></div></div><div class="chapter-check-question">'+chapterSkipText(translateLearningText(item[0]))+'</div><div class="chapter-check-answers">'+item[1].map((answer,i)=>'<button type="button" class="chapter-check-choice '+(picked===i?'selected':'')+'" data-chapter-choice="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+chapterSkipText(translateLearningText(answer))+'</button>').join('')+'</div><div class="chapter-check-footer"><span>'+tr('10 questions · No hints','10 soal · Tanpa petunjuk')+'</span><button type="button" class="btn chapter-check-next" id="chapterCheckNext" '+(picked===null?'disabled':'')+'>'+(session.index===count-1?tr('Submit test','Kumpulkan tes'):tr('Next question','Soal berikutnya')+' →')+'</button></div></section>';
  const buttons=layer.querySelectorAll('[data-chapter-choice]');
  buttons.forEach(button=>button.addEventListener('click',()=>{
-  if(session.answered)return;
-  const choice=Number(button.dataset.chapterChoice),correct=choice===item[2];
-  session.answered=true;if(correct)session.score++;
-  buttons.forEach((b,i)=>{b.disabled=true;if(i===item[2])b.classList.add('correct');else if(i===choice)b.classList.add('incorrect')});
-  const feedback=layer.querySelector('#chapterSkipFeedback');
-  feedback.textContent=(correct?tr('Correct! ','Benar! '):tr('Not quite. ','Belum tepat. '))+translateLearningText(item[3]);
-  feedback.classList.toggle('good',correct);feedback.classList.toggle('bad',!correct);
-  const next=layer.querySelector('#chapterSkipNext');next.disabled=false;
-  next.textContent=session.index===count-1?tr('See result','Lihat hasil'):tr('Next question','Pertanyaan berikutnya')+' →';
-  playSound(correct?'correct':'wrong');
+  session.answers[session.index]=Number(button.dataset.chapterChoice);
+  buttons.forEach(b=>b.classList.toggle('selected',b===button));
+  const next=layer.querySelector('#chapterCheckNext');if(next)next.disabled=false;
+  const track=layer.querySelector('.chapter-check-track span');
+  if(track)track.style.width=(((session.index+1)/count)*100)+'%';
+  playSound('click');
  }));
- layer.querySelector('#chapterSkipNext').addEventListener('click',()=>{
-  if(!session.answered)return;
-  session.index++;
-  if(session.index<count)renderChapterSkip();else finishChapterSkip();
+ layer.querySelector('#chapterCheckNext').addEventListener('click',()=>{
+  if(session.answers[session.index]===null)return;
+  if(session.index<count-1){session.index++;renderChapterSkip()}else finishChapterSkip();
  });
 }
 function finishChapterSkip(){
  const session=chapterSkipSession;if(!session)return;
- const passed=session.score>=4,units=curriculumUnits(session.track),layer=document.querySelector('.chapter-skip-overlay');
+ const score=session.items.reduce((sum,item,i)=>sum+(session.answers[i]===item[2]?1:0),0);
+ const passed=score>=8,layer=document.querySelector('.chapter-skip-overlay');
  if(!layer)return;
- layer.innerHTML='<section class="chapter-skip-card chapter-skip-result" role="dialog" aria-modal="true" aria-label="'+tr('Challenge result','Hasil tantangan')+'"><div class="chapter-skip-result-icon">'+(passed?'🚀':'🌱')+'</div><div class="eyebrow">'+(passed?tr('CHAPTER UNLOCKED','BAB TERBUKA'):tr('KEEP BUILDING','TERUS BERLATIH'))+'</div><h2>'+(passed?tr('You jumped ahead!','Kamu berhasil melompat!'):tr('Not quite yet.','Belum berhasil kali ini.'))+'</h2><p>'+tr('You scored ','Nilaimu ')+session.score+' / '+session.items.length+'. '+(passed?tr('The next chapter is now open.','Bab berikutnya sekarang sudah terbuka.'):tr('You need at least 4 correct answers. Practise a little more, then try again.','Kamu perlu menjawab minimal 4 soal dengan benar. Berlatihlah sedikit lagi, lalu coba kembali.'))+'</p><div class="chapter-skip-result-actions">'+(passed?'<button class="btn" onclick="acceptChapterSkip()">'+tr('Explore chapter','Jelajahi bab')+' →</button>':'<button class="btn" onclick="showChapterSkip('+session.from+')">'+tr('Try again','Coba lagi')+'</button><button class="tab" onclick="closeChapterSkip()">'+tr('Keep learning','Lanjut belajar')+'</button>')+'</div></section>';
+ const missed=session.items.map((item,i)=>({item,answer:session.answers[i],index:i})).filter(x=>x.answer!==x.item[2]);
+ const review=missed.length?'<details class="chapter-check-review"><summary>'+tr('Review missed questions','Tinjau soal yang terlewat')+' ('+missed.length+')</summary>'+missed.map(x=>'<div class="chapter-check-missed"><b>'+tr('Question','Soal')+' '+(x.index+1)+': '+chapterSkipText(translateLearningText(x.item[0]))+'</b><p>'+tr('Correct answer: ','Jawaban benar: ')+chapterSkipText(translateLearningText(x.item[1][x.item[2]]))+'</p><small>'+chapterSkipText(translateLearningText(x.item[3]))+'</small></div>').join('')+'</details>':'';
+ layer.innerHTML='<section class="chapter-check-dialog chapter-check-result" role="dialog" aria-modal="true" aria-label="'+tr('Checkpoint result','Hasil tes bab')+'"><div class="chapter-check-result-icon">'+(passed?'🏆':'📖')+'</div><div class="eyebrow">'+(passed?tr('CHECKPOINT PASSED','TES BERHASIL'):tr('KEEP PRACTISING','TERUS BERLATIH'))+'</div><h2>'+(passed?tr('Chapter unlocked!','Bab berhasil dibuka!'):tr('Almost there.','Hampir berhasil.'))+'</h2><div class="chapter-check-score">'+score+'<span> / 10</span></div><p>'+(passed?tr('You showed you understand the previous chapter. The next chapter is now open.','Kamu membuktikan pemahamanmu tentang bab sebelumnya. Bab berikutnya sekarang terbuka.'):tr('You need at least 8 correct answers. Review the questions and try again when you are ready.','Kamu perlu menjawab minimal 8 soal dengan benar. Pelajari kembali soal-soalnya dan coba lagi saat siap.'))+'</p>'+review+'<div class="chapter-check-result-actions">'+(passed?'<button class="btn" onclick="acceptChapterSkip()">'+tr('Continue to next chapter','Lanjut ke bab berikutnya')+' →</button>':'<button class="btn" onclick="showChapterSkip('+session.target+')">'+tr('Retake checkpoint','Ulangi tes')+'</button><button class="tab" onclick="closeChapterSkip()">'+tr('Back to learning','Kembali belajar')+'</button>')+'</div></section>';
  if(passed){
   const key=session.track+'-'+session.target;
   if(!Array.isArray(state.skippedUnits))state.skippedUnits=[];
   if(!state.skippedUnits.includes(key))state.skippedUnits.push(key);
   state.chapterSkips=state.chapterSkips||{};
-  state.chapterSkips[key]={score:session.score,total:session.items.length,date:new Date().toISOString()};
+  state.chapterSkips[key]={score,total:10,sourceUnit:session.source,date:new Date().toISOString()};
   save();playSound('unlock');sayRandom('jak','correct');
  }
 }
