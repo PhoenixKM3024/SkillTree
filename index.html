@@ -318,10 +318,84 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .path-companion{contain:layout style}
 .path-companion .mascot{pointer-events:none}
 
+
+/* Fixed navigation dock + compact background-music controller */
+body{padding-bottom:154px}
+.bottom{
+ position:fixed!important;z-index:60!important;
+ left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(10px + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ width:min(610px,calc(100vw - 24px))!important;
+ height:76px!important;padding:6px!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:4px!important;
+ border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;
+ border-radius:24px!important;
+ background:color-mix(in srgb,var(--panel) 96%,transparent)!important;
+ box-shadow:0 8px 0 color-mix(in srgb,var(--line) 65%,transparent),0 16px 38px #07180f35!important;
+ backdrop-filter:blur(22px) saturate(1.25)!important;
+}
+.bottom button{
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:2px!important;padding:5px 2px!important;border:0!important;border-radius:17px!important;
+ background:transparent!important;color:var(--muted)!important;
+ font-size:22px!important;line-height:1.1!important;font-weight:800!important;
+ transition:background .16s,color .16s,transform .16s!important;
+}
+.bottom button span{font-size:10px!important;font-weight:950!important;letter-spacing:.1px!important}
+.bottom button:hover{background:var(--soft)!important;color:var(--deep)!important;transform:translateY(-2px)!important}
+.bottom button.active{background:var(--soft)!important;color:var(--deep)!important;box-shadow:inset 0 1px 0 #ffffff70!important}
+.dark .bottom{box-shadow:0 8px 0 #0a120d,0 16px 38px #0008!important}
+.music-dock{
+ position:fixed;z-index:55;right:16px;
+ bottom:calc(98px + env(safe-area-inset-bottom));
+ width:246px;max-width:calc(100vw - 24px);
+ padding:11px 12px 10px;border:1px solid var(--line);
+ border-radius:17px;background:color-mix(in srgb,var(--panel) 96%,transparent);
+ box-shadow:0 10px 28px #10271925;backdrop-filter:blur(18px) saturate(1.2);
+ color:var(--ink);transition:transform .2s,opacity .2s;
+}
+.music-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.music-title{font-size:12px;line-height:1.2;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.music-time{font-size:10px;font-weight:850;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.music-seek{display:block;width:100%;height:13px;margin:5px 0 3px;accent-color:#43bd72;cursor:pointer}
+.music-controls{display:flex;align-items:center;justify-content:center;gap:14px}
+.music-controls button{width:32px;height:28px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--ink);font-size:16px;font-weight:900;line-height:1}
+.music-controls button:hover{background:var(--soft);color:var(--deep)}
+.music-controls #musicPlay{width:35px;height:30px;background:var(--soft);color:var(--deep);font-size:15px}
+.music-dock.waiting #musicPlay{animation:musicNudge 1.5s ease-in-out infinite}
+@keyframes musicNudge{50%{box-shadow:0 0 0 5px #51c87824}}
+.music-dock.is-playing #musicPlay{background:#dcf7e5;color:#167d42}
+.dark .music-dock.is-playing #musicPlay{background:#224c31;color:#a3edbb}
+@media(max-width:620px){
+ body{padding-bottom:160px}
+ .bottom{width:calc(100vw - 18px)!important;height:72px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+ .bottom button{font-size:20px!important}
+ .bottom button span{font-size:9px!important}
+ .music-dock{right:10px;bottom:calc(91px + env(safe-area-inset-bottom));width:214px;padding:9px 10px 8px}
+}
+@media(max-width:360px){
+ .music-dock{width:198px;right:8px}
+ .music-controls{gap:10px}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
-<nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav><div class="fade" id="fade"></div><div id="modal"></div>
+<nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
+<audio id="bgMusic" preload="auto" playsinline></audio>
+<aside class="music-dock waiting" id="musicDock" aria-label="Background music">
+ <div class="music-row"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-time" id="musicTime">0:00 / 1:00</div></div>
+ <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
+ <div class="music-controls">
+  <button id="musicPrev" type="button" aria-label="Play previous song" title="Previous song">|◀</button>
+  <button id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
+  <button id="musicNext" type="button" aria-label="Play next song" title="Next song">▶|</button>
+ </div>
+</aside>
+<div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
 const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!state.hasStarted)page='welcome';
@@ -1607,7 +1681,7 @@ function league(){
 function profile(){
  shell('<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>'+state.name+'</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>'+state.xp+'</strong></div><div class="profile-row"><b>Gems</b><strong>'+state.gems+'</strong></div><div class="profile-row"><b>Completed lessons</b><strong>'+state.done.length+'</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">'+(state.dark?'Dark mode':'Light mode')+'</button></div><div class="profile-row"><b>Sound effects</b><button class="btn alt" onclick="toggleSound()">'+(state.sound===false?'Sound off':'Sound on')+'</button></div><div class="profile-row"><b>Character voices</b><button class="btn alt" onclick="toggleVoice()">'+(state.voice?'Voices on':'Voices off')+'</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning data</button></div></div>');
 }
-function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'flex';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===(page==='codelab'?'practice':page)));({welcome,home,learn,practice,codelab:codeLab,league,profile}[page]||home)()}
+function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'grid';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={welcome,home,learn,practice,league,profile};(views[page]||home)();updateMusicDock()}
 function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();render()}
 function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
 function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
@@ -1621,5 +1695,92 @@ if(state.dark)document.body.classList.add('dark');
 if(state.sound===undefined)state.sound=true;
 if(state.voice===undefined)state.voice=true;
 render();
+initMusic();
+
+
+const studyPlaylist=[
+ {name:'Classical Study',duration:60,src:'https://cdn1.suno.ai/b90afda0-febd-4d5a-a4df-caeeba5e1a4f.mp3'},
+ {name:'Lo-fi Study',duration:55.16,src:'https://cdn1.suno.ai/3971e487-f14f-43d9-acef-cbfe03418717.mp3'},
+ {name:'Chill Ambient',duration:59.92,src:'https://cdn1.suno.ai/cbf1e9ef-d7ec-4aa8-97a1-75840a9f6121.mp3'}
+];
+let musicIndex=0,musicReady=false,musicAutoplayBlocked=false,musicChanging=false;
+const musicFormat=seconds=>{
+ const s=Math.max(0,Math.floor(Number(seconds)||0));
+ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+};
+function musicAudio(){return $('#bgMusic')}
+function updateMusicDock(){
+ const audio=musicAudio(),trackInfo=studyPlaylist[musicIndex];
+ if(!audio||!trackInfo)return;
+ const title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay');
+ if(title)title.textContent=trackInfo.name;
+ const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:trackInfo.duration;
+ const current=Number.isFinite(audio.currentTime)?audio.currentTime:0;
+ if(time)time.textContent=musicFormat(current)+' / '+musicFormat(duration);
+ if(seek&&!seek.matches(':active'))seek.value=String(Math.round(Math.min(1,current/Math.max(1,duration))*1000));
+ if(play){play.textContent=audio.paused?'▶':'Ⅱ';play.setAttribute('aria-label',audio.paused?'Play music':'Pause music');play.title=audio.paused?'Play':'Pause'}
+ if(dock){dock.classList.toggle('is-playing',!audio.paused);dock.classList.toggle('waiting',audio.paused&&musicAutoplayBlocked)}
+}
+function loadMusicTrack(index,autoplay){
+ const audio=musicAudio();if(!audio)return;
+ musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;
+ musicAutoplayBlocked=false;
+ const info=studyPlaylist[musicIndex];
+ musicChanging=true;
+ audio.pause();audio.src=info.src;audio.load();
+ updateMusicDock();
+ if(autoplay)tryPlayMusic();
+}
+function tryPlayMusic(){
+ const audio=musicAudio();if(!audio)return;
+ audio.volume=.22;
+ const attempt=audio.play();
+ if(attempt&&typeof attempt.then==='function'){
+  attempt.then(()=>{musicAutoplayBlocked=false;updateMusicDock()})
+   .catch(()=>{musicAutoplayBlocked=true;updateMusicDock()});
+ }
+}
+function musicToggle(){
+ const audio=musicAudio();if(!audio)return;
+ if(audio.paused){musicAutoplayBlocked=false;tryPlayMusic()}
+ else{audio.pause();musicAutoplayBlocked=false;updateMusicDock()}
+}
+function musicNext(){loadMusicTrack(musicIndex+1,true)}
+function musicPrevious(){
+ const audio=musicAudio();
+ if(audio&&audio.currentTime>4){audio.currentTime=0;tryPlayMusic();updateMusicDock();return}
+ loadMusicTrack(musicIndex-1,true);
+}
+function initMusic(){
+ const audio=musicAudio();if(!audio)return;
+ audio.volume=.22;
+ audio.addEventListener('timeupdate',updateMusicDock);
+ audio.addEventListener('durationchange',updateMusicDock);
+ audio.addEventListener('loadedmetadata',updateMusicDock);
+ audio.addEventListener('play',updateMusicDock);
+ audio.addEventListener('pause',updateMusicDock);
+ audio.addEventListener('ended',()=>loadMusicTrack(musicIndex+1,true));
+ audio.addEventListener('error',()=>{musicAutoplayBlocked=true;updateMusicDock()});
+ $('#musicPrev').onclick=musicPrevious;
+ $('#musicPlay').onclick=musicToggle;
+ $('#musicNext').onclick=musicNext;
+ $('#musicSeek').addEventListener('input',event=>{
+  const duration=audio.duration||studyPlaylist[musicIndex].duration;
+  audio.currentTime=(Number(event.target.value)/1000)*duration;
+  updateMusicDock();
+ });
+ audio.src=studyPlaylist[musicIndex].src;audio.load();musicReady=true;updateMusicDock();
+ // Attempt audible autoplay immediately. If the browser blocks it, begin on the
+ // first normal page interaction rather than leaving the user with a dead player.
+ tryPlayMusic();
+ document.addEventListener('pointerdown',event=>{
+  if(!musicAutoplayBlocked||event.target.closest('#musicDock'))return;
+  tryPlayMusic();
+ },{capture:true,passive:true});
+ document.addEventListener('keydown',event=>{
+  if(!musicAutoplayBlocked||event.target.closest('#musicDock'))return;
+  if(['Tab','Enter',' ','ArrowDown','ArrowUp'].includes(event.key))tryPlayMusic();
+ },{capture:true});
+}
 
 </script></body></html>
