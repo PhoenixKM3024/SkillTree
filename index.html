@@ -924,10 +924,9 @@ function codePack(t,stage){
  return base;
 }
 function lessonItems(t,s,l){
- if(l===0)return (bank[t]||bank.math)[s].items;
- if(t==='core'||t==='math')return mathPack(s,l);
- if(t==='olympiad')return olympiadPack(s,l);
- return codePack(t,l);
+ if(t==='core'||t==='math')return l===0?(bank.math[s].items):mathPack(s,l);
+ if(t==='olympiad')return l===0?(bank.olympiad[s].items):olympiadPack(s,l);
+ return codePack(t,s*5+l);
 }
 function mascotMarkup(type){
  if(type==='robot')return '<svg viewBox="0 0 120 150" role="img" aria-label="Jak the robot"><ellipse cx="60" cy="139" rx="34" ry="7" fill="#142f20" opacity=".13"/><g class="arm"><path d="M27 77 Q12 82 18 101" fill="none" stroke="#4c9bd0" stroke-width="12" stroke-linecap="round"/><circle cx="18" cy="103" r="7" fill="#f4c96e"/></g><path d="M40 112 L36 132 M80 112 L84 132" stroke="#536f86" stroke-width="12" stroke-linecap="round"/><path d="M33 66 Q60 52 87 66 L91 111 Q60 129 29 111Z" fill="#69b8e7" stroke="#397ba6" stroke-width="3"/><path d="M29 32 Q30 13 60 12 Q90 13 91 32 L87 67 Q60 83 33 67Z" fill="#dceef6" stroke="#6c9fba" stroke-width="4"/><rect x="37" y="35" width="46" height="28" rx="12" fill="#29495d"/><circle class="eye" cx="49" cy="49" r="5" fill="#8ff0be"/><circle class="eye" cx="71" cy="49" r="5" fill="#8ff0be"/><path d="M53 58 Q60 64 67 58" fill="none" stroke="#8ff0be" stroke-width="2.5" stroke-linecap="round"/><path d="M60 12 V4" stroke="#6c9fba" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="4" r="5" fill="#f5c95d"/><path d="M37 82 L25 91 M83 82 L96 91" stroke="#8ed8f0" stroke-width="9" stroke-linecap="round"/></svg>';
