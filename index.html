@@ -1290,14 +1290,14 @@ function runLabCode(){
   '  self.postMessage({ok:true,lines:lines});',
   ' }catch(error){self.postMessage({ok:false,lines:lines,error:error&&error.message?error.message:String(error)})}',
   '};'
- ].join("\\n");
+ ].join("\n");
  try{
   const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
   labWorker=new Worker(url);URL.revokeObjectURL(url);
   labWorker.onmessage=event=>{
    if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
    const data=event.data||{},lines=data.lines||[];
-   output.textContent=(lines.length?lines.join("\\n"):'Program finished. No console output was produced.')+(data.ok?'':'\\n'+(data.error||'An error occurred.'));
+   output.textContent=(lines.length?lines.join("\n"):'Program finished. No console output was produced.')+(data.ok?'':'\n'+(data.error||'An error occurred.'));
    output.classList.toggle('error',!data.ok);status.textContent=data.ok?'DONE':'ERROR';
    labWorker.terminate();labWorker=null;
   };
