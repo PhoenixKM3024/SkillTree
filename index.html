@@ -1518,7 +1518,7 @@ function showLessonPreview(s,l){
  const u=curriculumUnits(track)[s], label=lessonTitles[l];
  const scene=document.querySelectorAll('.path-scene')[s]; if(!scene)return;
  const pop=document.createElement('div');pop.className='node-popover';
- pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p><div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Review lesson':'Start lesson')+' →</button></div>';
+ pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p><div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Redo lesson':'Start lesson')+' →</button></div>';
  scene.appendChild(pop);playSound('click');
 }
 function closeModal(){const host=$('#modal');if(host)host.innerHTML=''}
@@ -1620,7 +1620,7 @@ function renderQuestion(){
  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
  const items=currentItems();
  if(q>=items.length){completeLesson(items);return}
- const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?10:it[4]==='hard'?300:25):0;
+ const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?20:it[4]==='hard'?600:60):0;
  const progress=(q/items.length)*100;
  const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' hearts remaining">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
  const header=reviewMode?'MEMORY GARDEN REVIEW':lessonTitles[lesson%lessonTitles.length].toUpperCase();
