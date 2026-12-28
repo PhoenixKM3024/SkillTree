@@ -1165,7 +1165,7 @@ function unitMarkup(u,s){
  }).join('');
  const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a','#2ba6a4','#d16e51','#7793d4','#88aa42','#b06ac7','#3995ac','#d18c3b','#597dba','#c35d66','#4f9b77','#8f73c9'];
  const title=u.title;
- return '<section class="unit" style="--unit-a:'+palette[s%5]+';--unit-b:'+palette[(s+1)%5]+'">'+
+ return '<section class="unit" style="--unit-a:'+palette[s%palette.length]+';--unit-b:'+palette[(s+1)%palette.length]+'">'+
   '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+'</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit info"></button></div>'+
   '<div class="path-scene">'+
    '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/><path class="dots" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/></svg>'+
