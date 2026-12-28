@@ -1448,6 +1448,63 @@ function showUnitInfo(s){
  host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Unit information" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="eyebrow">UNIT '+(s+1)+' · YOUR NEXT CHAPTER</div><h2 style="margin:7px 0 9px">'+u.title+'</h2><p class="modal-copy">'+unitSubtitle(track,s)+'</p><div class="modal-copy" style="padding:12px 14px;background:var(--soft);border-radius:13px;margin-top:13px">Five connected lessons take you from a guided start to a mastery challenge. Complete each circle to open the next part of the trail.</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();showLessonPreview('+s+',0)">View first lesson →</button></div></div></div>';
  playSound('click');
 }
+function shuffle(list){
+ const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+function lessonReviewPool(t){
+ const units=curriculumUnits(t),items=[],sources=[];
+ for(let s=0;s<units.length;s++){
+  for(let l=0;l<unitNodeCount(t,s);l++){
+   if(!lessonDone(t,s,l))continue;
+   const qs=lessonItems(t,s,l);
+   qs.forEach((item,qIndex)=>{items.push(item);sources.push({track:t,unit:s,lesson:l,qIndex})});
+  }
+ }
+ return {items,sources};
+}
+function startReview(s){
+ const pool=lessonReviewPool(track);
+ if(!pool.items.length){toast('Finish a lesson first. Your memory trail will appear here!');return}
+ const mistakes=(state.mistakes||[]).filter(m=>m.track===track).map(m=>{
+  const qs=lessonItems(track,m.unit,m.lesson),item=qs[m.qIndex];
+  return item?{item,source:m}:null;
+ }).filter(Boolean);
+ const seen=new Set(),combined=[];
+ mistakes.forEach(x=>{const key=x.source.unit+':'+x.source.lesson+':'+x.source.qIndex;if(!seen.has(key)){seen.add(key);combined.push(x)}});
+ const rest=pool.items.map((item,i)=>({item,source:pool.sources[i]})).filter(x=>{
+  const key=x.source.unit+':'+x.source.lesson+':'+x.source.qIndex;
+  if(seen.has(key))return false;seen.add(key);return true;
+ });
+ const mixed=combined.concat(shuffle(rest)).slice(0,8);
+ reviewQueue=mixed.map(x=>x.item);reviewSources=mixed.map(x=>x.source);reviewMode=true;
+ unit=typeof s==='number'?s:0;lesson=0;q=0;score=0;lessonHearts=5;
+ playSound('review');sayRandom('lumi','encourage');
+ const f=$('#fade');f.classList.add('on');setTimeout(()=>{renderQuestion();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},190);
+}
+function startSmartReview(){
+ if(!lessonReviewPool(track).items.length){toast('Complete a lesson before starting a memory review.');return}
+ startReview(0);
+}
+function showReviewPreview(s){
+ const pool=lessonReviewPool(track);
+ if(!pool.items.length){toast('Complete a lesson first to unlock memory review.');return}
+ const host=$('#modal');if(!host)return;
+ const count=Math.min(8,pool.items.length);
+ host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Memory review" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="review-banner"><div style="font-size:30px">↻</div><div><b>Memory Garden</b><div class="small">A little review keeps old skills bright.</div></div></div><h2 style="margin:4px 0 8px">Ready to remember?</h2><p class="modal-copy">This mixed challenge pulls questions from lessons you have already completed. Questions you previously missed get priority.</p><div class="modal-copy" style="padding:11px 13px;background:var(--soft);border-radius:12px;margin:12px 0">Up to '+count+' questions · earn XP for practice · old skills included</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">Later</button><button class="btn" onclick="closeModal();startReview('+s+')">Start review →</button></div></div></div>';
+ playSound('click');
+}
+function showChestReward(reward){
+ const host=$('#modal');if(!host)return;
+ host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Chest reward" onclick="if(event.target===this)closeModal()"><div class="modalbox" style="text-align:center"><div class="chest-reward">🎁</div><div class="eyebrow">TREASURE FOUND</div><h2 style="margin:7px 0">A reward for your effort!</h2><p class="modal-copy">You found '+reward+' gems and 15 XP. Keep exploring the path.</p><div class="modal-actions" style="justify-content:center"><button class="btn" onclick="closeModal()">Awesome!</button></div></div></div>';
+}
+function openChest(s,index,threshold){
+ const id=chestId(track,s,index);
+ if(state.chests.includes(id)){toast('You already opened this chest!');return}
+ if(!chestReady(s,threshold)){toast('Complete '+threshold+' lessons in this unit to open the chest.');playSound('wrong');return}
+ const rewards=[10,15,20],reward=rewards[stableHash(id)%rewards.length];
+ state.chests.push(id);state.gems+=reward;state.xp+=15;save();render();
+ playSound('chest');sayRandom('milo','reward');showChestReward(reward);
+}
 function unitSubtitle(t,s){
  if(t==='core')t='math';
  const hints={
