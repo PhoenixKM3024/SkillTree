@@ -224,6 +224,23 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
  .node-popover{top:43%;width:min(300px,84vw)}
 }
 
+
+.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.practice-card{padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .18s,box-shadow .18s}
+.practice-card:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--line),0 14px 25px #142d1c14}
+.practice-card .subjecticon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--soft);color:var(--deep);font-size:26px;font-weight:1000;margin-bottom:14px}
+.code-lab{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(15px,3vw,24px);margin:16px 0 90px;box-shadow:0 5px 0 var(--line)}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+.code-select{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;font-weight:800}
+.code-editor{width:100%;min-height:250px;resize:vertical;background:#111d18;color:#e1f8e8;border:1px solid #274b35;border-radius:16px;padding:17px;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none;box-shadow:inset 0 2px 12px #0003}
+.code-editor:focus{border-color:#67d889;box-shadow:0 0 0 3px #67d88930,inset 0 2px 12px #0003}
+.console-box{background:#101a14;border:1px solid #2b4434;border-radius:16px;margin-top:14px;overflow:hidden;color:#d9f2e1}
+.console-head{padding:9px 13px;background:#1c2b22;color:#a8c4b0;font-size:11px;font-weight:1000;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between}
+.console-output{min-height:70px;padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c8f1d3}
+.console-output.error{color:#ffaaa2}
+.lab-hint{padding:12px 14px;border-radius:13px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
+@media(max-width:660px){.practice-grid{grid-template-columns:1fr}.code-editor{min-height:220px;font-size:13px}}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -533,7 +550,7 @@ for(const t of programmingTracks){
 
 const lessonTitles=['Learn','Practice','Build','Challenge','Mastery'];
 const nodeXY=[['50%','5.5%'],['29%','24%'],['71%','42.5%'],['29%','61%'],['50%','79.5%']];
-let audioCtx=null,toastTimer=null,currentVoiceAudio=null,activeLessonTimer=null;
+let audioCtx=null,toastTimer=null,currentVoiceAudio=null,activeLessonTimer=null,activeLabExample='starter',labWorker=null,labTimeout=null;
 function markDailyActivity(){const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');if(state.lastActive===today)return;const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),yesterday=[y.getFullYear(),String(y.getMonth()+1).padStart(2,'0'),String(y.getDate()).padStart(2,'0')].join('-');state.streak=state.lastActive===yesterday?(state.streak||0)+1:1;state.lastActive=today}
 function save(){localStorage.setItem(key,JSON.stringify(state));$('#xp').textContent=state.xp;$('#gems').textContent=state.gems;$('#streak').textContent=state.streak}
 function shell(html){$('#app').innerHTML='<div class="page">'+html+'</div>'}
@@ -1227,7 +1244,75 @@ function completeLesson(items,failed){
  shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':'🏆')+'</div><div class="eyebrow">'+(failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this lesson.':'+'+earned+' XP · +5 gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="go(\'learn\')">Back to path</button><button class="btn alt" onclick="startLesson('+unit+','+lesson+')">Try again</button></div></div>');
 }
 function practice(){
- shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Jump back into a subject and strengthen what you know.</p><div class="grid"><div class="card"><div class="subjecticon">∑</div><h2>Mathematics</h2><p class="muted">Numbers, algebra, geometry and olympiad thinking.</p><button class="btn" onclick="subject=\'math\';track=\'core\';go(\'learn\')">Open math path</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Programming</h2><p class="muted">Foundations, Python, JavaScript and C.</p><button class="btn" onclick="subject=\'coding\';track=\'coding\';go(\'learn\')">Open coding path</button></div></div>');
+ shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit a learning path or try a short hands-on programming exercise.</p><div class="practice-grid">'+
+  '<div class="practice-card"><div class="subjecticon">∑</div><h2>Core mathematics</h2><p class="muted">Numbers, algebra, geometry, functions and calculus.</p><button class="btn" onclick="subject=\'math\';track=\'core\';go(\'learn\')">Open math path →</button></div>'+
+  '<div class="practice-card"><div class="subjecticon">✦</div><h2>Olympiad mathematics</h2><p class="muted">Number theory, combinatorics, proof and problem solving.</p><button class="btn" onclick="subject=\'math\';track=\'olympiad\';go(\'learn\')">Open Olympiad path →</button></div>'+
+  '<div class="practice-card"><div class="subjecticon">⌘</div><h2>Programming paths</h2><p class="muted">Foundations, Python, JavaScript, C and mixed practice.</p><button class="btn" onclick="subject=\'coding\';track=\'coding\';go(\'learn\')">Open coding paths →</button></div>'+
+  '<div class="practice-card"><div class="subjecticon">{ }</div><h2>JavaScript playground</h2><p class="muted">Write a little code, run it and read the console output.</p><button class="btn" onclick="go(\'codelab\')">Open code lab →</button></div>'+
+ '</div>');
+}
+const labExamples={
+ starter:{label:'Variables and output',code:'const learner = "Skilltree";\nconst lessonsCompleted = 3;\nconsole.log("Welcome, " + learner + "!");\nconsole.log("Lessons completed:", lessonsCompleted);'},
+ loops:{label:'Loops and totals',code:'const scores = [7, 9, 8, 10];\nlet total = 0;\n\nfor (const score of scores) {\n  total += score;\n}\n\nconsole.log("Total:", total);\nconsole.log("Average:", total / scores.length);'},
+ functions:{label:'Functions',code:'function rectangleArea(width, height) {\n  return width * height;\n}\n\nconst area = rectangleArea(8, 5);\nconsole.log("Area:", area);'},
+ arrays:{label:'Arrays and filtering',code:'const numbers = [3, 12, 5, 18, 7, 20];\nconst largeNumbers = numbers.filter((number) => number >= 10);\nconsole.log("All numbers:", numbers);\nconsole.log("Numbers at least 10:", largeNumbers);'}
+};
+function escapeCodeHTML(value){return String(value).replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]))}
+function codeLab(){
+ const current=labExamples[activeLabExample]||labExamples.starter;
+ shell('<button class="tab" onclick="go(\'practice\')">← Practice</button><div class="eyebrow" style="margin-top:18px">HANDS-ON PRACTICE</div><h1>JavaScript playground</h1><p class="muted">Edit the example, press Run, and inspect the output. Your code runs locally in a separate worker; it is not uploaded.</p>'+
+  '<section class="code-lab"><div class="code-toolbar"><label for="labExample" class="eyebrow">CHOOSE AN EXAMPLE</label><select id="labExample" class="code-select">'+Object.entries(labExamples).map(([key,item])=>'<option value="'+key+'" '+(key===activeLabExample?'selected':'')+'>'+item.label+'</option>').join('')+'</select></div>'+
+  '<textarea id="labEditor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off">'+escapeCodeHTML(current.code)+'</textarea>'+
+  '<div class="code-toolbar"><div class="small muted">JavaScript · console output</div><div style="display:flex;gap:9px"><button class="btn alt" id="resetLab">Reset</button><button class="btn" id="runLab">▶ Run code</button></div></div>'+
+  '<div class="console-box"><div class="console-head"><span>Console</span><span id="consoleState">READY</span></div><div class="console-output" id="consoleOutput">Press Run code to see what your program does.</div></div>'+
+  '<div class="lab-hint">This beginner sandbox supports JavaScript logic and console output. It has no access to the Skilltree page or its saved progress, and runs with a short time limit.</div></section>');
+ $('#labExample').onchange=()=>{activeLabExample=$('#labExample').value;$('#labEditor').value=labExamples[activeLabExample].code;$('#consoleOutput').textContent='Example loaded. Press Run code.';$('#consoleState').textContent='READY';$('#consoleOutput').classList.remove('error')};
+ $('#resetLab').onclick=()=>{$('#labEditor').value=labExamples[activeLabExample].code;$('#consoleOutput').textContent='Example reset. Press Run code.';$('#consoleState').textContent='READY';$('#consoleOutput').classList.remove('error');playSound('click')};
+ $('#runLab').onclick=runLabCode;
+}
+function runLabCode(){
+ const editor=$('#labEditor'),output=$('#consoleOutput'),status=$('#consoleState');
+ if(!editor||!output||!status)return;
+ const source=editor.value;
+ if(source.length>8000){output.textContent='This playground accepts code up to 8,000 characters.';output.classList.add('error');status.textContent='LIMIT';return}
+ if(labWorker){labWorker.terminate();labWorker=null}
+ if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
+ output.textContent='Running…';output.classList.remove('error');status.textContent='RUNNING';
+ const workerSource=[
+  'self.fetch=undefined;self.XMLHttpRequest=undefined;self.WebSocket=undefined;self.importScripts=undefined;self.Worker=undefined;',
+  'self.onmessage=function(event){',
+  ' const lines=[];',
+  ' const format=value=>{if(typeof value==="string")return value;try{const result=JSON.stringify(value);return result===undefined?String(value):result}catch(error){return String(value)}};',
+  ' const safeConsole={log:(...args)=>lines.push(args.map(format).join(" ")),error:(...args)=>lines.push("ERROR: "+args.map(format).join(" ")),warn:(...args)=>lines.push("WARNING: "+args.map(format).join(" "))};',
+  ' try{',
+  '  const runner=new Function("console","fetch","XMLHttpRequest","WebSocket","importScripts","Worker","document","window","parent","top","self",event.data);',
+  '  runner(safeConsole,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined);',
+  '  self.postMessage({ok:true,lines:lines});',
+  ' }catch(error){self.postMessage({ok:false,lines:lines,error:error&&error.message?error.message:String(error)})}',
+  '};'
+ ].join("\\n");
+ try{
+  const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+  labWorker=new Worker(url);URL.revokeObjectURL(url);
+  labWorker.onmessage=event=>{
+   if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
+   const data=event.data||{},lines=data.lines||[];
+   output.textContent=(lines.length?lines.join("\\n"):'Program finished. No console output was produced.')+(data.ok?'':'\\n'+(data.error||'An error occurred.'));
+   output.classList.toggle('error',!data.ok);status.textContent=data.ok?'DONE':'ERROR';
+   labWorker.terminate();labWorker=null;
+  };
+  labWorker.onerror=event=>{
+   if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
+   output.textContent='Could not run this code: '+(event.message||'Worker error');output.classList.add('error');status.textContent='ERROR';
+   if(labWorker){labWorker.terminate();labWorker=null}
+  };
+  labWorker.postMessage(source);
+  labTimeout=setTimeout(()=>{
+   if(labWorker){labWorker.terminate();labWorker=null}
+   output.textContent='Stopped after 1.5 seconds. Check for a loop that never ends or code that takes too long.';
+   output.classList.add('error');status.textContent='STOPPED';labTimeout=null;
+  },1500);
+ }catch(error){output.textContent='Your browser could not start the code sandbox: '+error.message;output.classList.add('error');status.textContent='ERROR'}
 }
 function league(){
  shell('<div class="eyebrow">WEEKLY LEAGUE</div><h1>Leaderboard</h1><div class="card"><h2>Learn alongside others</h2><p class="muted">Guest progress is saved only in this browser and is not eligible for leaderboard placement. A real account and ranking service must be connected before live leagues can work.</p><button class="btn" onclick="go(\'profile\')">Account settings</button></div>');
@@ -1235,7 +1320,7 @@ function league(){
 function profile(){
  shell('<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>'+state.name+'</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>'+state.xp+'</strong></div><div class="profile-row"><b>Gems</b><strong>'+state.gems+'</strong></div><div class="profile-row"><b>Completed lessons</b><strong>'+state.done.length+'</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">'+(state.dark?'Dark mode':'Light mode')+'</button></div><div class="profile-row"><b>Sound effects</b><button class="btn alt" onclick="toggleSound()">'+(state.sound===false?'Sound off':'Sound on')+'</button></div><div class="profile-row"><b>Character voices</b><button class="btn alt" onclick="toggleVoice()">'+(state.voice?'Voices on':'Voices off')+'</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning progress</button></div></div>');
 }
-function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'flex';({welcome,home,learn,practice,league,profile}[page]||home)()}
+function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'flex';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===(page==='codelab'?'practice':page)));({welcome,home,learn,practice,codelab:codeLab,league,profile}[page]||home)()}
 function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();render()}
 function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
 function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
