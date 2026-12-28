@@ -176,6 +176,54 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .auth-status{font-size:12px;background:var(--soft);border:1px solid var(--line);color:var(--muted);padding:10px 12px;border-radius:12px;margin-top:12px}
 @media(max-width:650px){.welcome-shell{min-height:calc(100vh - 100px);padding:12px 0 40px}.welcome-card{grid-template-columns:1fr;gap:7px;padding:22px}.welcome-art{min-height:155px;order:-1}.welcome-art .mascot{width:112px;height:138px}.welcome-art .mascot-bubble{top:0;right:4%}}
 
+
+/* Duolingo-style path polish v3 */
+.pathhead-copy p{max-width:620px}
+.course-progress-label{letter-spacing:.7px}
+.unit{border:0;border-radius:22px;box-shadow:none;background:transparent;overflow:visible;margin:34px 0 54px}
+.unitbar{min-height:78px;border-radius:18px 18px 14px 14px;padding:15px 17px 15px 20px;box-shadow:0 5px 0 color-mix(in srgb,var(--unit-b) 55%,#000 12%);z-index:2}
+.unitbar:after{width:210px;height:210px;right:100px;top:-155px}
+.unitbar h3{font-size:21px}
+.unitbar p{font-size:12px}
+.unit-emblem{width:46px;height:46px;border-radius:14px;font-size:0;background:#ffffff1c}
+.unit-emblem:before{content:'☰';font-size:21px;color:#fff;line-height:1}
+.path-scene{height:625px;width:min(100%,600px);background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--path-under) 38%,#fff 62%) 48%,#fff 100%);border-radius:0 0 28px 28px;margin-top:-1px}
+.dark .path-scene{background:linear-gradient(180deg,#18231c 0%,color-mix(in srgb,var(--path-under) 25%,#18231c 75%) 50%,#18231c 100%)}
+.path-wire .under{stroke-width:16;opacity:.9}
+.path-wire .dots{stroke-width:7;stroke-dasharray:1 18}
+.lesson-node{width:76px;height:71px;border-radius:50%;box-shadow:0 7px 0 #239552,0 13px 24px #1e79432a,inset 0 4px 0 #ffffffba;transform:translateX(-50%)}
+.lesson-node .node-icon{font-size:27px;z-index:1}
+.lesson-node .node-label{display:none}
+.lesson-node:hover{transform:translate(-50%,-4px) scale(1.08)}
+.lesson-node:active{transform:translate(-50%,2px)}
+.lesson-node.done{box-shadow:0 7px 0 #c78f25,0 13px 24px #9b6c1b20,inset 0 4px 0 #ffffffba}
+.lesson-node.locked{box-shadow:0 6px 0 #a9b7ad,0 10px 16px #253a2c10,inset 0 4px 0 #ffffffa9}
+.lesson-node.current{box-shadow:0 7px 0 #239552,0 0 0 5px #fff,0 0 0 9px #59d97d66,0 15px 28px #1e79432e,inset 0 4px 0 #ffffffba}
+.dark .lesson-node.current{box-shadow:0 7px 0 #239552,0 0 0 5px #18231c,0 0 0 9px #59d97d66,0 15px 28px #1e79432e,inset 0 4px 0 #ffffffba}
+.lesson-node.current:after{display:none}
+.mascot.robot{right:3%;top:31%}.mascot.girl{left:2%;top:65%}
+.mascot{width:104px;height:128px}
+.mascot-bubble{font-size:10.5px;padding:7px 10px}
+.mascot.robot+.mascot-bubble{right:16%;top:27%}
+.mascot.girl+.mascot-bubble{left:14%;top:61%}
+.reward-chest{bottom:22px}
+.node-popover{position:absolute;z-index:9;left:50%;top:42%;transform:translate(-50%,-50%) scale(.94);width:min(320px,82vw);padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 15px 36px #102b1b24,0 5px 0 var(--line);animation:popoverIn .18s ease-out both}
+.node-popover h4{margin:2px 0 4px;font-size:18px}
+.node-popover p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.45}
+.node-popover .mini{font-size:10px;font-weight:900;letter-spacing:.8px;color:var(--deep);text-transform:uppercase}
+.node-popover .row{display:flex;gap:8px;justify-content:flex-end}
+.node-popover .close{background:transparent;border:0;color:var(--muted);font-weight:900;padding:8px}
+@keyframes popoverIn{from{opacity:0;transform:translate(-50%,-47%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.learn-topline{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(max-width:660px){
+ .path-scene{height:600px}
+ .lesson-node{width:70px;height:65px}
+ .mascot{width:78px;height:105px}
+ .mascot.robot{right:-1%;top:29%}.mascot.girl{left:-1%;top:67%}
+ .mascot.robot+.mascot-bubble{right:12%;top:24%}.mascot.girl+.mascot-bubble{left:10%;top:64%}
+ .node-popover{top:43%;width:min(300px,84vw)}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -1033,6 +1081,41 @@ function codePack(t,stage){
  }
  return base;
 }
+function curriculumUnits(t){
+ const map={
+  coding:[
+   {title:'Programming foundations',items:bank.coding[0].items},
+   {title:'Control flow and loops',items:bank.coding[0].items},
+   {title:'Functions and collections',items:bank.coding[0].items},
+   {title:'Algorithms and testing',items:bank.coding[0].items}
+  ],
+  python:[
+   {title:'Python foundations',items:bank.python[0].items},
+   {title:'Conditions and loops',items:bank.python[0].items},
+   {title:'Functions and collections',items:bank.python[0].items},
+   {title:'Files, exceptions and classes',items:bank.python[0].items}
+  ],
+  javascript:[
+   {title:'JavaScript foundations',items:bank.javascript[0].items},
+   {title:'Functions, arrays and objects',items:bank.javascript[0].items},
+   {title:'DOM and browser events',items:bank.javascript[0].items},
+   {title:'Async JavaScript and APIs',items:bank.javascript[0].items}
+  ],
+  c:[
+   {title:'C foundations',items:bank.c[0].items},
+   {title:'Functions and control flow',items:bank.c[0].items},
+   {title:'Arrays and strings',items:bank.c[0].items},
+   {title:'Pointers, structs and memory',items:bank.c[0].items}
+  ],
+  mixed:[
+   {title:'Core programming ideas',items:bank.mixed[0].items},
+   {title:'Control flow and repetition',items:bank.mixed[0].items},
+   {title:'Data structures',items:bank.mixed[0].items},
+   {title:'Algorithms and testing',items:bank.mixed[0].items}
+  ]
+ };
+ return map[t]||bank[t]||bank.math;
+}
 function lessonItems(t,s,l){
  if(t==='core'||t==='math')return l===0?(bank.math[s].items):mathPack(s,l);
  if(t==='olympiad')return l===0?(bank.olympiad[s].items):olympiadPack(s,l);
@@ -1052,19 +1135,34 @@ function unitMarkup(u,s){
  const icons=['✦','▤','⚙','★','♛'];
  const nodes=positions.map((p,l)=>{
   const d=lessonDone(track,s,l),lock=!unlocked(track,s,l),cl=d?'done':lock?'locked':'current';
-  return '<button class="lesson-node '+cl+'" style="left:'+p[0]+';top:'+p[1]+'" '+(lock?'disabled':'onclick="startLesson('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l])+' lesson '+(l+1)+'">'+
-   '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l])+'</span><span class="node-label">'+(d?'DONE':lock?'LOCKED':l===0?'START':lessonTitles[l].toUpperCase())+'</span></button>';
+  return '<button class="lesson-node '+cl+'" style="left:'+p[0]+';top:'+p[1]+'" '+(lock?'disabled':'onclick="showLessonPreview('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l])+' lesson '+(l+1)+'">'+
+   '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l])+'</span></button>';
  }).join('');
  const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a'];
  const title=u.title;
  return '<section class="unit" style="--unit-a:'+palette[s%5]+';--unit-b:'+palette[(s+1)%5]+'">'+
-  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+' · '+done+' / 5 STARS</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><div class="unit-emblem">'+(['🌱','🧩','📐','🚀','🏆'][s%5])+'</div></div>'+
+  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+'</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit info"></button></div>'+
   '<div class="path-scene">'+
    '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/><path class="dots" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/></svg>'+
    '<span class="path-star" style="left:15%;top:18%">✦</span><span class="path-star" style="right:14%;top:53%;animation-delay:-1s">✧</span>'+
    mascot('robot','Aha! Keep going.','')+mascot('girl','You’ve got this!','')+
    nodes+'<div class="reward-chest" aria-label="Unit reward">🎁</div>'+
   '</div></section>';
+}
+function closeLessonPreview(){const el=$('.node-popover');if(el)el.remove()}
+function showLessonPreview(s,l){
+ const d=lessonDone(track,s,l), lock=!unlocked(track,s,l);
+ if(lock){toast('Finish the previous lesson to unlock this one.');playSound('wrong');return}
+ closeLessonPreview();
+ const u=curriculumUnits(track)[s], label=lessonTitles[l];
+ const scene=document.querySelectorAll('.path-scene')[s]; if(!scene)return;
+ const pop=document.createElement('div');pop.className='node-popover';
+ pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p><div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Review lesson':'Start lesson')+' →</button></div>';
+ scene.appendChild(pop);playSound('click');
+}
+function showUnitInfo(s){
+ const u=curriculumUnits(track)[s];
+ alert(u.title+'\\n\\n'+unitSubtitle(track,s)+'\\n\\nFive lessons form this unit. Each lesson is a short focused challenge.');
 }
 function unitSubtitle(t,s){
  if(t==='core')t='math';
@@ -1082,7 +1180,7 @@ function unitSubtitle(t,s){
 function learn(){
  const choices=subject==='math'?[['core','Core mathematics'],['olympiad','Olympiad mathematics']]:[['coding','Foundations'],['python','Python'],['javascript','JavaScript'],['c','C'],['mixed','Mixed']];
  if(!(bank[track]))track=subject==='math'?'core':'coding';
- const data=bank[track]||bank.math,total=data.length*5,completed=completedCount(track,data);
+ const data=curriculumUnits(track),total=data.length*5,completed=completedCount(track,data);
  const title=subject==='math'?'Mathematics':'Programming';
  const pct=total?completed/total*100:0;
  shell('<div class="pathhead"><div class="pathhead-copy"><div class="eyebrow">YOUR LEARNING PATH</div><h1>'+title+'</h1><p class="muted">Follow the winding trail. Every glowing circle is a new lesson, and every star moves you forward.</p><div class="course-progress"><span style="width:'+pct+'%"></span></div><div class="course-progress-label">'+completed+' STARS EARNED</div></div><button class="btn alt subject-switch" onclick="changeSubject()">⇄ Switch subject</button></div>'+
@@ -1103,7 +1201,7 @@ function renderQuestion(){
  const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?10:it[4]==='hard'?300:25):0;
  const progress=(q/items.length)*100;
  const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' hearts remaining">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
- shell('<div class="lessonbox"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+lessonTitles[lesson].toUpperCase()+' · '+((bank[track]||bank.math)[unit].title)+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(track==='olympiad'?'THINK FAST':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+(q%2===0?mascotMarkup('robot'):mascotMarkup('girl'))+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
+ shell('<div class="lessonbox"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+lessonTitles[lesson].toUpperCase()+' · '+curriculumUnits(track)[unit].title+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(track==='olympiad'?'THINK FAST':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+(q%2===0?mascotMarkup('robot'):mascotMarkup('girl'))+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
  let answered=false,remaining=seconds;
  const finish=(choice,expired)=>{
   if(answered)return;answered=true;if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
