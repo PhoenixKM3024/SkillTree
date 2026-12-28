@@ -853,7 +853,7 @@ h1{font-weight:1000;letter-spacing:-1.9px}h2,h3{font-weight:950;letter-spacing:-
 <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-globe">◎</span><span class="language-option">EN</span><span class="language-divider">/</span><span class="language-option">ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
-const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!Array.isArray(state.skippedUnits))state.skippedUnits=[];if(!state.bestScores||typeof state.bestScores!=='object'||Array.isArray(state.bestScores))state.bestScores={};if(!['en','id'].includes(state.language))state.language='en';if(!state.hasStarted)page='welcome';
+const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!Array.isArray(state.skippedUnits))state.skippedUnits=[];if(!Array.isArray(state.checkpointUnlockedUnits))state.checkpointUnlockedUnits=[];if(!state.bestScores||typeof state.bestScores!=='object'||Array.isArray(state.bestScores))state.bestScores={};if(!['en','id'].includes(state.language))state.language='en';if(!state.hasStarted)page='welcome';
 function tr(en,id){return state.language==='id'?id:en}
 function setLanguage(lang){state.language=lang==='id'?'id':'en';save();render();playSound('click');toast(state.language==='id'?'Bahasa diubah ke Indonesia':'Language switched to English')}
 function toggleLanguage(){setLanguage(state.language==='en'?'id':'en')}
@@ -1629,14 +1629,19 @@ function unitNodeCount(t,s){return 10+(stableHash(t+'::unit::'+s)%3)}
 function lessonDone(t,s,l){return state.done.includes(doneId(t,s,l))||(l===0&&state.done.includes(t+'-'+s))}
 function sectionDone(t,s){for(let l=0;l<unitNodeCount(t,s);l++)if(!lessonDone(t,s,l))return false;return true}
 function unitWasSkipped(t,s){return Array.isArray(state.skippedUnits)&&state.skippedUnits.includes(t+'-'+s)}
+function unitCheckpointUnlocked(t,s){return Array.isArray(state.checkpointUnlockedUnits)&&state.checkpointUnlockedUnits.includes(t+'-'+s)}
 function activeUnitIndex(t,data){
  for(let s=0;s<data.length;s++)if(!sectionDone(t,s)&&!unitWasSkipped(t,s))return s;
  return data.length;
 }
+function canOfferChapterCheckpoint(t,s,data){
+ const active=activeUnitIndex(t,data);
+ return s>active&&!sectionDone(t,s)&&!unitWasSkipped(t,s)&&!unitCheckpointUnlocked(t,s)&&!unlocked(t,s,0);
+}
 function unlocked(t,s,l){
  if(l>0)return lessonDone(t,s,l-1);
- if(unitWasSkipped(t,s))return true;
- for(let p=0;p<s;p++)if(!sectionDone(t,p)&&!unitWasSkipped(t,p))return false;
+ if(unitWasSkipped(t,s)||unitCheckpointUnlocked(t,s))return true;
+ for(let p=0;p<s;p++)if(!sectionDone(t,p)&&!unitWasSkipped(t,p)&&!unitCheckpointUnlocked(t,p))return false;
  return true;
 }
 function completedCount(t,data){
@@ -2359,8 +2364,9 @@ function reviewNodeMarkup(s,threshold,index,points,height){
 function unitMarkup(u,s){
  const count=unitNodeCount(track,s),done=Array.from({length:count},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
  const data=curriculumUnits(track),active=activeUnitIndex(track,data);
- const cleared=sectionDone(track,s),skipped=unitWasSkipped(track,s),isCurrent=s===active;
- const isUpcoming=s===active+1&&s>0&&s<data.length&&!unlocked(track,s,0)&&!cleared&&!skipped;
+ const cleared=sectionDone(track,s),skipped=unitWasSkipped(track,s),checkpointUnlocked=unitCheckpointUnlocked(track,s);
+ const isCurrent=s===active;
+ const canCheckpoint=canOfferChapterCheckpoint(track,s,data);
  const layout=buildPathPoints(track,s,count),points=layout.points,height=layout.height;
  const icons=['✦','▤','⚙','★','♛','✧','⌘','◈','✺','✦','⚡','✹'];
  const nodes=points.map((p,l)=>{
@@ -2372,11 +2378,11 @@ function unitMarkup(u,s){
  const theme=palette[s%palette.length],next=palette[(s+1)%palette.length];
  const chests=chestThresholds(count).map((threshold,index)=>chestMarkup(s,threshold,index,points,height)).join('');
  const reviews=[4,8].filter(n=>n<count).map((n,i)=>reviewNodeMarkup(s,n,i,points,height)).join('');
- const status=cleared?tr('CHAPTER CLEARED','BAB SELESAI'):skipped?tr('CHECKPOINT PASSED','TES LULUS'):isCurrent?tr('IN PROGRESS','SEDANG DIPELAJARI'):isUpcoming?tr('UP NEXT','BERIKUTNYA'):tr('LOCKED','TERKUNCI');
- const statusClass=cleared?'cleared':skipped?'skipped':isCurrent?'current':isUpcoming?'upcoming':'locked';
- const checkpoint=isUpcoming?
-  '<div class="chapter-checkpoint"><div class="chapter-checkpoint-icon">📘</div><div class="chapter-checkpoint-copy"><div class="chapter-checkpoint-kicker">'+tr('CHAPTER CHECKPOINT','TES AKHIR BAB')+' · '+tr('UNIT','BAB')+' '+s+'</div><strong>'+tr('Already know the previous chapter?','Sudah menguasai bab sebelumnya?')+'</strong><p>'+tr('Take a 10-question summary test on','Kerjakan tes rangkuman 10 soal dari')+' <b>'+chapterSkipText(localUnitTitle(data[s-1].title))+'</b>. '+tr('Score 8/10 to unlock this chapter.','Raih nilai 8/10 untuk membuka bab ini.')+'</p></div><button class="chapter-checkpoint-button" onclick="showChapterSkip('+s+')">'+tr('Take test','Mulai tes')+' <span>→</span></button></div>':'';
- return '<section class="unit '+(isCurrent?'unit-current':'')+' '+(isUpcoming?'unit-upcoming':'')+'" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
+ const status=cleared?tr('CHAPTER CLEARED','BAB SELESAI'):checkpointUnlocked?tr('TEST PASSED','TES LULUS'):skipped?tr('BYPASSED','DILEWATI'):isCurrent?tr('IN PROGRESS','SEDANG DIPELAJARI'):canCheckpoint?tr('CHECKPOINT AVAILABLE','TES TERSEDIA'):tr('LOCKED','TERKUNCI');
+ const statusClass=cleared?'cleared':checkpointUnlocked?'skipped':skipped?'locked':isCurrent?'current':canCheckpoint?'upcoming':'locked';
+ const checkpoint=canCheckpoint?
+  '<div class="chapter-checkpoint"><div class="chapter-checkpoint-icon">📘</div><div class="chapter-checkpoint-copy"><div class="chapter-checkpoint-kicker">'+tr('CHAPTER CHECKPOINT','TES BAB')+' · '+tr('UNIT','BAB')+' '+(s+1)+'</div><strong>'+tr('Already know this chapter?','Sudah menguasai bab ini?')+'</strong><p>'+tr('Take a 10-question test covering','Kerjakan tes 10 soal yang merangkum')+' <b>'+chapterSkipText(localUnitTitle(data[s].title))+'</b>. '+tr('Score 8/10 to unlock it.','Raih nilai 8/10 untuk membukanya.')+'</p></div><button class="chapter-checkpoint-button" onclick="showChapterSkip('+s+')">'+tr('Take test','Mulai tes')+' <span>→</span></button></div>':'';
+ return '<section class="unit '+(isCurrent?'unit-current':'')+' '+(canCheckpoint?'unit-upcoming':'')+'" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
   '<div class="unitbar"><div class="unitbar-copy"><div class="unitbar-meta"><span class="eyebrow">'+tr('UNIT','BAB')+' '+(s+1)+' · '+done+' / '+count+' '+tr('STARS','BINTANG')+'</span><span class="unit-status '+statusClass+'">'+status+'</span></div><h3>'+localUnitTitle(u.title)+'</h3><p>'+ (state.language==='id'?tr('Build knowledge step by step.','Bangun pemahaman selangkah demi selangkah.'):unitSubtitle(track,s))+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="'+tr('Unit guidebook','Panduan unit')+'">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
   checkpoint+
   '<div class="path-scene" style="height:'+height+'px">'+
@@ -2386,25 +2392,24 @@ function unitMarkup(u,s){
   '</div></section>';
 }
 
-function chapterSummaryItems(t,sourceUnit){
- const lessonCount=unitNodeCount(t,sourceUnit),questionCount=10,selected=[];
+function chapterSummaryItems(t,targetUnit){
+ const lessonCount=unitNodeCount(t,targetUnit),questionCount=10,selected=[];
  for(let i=0;i<questionCount;i++){
   const lessonIndex=Math.round(i*(lessonCount-1)/(questionCount-1));
-  const group=lessonItems(t,sourceUnit,lessonIndex);
+  const group=lessonItems(t,targetUnit,lessonIndex);
   selected.push(randomPick(group));
  }
  return selected;
 }
 function showChapterSkip(target){
  const data=curriculumUnits(track),active=activeUnitIndex(track,data);
- if(target<=0||target>=data.length||target!==active+1||unlocked(track,target,0)||sectionDone(track,target)||unitWasSkipped(track,target)){
+ if(target<=active||target>=data.length||!canOfferChapterCheckpoint(track,target,data)){
   toast(tr('This chapter does not need a checkpoint.','Bab ini tidak memerlukan tes pembuka.'));
   return;
  }
- const source=target-1;
  chapterSkipSession={
-  track,source,target,
-  items:chapterSummaryItems(track,source),
+  track,source:target,target,
+  items:chapterSummaryItems(track,target),
   answers:Array(10).fill(null),
   index:0
  };
@@ -2413,7 +2418,7 @@ function showChapterSkip(target){
 }
 let chapterSkipSession=null;
 function closeChapterSkip(){
- const layer=document.querySelector('.chapter-skip-overlay');
+ const layer=document.querySelector('.chapter-check-overlay');
  if(layer)layer.remove();
  chapterSkipSession=null;
 }
@@ -2422,11 +2427,11 @@ function chapterSkipText(value){
 }
 function renderChapterSkip(){
  const session=chapterSkipSession;if(!session)return;
- let layer=document.querySelector('.chapter-skip-overlay');
+ let layer=document.querySelector('.chapter-check-overlay');
  if(!layer){layer=document.createElement('div');layer.className='chapter-check-overlay';layer.addEventListener('click',e=>{if(e.target===layer)closeChapterSkip()});document.body.appendChild(layer)}
  const item=session.items[session.index],data=curriculumUnits(session.track),count=session.items.length,selected=session.answers[session.index];
  const picked=selected===null?null:Number(selected);
- layer.innerHTML='<section class="chapter-check-dialog" role="dialog" aria-modal="true" aria-label="'+tr('Chapter checkpoint','Tes akhir bab')+'"><div class="chapter-check-top"><div><div class="eyebrow">'+tr('CHAPTER CHECKPOINT','TES AKHIR BAB')+'</div><h2>'+tr('Prove what you know','Buktikan pemahamanmu')+'</h2></div><button class="chapter-check-close" type="button" aria-label="'+tr('Close','Tutup')+'" onclick="closeChapterSkip()">×</button></div><div class="chapter-check-context"><span>📚</span><div><small>'+tr('TESTING YOUR KNOWLEDGE OF','MENGUJI PEMAHAMANMU TENTANG')+'</small><b>'+chapterSkipText(localUnitTitle(data[session.source].title))+'</b></div></div><div class="chapter-check-progress"><div><span>'+tr('QUESTION','SOAL')+' '+(session.index+1)+' / '+count+'</span><b>'+tr('PASS: 8/10','LULUS: 8/10')+'</b></div><div class="chapter-check-track"><span style="width:'+(((session.index+(picked!==null?1:0))/count)*100)+'%"></span></div></div><div class="chapter-check-question">'+chapterSkipText(translateLearningText(item[0]))+'</div><div class="chapter-check-answers">'+item[1].map((answer,i)=>'<button type="button" class="chapter-check-choice '+(picked===i?'selected':'')+'" data-chapter-choice="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+chapterSkipText(translateLearningText(answer))+'</button>').join('')+'</div><div class="chapter-check-footer"><span>'+tr('10 questions · No hints','10 soal · Tanpa petunjuk')+'</span><button type="button" class="btn chapter-check-next" id="chapterCheckNext" '+(picked===null?'disabled':'')+'>'+(session.index===count-1?tr('Submit test','Kumpulkan tes'):tr('Next question','Soal berikutnya')+' →')+'</button></div></section>';
+ layer.innerHTML='<section class="chapter-check-dialog" role="dialog" aria-modal="true" aria-label="'+tr('Chapter checkpoint','Tes bab')+'"><div class="chapter-check-top"><div><div class="eyebrow">'+tr('CHAPTER CHECKPOINT','TES BAB')+'</div><h2>'+tr('Prove what you know','Buktikan pemahamanmu')+'</h2></div><button class="chapter-check-close" type="button" aria-label="'+tr('Close','Tutup')+'" onclick="closeChapterSkip()">×</button></div><div class="chapter-check-context"><span>📚</span><div><small>'+tr('TESTING YOUR KNOWLEDGE OF','MENGUJI PEMAHAMANMU TENTANG')+'</small><b>'+chapterSkipText(localUnitTitle(data[session.target].title))+'</b></div></div><div class="chapter-check-progress"><div><span>'+tr('QUESTION','SOAL')+' '+(session.index+1)+' / '+count+'</span><b>'+tr('PASS: 8/10','LULUS: 8/10')+'</b></div><div class="chapter-check-track"><span style="width:'+(((session.index+(picked!==null?1:0))/count)*100)+'%"></span></div></div><div class="chapter-check-question">'+chapterSkipText(translateLearningText(item[0]))+'</div><div class="chapter-check-answers">'+item[1].map((answer,i)=>'<button type="button" class="chapter-check-choice '+(picked===i?'selected':'')+'" data-chapter-choice="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+chapterSkipText(translateLearningText(answer))+'</button>').join('')+'</div><div class="chapter-check-footer"><span>'+tr('10 questions · Chapter summary','10 soal · Rangkuman bab')+'</span><button type="button" class="btn chapter-check-next" id="chapterCheckNext" '+(picked===null?'disabled':'')+'>'+(session.index===count-1?tr('Submit test','Kumpulkan tes'):tr('Next question','Soal berikutnya')+' →')+'</button></div></section>';
  const buttons=layer.querySelectorAll('[data-chapter-choice]');
  buttons.forEach(button=>button.addEventListener('click',()=>{
   session.answers[session.index]=Number(button.dataset.chapterChoice);
@@ -2444,17 +2449,24 @@ function renderChapterSkip(){
 function finishChapterSkip(){
  const session=chapterSkipSession;if(!session)return;
  const score=session.items.reduce((sum,item,i)=>sum+(session.answers[i]===item[2]?1:0),0);
- const passed=score>=8,layer=document.querySelector('.chapter-skip-overlay');
+ const passed=score>=8,layer=document.querySelector('.chapter-check-overlay');
  if(!layer)return;
  const missed=session.items.map((item,i)=>({item,answer:session.answers[i],index:i})).filter(x=>x.answer!==x.item[2]);
  const review=missed.length?'<details class="chapter-check-review"><summary>'+tr('Review missed questions','Tinjau soal yang terlewat')+' ('+missed.length+')</summary>'+missed.map(x=>'<div class="chapter-check-missed"><b>'+tr('Question','Soal')+' '+(x.index+1)+': '+chapterSkipText(translateLearningText(x.item[0]))+'</b><p>'+tr('Correct answer: ','Jawaban benar: ')+chapterSkipText(translateLearningText(x.item[1][x.item[2]]))+'</p><small>'+chapterSkipText(translateLearningText(x.item[3]))+'</small></div>').join('')+'</details>':'';
- layer.innerHTML='<section class="chapter-check-dialog chapter-check-result" role="dialog" aria-modal="true" aria-label="'+tr('Checkpoint result','Hasil tes bab')+'"><div class="chapter-check-result-icon">'+(passed?'🏆':'📖')+'</div><div class="eyebrow">'+(passed?tr('CHECKPOINT PASSED','TES BERHASIL'):tr('KEEP PRACTISING','TERUS BERLATIH'))+'</div><h2>'+(passed?tr('Chapter unlocked!','Bab berhasil dibuka!'):tr('Almost there.','Hampir berhasil.'))+'</h2><div class="chapter-check-score">'+score+'<span> / 10</span></div><p>'+(passed?tr('You showed you understand the previous chapter. The next chapter is now open.','Kamu membuktikan pemahamanmu tentang bab sebelumnya. Bab berikutnya sekarang terbuka.'):tr('You need at least 8 correct answers. Review the questions and try again when you are ready.','Kamu perlu menjawab minimal 8 soal dengan benar. Pelajari kembali soal-soalnya dan coba lagi saat siap.'))+'</p>'+review+'<div class="chapter-check-result-actions">'+(passed?'<button class="btn" onclick="acceptChapterSkip()">'+tr('Continue to next chapter','Lanjut ke bab berikutnya')+' →</button>':'<button class="btn" onclick="showChapterSkip('+session.target+')">'+tr('Retake checkpoint','Ulangi tes')+'</button><button class="tab" onclick="closeChapterSkip()">'+tr('Back to learning','Kembali belajar')+'</button>')+'</div></section>';
+ layer.innerHTML='<section class="chapter-check-dialog chapter-check-result" role="dialog" aria-modal="true" aria-label="'+tr('Checkpoint result','Hasil tes bab')+'"><div class="chapter-check-result-icon">'+(passed?'🏆':'📖')+'</div><div class="eyebrow">'+(passed?tr('CHECKPOINT PASSED','TES BERHASIL'):tr('KEEP PRACTISING','TERUS BERLATIH'))+'</div><h2>'+(passed?tr('Chapter unlocked!','Bab berhasil dibuka!'):tr('Almost there.','Hampir berhasil.'))+'</h2><div class="chapter-check-score">'+score+'<span> / 10</span></div><p>'+(passed?tr('You demonstrated knowledge of this chapter. It is now unlocked.','Kamu membuktikan pemahamanmu tentang bab ini. Bab tersebut sekarang terbuka.'):tr('You need at least 8 correct answers. Review the questions and try again when you are ready.','Kamu perlu menjawab minimal 8 soal dengan benar. Pelajari kembali soal-soalnya dan coba lagi saat siap.'))+'</p>'+review+'<div class="chapter-check-result-actions">'+(passed?'<button class="btn" onclick="acceptChapterSkip()">'+tr('Continue to chapter','Lanjut ke bab')+' →</button>':'<button class="btn" onclick="showChapterSkip('+session.target+')">'+tr('Retake checkpoint','Ulangi tes')+'</button><button class="tab" onclick="closeChapterSkip()">'+tr('Back to learning','Kembali belajar')+'</button>')+'</div></section>';
  if(passed){
-  const key=session.track+'-'+session.target;
+  const targetKey=session.track+'-'+session.target;
   if(!Array.isArray(state.skippedUnits))state.skippedUnits=[];
-  if(!state.skippedUnits.includes(key))state.skippedUnits.push(key);
+  // Bypass every unfinished chapter between the learner's current chapter and the tested chapter.
+  const data=curriculumUnits(session.track),active=activeUnitIndex(session.track,data);
+  for(let unitIndex=active;unitIndex<session.target;unitIndex++){
+   const key=session.track+'-'+unitIndex;
+   if(!sectionDone(session.track,unitIndex)&&!state.skippedUnits.includes(key))state.skippedUnits.push(key);
+  }
+  if(!Array.isArray(state.checkpointUnlockedUnits))state.checkpointUnlockedUnits=[];
+  if(!state.checkpointUnlockedUnits.includes(targetKey))state.checkpointUnlockedUnits.push(targetKey);
   state.chapterSkips=state.chapterSkips||{};
-  state.chapterSkips[key]={score,total:10,sourceUnit:session.source,date:new Date().toISOString()};
+  state.chapterSkips[targetKey]={score,total:10,chapter:session.target,date:new Date().toISOString()};
   save();playSound('unlock');sayRandom('jak','correct');
  }
 }
@@ -2464,7 +2476,7 @@ function acceptChapterSkip(){
  closeChapterSkip();render();
  const section=document.querySelectorAll('.unit')[target];
  if(section)section.scrollIntoView({behavior:'smooth',block:'start'});
- toast(tr('New chapter unlocked!','Bab baru berhasil dibuka!'));
+ toast(tr('Chapter unlocked!','Bab berhasil dibuka!'));
 }
 
 function closeLessonPreview(){
