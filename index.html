@@ -93,14 +93,14 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .path-star{position:absolute;z-index:1;color:#f1c451;font-size:19px;animation:twinkle 2.8s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.35;transform:scale(.7) rotate(25deg)}}
 .mascot{position:absolute;z-index:2;width:112px;height:138px;filter:drop-shadow(0 8px 7px #162c1720);animation:mascotFloat 3.2s ease-in-out infinite;pointer-events:none}
-.mascot.robot{right:1.5%;top:28%}.mascot.girl{left:0;top:59%;animation-delay:-1.4s}
+.mascot.robot{right:1.5%;top:28%}.mascot.girl{left:0;top:66%;animation-delay:-1.4s}
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 .mascot .eye{transform-origin:center;animation:blink 4.5s infinite}
 @keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
 .mascot .arm{transform-origin:50% 15%;animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{0%,65%,100%{transform:rotate(0)}76%,88%{transform:rotate(-17deg)}}
 .mascot-bubble{position:absolute;z-index:4;padding:8px 11px;border-radius:14px 14px 14px 3px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 12px #152b1d13;color:var(--ink);font-size:11px;font-weight:900;white-space:nowrap;animation:bubbleBob 3s ease-in-out infinite;pointer-events:none}
-.mascot.robot+.mascot-bubble{right:17%;top:25%}.mascot.girl+.mascot-bubble{left:16%;top:56%;animation-delay:-1s}
+.mascot.robot+.mascot-bubble{right:17%;top:25%}.mascot.girl+.mascot-bubble{left:16%;top:63%;animation-delay:-1s}
 @keyframes bubbleBob{50%{transform:translateY(-4px)}}
 .reward-chest{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:35px;filter:drop-shadow(0 5px 0 #bb8224);animation:chestBob 2.5s ease-in-out infinite}
 @keyframes chestBob{50%{transform:translate(-50%,-5px)}}
@@ -144,8 +144,8 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 @media(max-width:660px){
  .top{height:60px;padding-inline:12px}.brand{font-size:18px}.mark{width:34px;height:34px}.pill{padding:7px 8px;font-size:11px}.iconbtn{width:36px;height:36px}
  .wrap{margin:17px auto;width:calc(100% - 20px)}.pathhead{display:block}.pathhead h1{font-size:31px}.subject-switch{margin-top:14px}
- .path-scene{height:640px}.lesson-node{width:76px;height:72px}.mascot{width:82px;height:110px}.mascot.robot{right:0;top:27%}.mascot.girl{left:-2px;top:61%}
- .mascot.robot+.mascot-bubble{right:14%;top:24%}.mascot.girl+.mascot-bubble{left:12%;top:58%}
+ .path-scene{height:640px}.lesson-node{width:76px;height:72px}.mascot{width:82px;height:110px}.mascot.robot{right:0;top:27%}.mascot.girl{left:-2px;top:68%}
+ .mascot.robot+.mascot-bubble{right:14%;top:24%}.mascot.girl+.mascot-bubble{left:12%;top:65%}
  .unitbar{min-height:75px;padding:14px 15px}.unitbar h3{font-size:17px}.unit-emblem{width:42px;height:42px}
  .lessonbox{padding:18px 15px;margin-top:10px}.bottom{height:66px}.bottom button{font-size:19px}
 }
@@ -277,7 +277,7 @@ const bank={
 
 const lessonTitles=['Learn','Practice','Build','Challenge','Mastery'];
 const nodeXY=[['50%','5.5%'],['29%','24%'],['71%','42.5%'],['29%','61%'],['50%','79.5%']];
-let audioCtx=null,toastTimer=null;
+let audioCtx=null,toastTimer=null,currentVoiceAudio=null;
 function save(){localStorage.setItem(key,JSON.stringify(state));$('#xp').textContent=state.xp;$('#gems').textContent=state.gems;$('#streak').textContent=state.streak}
 function shell(html){$('#app').innerHTML='<div class="page">'+html+'</div>'}
 function toast(message){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
@@ -290,14 +290,21 @@ function playSound(kind){
   notes.forEach((n,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='wrong'?'triangle':'sine';o.frequency.setValueAtTime(n,now+i*.085);g.gain.setValueAtTime(.0001,now+i*.085);g.gain.exponentialRampToValueAtTime(kind==='click'?.025:.045,now+i*.085+.018);g.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.18);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.085);o.stop(now+i*.085+.2)});
  }catch(e){}
 }
+const characterLines={
+ jak:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/d3a76dd0-d636-4a30-949a-efc75640f7bb/baf30e04-34d1-4532-b199-b30229607b89.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/74a17f04-9a95-4aee-a8eb-881ba48db4a0/1739f020-300a-4843-bd8c-166232d5b244.mp3'},
+ scilly:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/f36df9e9-32f4-403d-9303-e714b391130b/a6432607-f013-4c5a-9bb0-04302e3c8534.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/c2a1c410-41bc-43da-826c-3e1de246182b/9c26c82b-b46a-4c28-9671-031ded5553ec.mp3'}
+};
 function sayLine(line,speaker){
- if(!state.voice||!('speechSynthesis' in window))return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(line);u.rate=speaker==='jak'?1.05:1.0;u.pitch=speaker==='jak'?.8:1.18;u.volume=.72;speechSynthesis.speak(u)}catch(e){}
+ if(!state.voice)return;
+ const src=characterLines[speaker]&&characterLines[speaker][line];
+ if(!src)return;
+ try{if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{})}catch(e){}
 }
 function go(p){const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
 function home(){subject=subject||'math';track=track||'core';learn()}
-function changeSubject(){subject=subject==='math'?'coding':'math';track=subject==='math'?'core':'coding';playSound('click');render()}
-function selectTrack(t){track=t;render();window.scrollTo({top:0,behavior:'smooth'})}
+function changeSubject(){playSound('click');transitionRender(()=>{subject=subject==='math'?'coding':'math';track=subject==='math'?'core':'coding'})}
+function transitionRender(action){const f=$('#fade');f.classList.add('on');setTimeout(()=>{action();render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},190)}
+function selectTrack(t){transitionRender(()=>{track=t})}
 function doneId(t,s,l){return t+'-'+s+'-'+l}
 function lessonDone(t,s,l){return state.done.includes(doneId(t,s,l))||(l===0&&state.done.includes(t+'-'+s))}
 function sectionDone(t,s){for(let l=0;l<5;l++)if(!lessonDone(t,s,l))return false;return true}
@@ -360,7 +367,7 @@ function olympiadPack(section,stage){
  return [
   numeric('The sum of three consecutive integers is '+(60+6*n)+'. What is the middle integer?',(60+6*n)/3,'The middle of three consecutive integers is their average.','quick'),
   numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
-  mc('A two-digit number has digit sum '+(7+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+2)+(n+5)),''+(10*(n+1)+(n+6)),''+(10*(n+3)+(n+4)),''+(10*(n+2)+(n+6))],0,'Let the digits be a and b. Their sum is '+(7+2*n)+' and b − a = 3, so the number is '+(10*(n+2)+(n+5))+'.','standard'),
+  mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3, so the number is '+(10*(n+1)+(n+4))+'.','standard'),
   numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
   numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+(5+n)+'.',((5+n)%2===0?1:0)+1,'It is one more than the least common multiple of the divisors.','standard'),
   mc('A fair coin is tossed '+(2+n)+' times. What is the probability of exactly one head?',['1/4',''+(2+n)+'/'+(2**(2+n)),'1/2','3/8'],1,'Choose the position of the single head, then divide by all equally likely outcomes.','standard'),
@@ -515,7 +522,7 @@ function learn(){
 }
 function startLesson(s,l){
  if(!unlocked(track,s,l)){toast('Complete the lesson before this one to unlock the path.');playSound('wrong');return}
- unit=s;lesson=l;q=0;score=0;lessonHearts=5;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});
+ const begin=()=>{unit=s;lesson=l;q=0;score=0;lessonHearts=5;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})};const f=$('#fade');f.classList.add('on');setTimeout(()=>{begin();f.classList.remove('on')},190);
 }
 let lessonHearts=5;
 function currentItems(){return lessonItems(track,unit,lesson)}
@@ -535,7 +542,7 @@ function renderQuestion(){
   const fb=$('#feedback');fb.textContent=expired?'Time is up. '+it[3]:correct?(score%3===0?'Aha! That’s correct! ':'That’s correct! ')+it[3]:'Not quite. '+it[3];
   const area=$('#feedbackArea');area.classList.toggle('good',correct);area.classList.toggle('bad',!correct);
   document.querySelector('.lesson-hearts').innerHTML=[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('');
-  if(correct){playSound('correct');if(score%3===0)sayLine('Aha! That’s correct!','jak')}else{playSound('wrong');sayLine('You can do this. Try the next one!','scilly')}
+  if(correct){playSound('correct');const speaker=q%2===0?'jak':'scilly';sayLine(score%3===0?'aha':'correct',speaker)}else{playSound('wrong')}
   $('#next').classList.remove('hidden');$('#next').textContent=lessonHearts===0?'See results →':'Continue →';
  };
  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer,false));
@@ -546,7 +553,7 @@ function completeLesson(items,failed){
  const id=doneId(track,unit,lesson);
  if(!failed&&!lessonDone(track,unit,lesson))state.done.push(id);
  const earned=failed?0:score*10+15;
- if(!failed){state.xp+=earned;state.gems+=5;playSound('complete');sayLine('Amazing work! You earned a star!','scilly')}
+ if(!failed){state.xp+=earned;state.gems+=5;playSound('complete');sayLine('aha','scilly')}
  save();
  shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':'🏆')+'</div><div class="eyebrow">'+(failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this lesson.':'+'+earned+' XP · +5 gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="go(\'learn\')">Back to path</button><button class="btn alt" onclick="startLesson('+unit+','+lesson+')">Try again</button></div></div>');
 }
