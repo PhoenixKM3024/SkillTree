@@ -1566,7 +1566,7 @@ main#app.wrap{width:94vw!important;max-width:1480px!important;margin:28px auto 1
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
-<aside class="music-dock waiting collapsed" id="musicDock" aria-label="Background music">
+<aside class="music-dock waiting collapsed" id="musicDock" style="position:fixed!important;right:20px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important" aria-label="Background music">
  <div class="music-dock-head"><div class="music-mini-mark">♫</div><div class="music-row"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-time" id="musicTime">0:00 / 1:00</div></div><button class="music-collapse" id="musicCollapse" type="button" aria-label="Expand music player" title="Expand player" onclick="toggleMusicDock()">⌃</button></div>
  <div class="music-details" id="musicDetails">
   <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
@@ -1578,9 +1578,10 @@ main#app.wrap{width:94vw!important;max-width:1480px!important;margin:28px auto 1
   <div class="music-status" id="musicStatus" aria-live="polite">Tap play to listen</div>
  </div>
 </aside>
-<button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-option"><span class="language-flag">🇺🇸</span> EN</span><span class="language-divider">·</span><span class="language-option"><span class="language-flag">🇮🇩</span> ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
+<button class="language-switch" id="languageSwitch" style="position:fixed!important;left:20px!important;right:auto!important;bottom:20px!important;top:auto!important;z-index:1001!important" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-option"><span class="language-flag">🇺🇸</span> EN</span><span class="language-divider">·</span><span class="language-option"><span class="language-flag">🇮🇩</span> ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
 <script>
-const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
+const $=s=>document.querySelector(s);
+positionFloatingControls();let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
 const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!Array.isArray(state.skippedUnits))state.skippedUnits=[];if(!Array.isArray(state.checkpointUnlockedUnits))state.checkpointUnlockedUnits=[];if(!state.bestScores||typeof state.bestScores!=='object'||Array.isArray(state.bestScores))state.bestScores={};if(!['en','id'].includes(state.language))state.language='en';if(!state.hasStarted)page='welcome';
 function tr(en,id){return state.language==='id'?id:en}
 function setLanguage(lang){state.language=lang==='id'?'id':'en';save();render();playSound('click');toast(state.language==='id'?'Bahasa diubah ke Indonesia':'Language switched to English')}
@@ -3411,6 +3412,8 @@ function musicPosition(){
  if(!localMusicContext)return musicOffset;
  return Math.min(musicDuration(musicIndex),Math.max(0,musicOffset+(musicPlaying?localMusicContext.currentTime-musicStartedAt:0)));
 }
+function positionFloatingControls(){const mobile=window.matchMedia('(max-width:760px)').matches;const lang=$('#languageSwitch'),music=$('#musicDock');if(lang){lang.style.setProperty('left',mobile?'10px':'20px','important');lang.style.setProperty('right','auto','important');lang.style.setProperty('bottom',mobile?'86px':'20px','important');lang.style.setProperty('top','auto','important')}if(music){music.style.setProperty('right',mobile?'10px':'20px','important');music.style.setProperty('left','auto','important');music.style.setProperty('bottom',mobile?'86px':'18px','important');music.style.setProperty('top','auto','important')}}
+window.addEventListener('resize',positionFloatingControls,{passive:true});
 function toggleMusicDock(){const dock=$('#musicDock');if(!dock)return;const collapsed=dock.classList.toggle('collapsed');const button=$('#musicCollapse');if(button){button.textContent=collapsed?'⌃':'⌄';button.setAttribute('aria-label',collapsed?'Expand music player':'Collapse music player');button.title=collapsed?'Expand player':'Collapse player'}dock.setAttribute('aria-expanded',String(!collapsed))}
 function updateMusicDock(){
  const trackInfo=studyPlaylist[musicIndex],title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay');
