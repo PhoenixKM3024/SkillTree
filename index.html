@@ -151,13 +151,29 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+.welcome-shell{min-height:calc(100vh - 170px);display:grid;place-items:center;padding:28px 0}
+.welcome-card{width:min(100%,760px);padding:clamp(22px,5vw,42px);display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:30px;box-shadow:0 7px 0 var(--line),0 18px 44px #102b1b12;overflow:hidden}
+.welcome-card h1{font-size:clamp(30px,5vw,44px);line-height:1.02;letter-spacing:-1.6px;margin:10px 0 12px}
+.welcome-card p{color:var(--muted);line-height:1.55}
+.welcome-art{position:relative;display:grid;place-items:center;min-height:280px;background:radial-gradient(circle at 50% 48%,var(--soft),transparent 67%)}
+.welcome-art .mascot{position:relative;inset:auto;width:160px;height:195px;pointer-events:none;animation:mascotFloat 3s ease-in-out infinite}
+.welcome-art .mascot-bubble{top:12px;right:6%;left:auto}
+.auth-options{display:grid;gap:10px;margin-top:22px}
+.auth-option{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border:2px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);font-weight:900;box-shadow:0 3px 0 var(--line)}
+.auth-option[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.auth-option.primary{background:#48c878;border-color:#249d56;color:#083c20;box-shadow:0 4px 0 #23894a}
+.auth-note{font-size:12px!important;margin-top:14px}
+.auth-status{font-size:12px;background:var(--soft);border:1px solid var(--line);color:var(--muted);padding:10px 12px;border-radius:12px;margin-top:12px}
+@media(max-width:650px){.welcome-shell{min-height:calc(100vh - 100px);padding:12px 0 40px}.welcome-card{grid-template-columns:1fr;gap:7px;padding:22px}.welcome-art{min-height:155px;order:-1}.welcome-art .mascot{width:112px;height:138px}.welcome-art .mascot-bubble{top:0;right:4%}}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav><div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
-const key='skilltree-progress-v1';let state=JSON.parse(localStorage.getItem(key)||'null')||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner'};
+const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!state.hasStarted)page='welcome';
 const bank={
  math:[
   {title:'Number sense',items:[
@@ -421,6 +437,10 @@ function sayLine(line,speaker){
  try{if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{})}catch(e){}
 }
 function go(p){const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
+function welcome(){
+ shell('<section class="welcome-shell"><div class="welcome-card"><div><div class="eyebrow">A LITTLE PROGRESS EVERY DAY</div><h1>Build your skills.<br>Unlock your world.</h1><p>Learn mathematics and programming through short challenges, colourful paths and friendly characters cheering you on.</p><div class="auth-options"><button class="auth-option" disabled title="Account authentication is not configured yet">G&nbsp; Continue with Google <span class="small">· setup needed</span></button><button class="auth-option" disabled title="Email verification is not configured yet">✉&nbsp; Continue with email <span class="small">· setup needed</span></button><button class="auth-option primary" onclick="startGuest()">Continue as a guest&nbsp; →</button></div><div class="auth-status">Guest progress is saved on this browser only. Google sign-in, email verification and cross-device sync need an authentication backend before they can be enabled.</div></div><div class="welcome-art">'+mascot('robot','Ready when you are!','')+'</div></div></section>');
+}
+function startGuest(){state.guest=true;state.hasStarted=true;save();go('learn')}
 function home(){subject=subject||'math';track=track||'core';learn()}
 function changeSubject(){playSound('click');transitionRender(()=>{subject=subject==='math'?'coding':'math';track=subject==='math'?'core':'coding'})}
 function transitionRender(action){const f=$('#fade');f.classList.add('on');setTimeout(()=>{action();render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},190)}
@@ -834,12 +854,12 @@ function league(){
 function profile(){
  shell('<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>'+state.name+'</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>'+state.xp+'</strong></div><div class="profile-row"><b>Gems</b><strong>'+state.gems+'</strong></div><div class="profile-row"><b>Completed lessons</b><strong>'+state.done.length+'</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">'+(state.dark?'Dark mode':'Light mode')+'</button></div><div class="profile-row"><b>Sound effects</b><button class="btn alt" onclick="toggleSound()">'+(state.sound===false?'Sound off':'Sound on')+'</button></div><div class="profile-row"><b>Character voices</b><button class="btn alt" onclick="toggleVoice()">'+(state.voice?'Voices on':'Voices off')+'</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning progress</button></div></div>');
 }
-function render(){save();document.body.classList.toggle('dark',!!state.dark);({home,learn,practice,league,profile}[page]||home)()}
+function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'flex';({welcome,home,learn,practice,league,profile}[page]||home)()}
 function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();render()}
 function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
 function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
 function editName(){const n=prompt('Choose a display name',state.name);if(n&&n.trim()){state.name=n.trim().slice(0,22);save();render()}}
-function resetProgress(){if(confirm('Reset XP, gems and completed lessons in this browser?')){state.xp=0;state.gems=0;state.done=[];save();render()}}
+function resetProgress(){if(confirm('Reset XP, gems and completed lessons in this browser?')){state.xp=0;state.gems=0;state.done=[];state.hasStarted=true;save();render()}}
 function authInfo(){alert('Google sign-in and email verification need a configured authentication provider and project credentials. Guest mode is available now; no fake sign-in is shown as working.')}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 $('#theme').onclick=toggleTheme;
