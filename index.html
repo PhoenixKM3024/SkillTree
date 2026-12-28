@@ -312,7 +312,7 @@ const bank={
    ['How many diagonals does a hexagon have?',['6','8','9','12'],2,'n(n−3)/2 = 6×3/2 = 9.','quick'],
    ['A two-digit number has digit sum 9. Reversing its digits increases it by 27. The number is…',['36','45','54','63'],0,'Let the digits be a and b. a+b=9 and b−a=3, so a=3 and b=6.','standard'],
    ['A rectangle has perimeter 34 and integer side lengths. How many different unordered pairs of side lengths are possible?',['4','7','8','9'],1,'a+b=17. The positive unordered pairs are (1,16) through (8,9): 8 pairs.','standard'],
-   ['Find the smallest positive integer that leaves remainder 1 when divided by 2, 3, 4, and 5.',['31','41','51','61'],3,'The number is 1 more than lcm(2,3,4,5)=60, so 61.','standard'],
+   ['Find the smallest integer greater than 5 that leaves remainder 1 when divided by 2, 3, 4, and 5.',['31','41','51','61'],3,'The number is 1 more than lcm(2,3,4,5)=60, so 61.','standard'],
    ['A fair coin is tossed three times. What is the probability of getting exactly two heads?',['1/8','1/4','3/8','1/2'],2,'There are 3 favourable outcomes among 8 equally likely outcomes.','standard'],
    ['Find the sum of all integers from 1 to 100 that are not divisible by 5.',['4000','4050','4100','4200'],0,'The total is 5050. Multiples of 5 sum to 5(1+…+20)=1050. Difference: 4000.','hard'],
    ['A positive integer has exactly 12 divisors. Which could be its prime factorisation?',['p¹¹','p⁵q','p²q²','p²q r'],3,'The divisor count is (2+1)(1+1)(1+1)=12 for p²qr.','hard']
@@ -628,7 +628,7 @@ function olympiadPack(section,stage){
    numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
    mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3, so the number is '+(10*(n+1)+(n+4))+'.','standard'),
    numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
-   numeric('Find the smallest integer greater than the largest divisor that leaves remainder 1 on division by 2, 3, 4 and '+m+'.',least+1,'It is one more than the least common multiple of 12 and '+m+'.','standard'),
+   numeric('Find the smallest integer greater than '+m+' that leaves remainder 1 on division by 2, 3, 4 and '+m+'.',least+1,'It is one more than the least common multiple of 12 and '+m+'.','standard'),
    mc('A fair coin is tossed four times. What is the probability of exactly one head?',['1/4','1/8','3/8','1/2'],0,'There are four choices for the position of the head among 16 equally likely outcomes.','standard'),
    numeric('Find the sum of integers from 1 to '+(40+10*n)+' that are not divisible by 5.',(40+10*n)*(41+10*n)/2-5*(Math.floor((40+10*n)/5))*(Math.floor((40+10*n)/5)+1)/2,'Subtract the sum of multiples of 5 from the triangular sum.','hard'),
    mc('Which prime-factor pattern gives exactly 12 positive divisors?',['p¹¹','p⁵q','p²qr','p³q²'],2,'The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','hard')
@@ -679,7 +679,7 @@ function olympiadPack(section,stage){
   numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
   mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3.','standard'),
   numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
-  numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+(5+n)+'.',1+12*(5+n)/gcd(12,5+n),'It is one more than the least common multiple of 12 and '+(5+n)+'.','standard'),
+  numeric('Find the smallest integer greater than '+(5+n)+' that leaves remainder 1 on division by 2, 3, 4 and '+(5+n)+'.',1+12*(5+n)/gcd(12,5+n),'It is one more than the least common multiple of 12 and '+(5+n)+'.','standard'),
   mc('A fair coin is tossed four times. What is the probability of exactly one head?',['1/4','1/8','3/8','1/2'],0,'There are four choices for the head among 16 equally likely outcomes.','standard'),
   numeric('Find the sum of integers from 1 to '+(40+10*n)+' that are not divisible by 5.',(40+10*n)*(41+10*n)/2-5*(Math.floor((40+10*n)/5))*(Math.floor((40+10*n)/5)+1)/2,'Subtract the sum of multiples of 5 from the triangular sum.','hard'),
   mc('Which prime-factor pattern gives exactly 12 positive divisors?',['p¹¹','p⁵q','p²qr','p³q²'],2,'The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','hard')
@@ -875,36 +875,51 @@ function codePack(t,stage){
    qx('What makes a good first version of a project?',['A small working slice that can be tested and improved','Every imagined feature at once','No user-visible result','A design with no implementation'],0,'A small complete slice provides a dependable starting point.')
   ]
  ];
+ extraSeq.push(
+  [
+   qx('What is an object in object-oriented programming?',['A value combining state and behaviour','A loop that repeats','A database query only','A comment block'],0,'Objects combine data with operations that use or modify that data.'),
+   qx('What is a class?',['A blueprint for creating objects','A single variable','A network address','A sorting procedure'],0,'A class describes the structure and behaviour of its instances.'),
+   qx('What is encapsulation?',['Keeping internal details behind a controlled interface','Making every variable global','Repeating a function','Sorting an array'],0,'Encapsulation groups state and behaviour while controlling access.'),
+   qx('What is inheritance commonly used for?',['Deriving a new class from an existing class','Copying a file to a folder','Repeating a loop','Comparing two strings'],0,'Inheritance lets a class extend or specialise another class.'),
+   qx('What is polymorphism?',['Different types responding to the same interface','A variable containing only numbers','A loop with multiple conditions','A syntax error'],0,'Polymorphism allows a shared interface to have type-specific behaviour.'),
+   qx('What is composition?',['Building an object from other objects or components','Sorting values alphabetically','Ending a function','Declaring a global variable'],0,'Composition assembles behaviour from collaborating parts.'),
+   qx('Why prefer small cohesive classes or modules?',['They are easier to understand, test and change','They always run faster','They remove all dependencies','They prevent every bug'],0,'Focused components have clearer responsibilities.'),
+   qx('What is an interface or protocol?',['A set of operations a component promises to provide','A screen theme','A loop variable','A file compression format'],0,'An interface describes a contract without requiring one implementation.')
+  ],
+  [
+   qx('What is persistent storage?',['Data that remains after a program closes','A variable that exists for one expression','A temporary loop counter','A function parameter'],0,'Persistent storage keeps information beyond one running session.'),
+   qx('What is a database table made of?',['Rows and columns','Only functions','Only files','Nested loops'],0,'Tables organise records into rows and named columns.'),
+   qx('What is a primary key?',['A column or set of columns that uniquely identifies a row','A password for a website','A sorting algorithm','A type of loop'],0,'A primary key uniquely identifies each record.'),
+   qx('What does SQL SELECT do?',['Retrieves data from a database','Deletes a table','Creates a loop','Compiles a program'],0,'SELECT queries data from one or more tables.'),
+   qx('Why use parameterised queries?',['To keep data separate from SQL instructions and reduce injection risk','To make queries longer','To bypass the database','To store passwords in plain text'],0,'Parameters prevent user input from being interpreted as SQL syntax.'),
+   qx('What is a database transaction?',['A group of operations treated as one logical unit','A screen animation','A function name','A source-code comment'],0,'Transactions group operations with defined commit or rollback behaviour.'),
+   qx('What does a backup provide?',['A recovery copy of data','A faster loop','A new variable scope','A replacement for validation'],0,'Backups help restore data after loss or corruption.'),
+   qx('What is data validation?',['Checking that data meets rules before accepting it','Compressing database files','Changing the display theme','Sorting a function list'],0,'Validation checks types, formats, ranges and required fields.')
+  ]
+ );
  seq.push(...extraSeq);
 
  const base=seq[stage%seq.length].map(x=>x.slice());
  if(lang!=='all'&&stage<5){
-  const name=lang==='python'?'Python':lang==='javascript'?'JavaScript':'C';
-  base[0][0]=name+': which value represents true or false?';
-  base[1][0]=name+': which structure chooses between paths?';
-  base[2][0]=name+': what is a loop used for?';
-  base[3][0]=name+': what is a function?';
-  base[4][0]=name+': which data structure stores ordered values?';
   if(lang==='python'){
-   base[0][1]=['"True"','True','1.0','[True]'];base[0][2]=1;
-   base[1][0]='In Python, which keyword starts a conditional?';base[1][1]=['when','if','case','choose'];base[1][2]=1;
-   base[2][0]='In Python, what does range(4) generate?';base[2][1]=['1, 2, 3, 4','0, 1, 2, 3','0, 1, 2, 3, 4','4'];base[2][2]=1;
-   base[3][0]='Which keyword defines a function in Python?';base[3][1]=['function','def','fn','make'];base[3][2]=1;
-   base[4][0]='Which brackets create a Python list?';base[4][1]=['()','{}','[]','<>'];base[4][2]=2;
+   if(stage===0)base[0]=mc('In Python, which value represents Boolean true?',['"True"','True','1.0','[True]'],1,'True is a Boolean value; "True" is a string.');
+   if(stage===1)base[0]=mc('Which keyword starts a conditional in Python?',['when','if','case','choose'],1,'Python uses if to begin a conditional.');
+   if(stage===2)base[0]=mc('What values does range(4) produce?',['1, 2, 3, 4','0, 1, 2, 3','0, 1, 2, 3, 4','4'],1,'range(4) starts at zero and stops before four.');
+   if(stage===3)base[0]=mc('Which keyword defines a function in Python?',['function','def','fn','make'],1,'Python function definitions begin with def.');
+   if(stage===4)base[0]=mc('Which brackets create a Python list?',['()','{}','[]','<>'],2,'Square brackets create a list.');
   }else if(lang==='javascript'){
-   base[0][0]='In JavaScript, which keyword declares a variable that can be reassigned?';base[0][1]=['const','let','static','fixed'];base[0][2]=1;
-   base[1][0]='Which JavaScript keyword starts a conditional?';base[1][1]=['when','if','case','choose'];base[1][2]=1;
-   base[2][0]='What does [2, 4, 6].length return?';base[2][1]=['2','3','6','undefined'];base[2][2]=1;
-   base[3][0]='Which syntax creates an arrow function?';base[3][1]=['x -> x + 1','x => x + 1','def x:','function => x'];base[3][2]=1;
-   base[4][0]='Which method adds an item to the end of a JavaScript array?';base[4][1]=['push()','pop()','shift()','slice()'];base[4][2]=0;
-  }else{
-   base[0][0]='In C, which type stores a whole number?';base[0][1]=['float','int','char','void'];base[0][2]=1;
-   base[1][0]='Which keyword starts a conditional in C?';base[1][1]=['when','if','case','choose'];base[1][2]=1;
-   base[2][0]='With int operands in C, what is 9 / 2?';base[2][1]=['4','4.5','5','2'];base[2][2]=0;
-   base[3][0]='What is the usual entry point of a C program?';base[3][1]=['start()','main()','run()','begin()'];base[3][2]=1;
-   base[4][0]='Which C type stores a single character?';base[4][1]=['string','char','text','letter'];base[4][2]=1;
+   if(stage===0)base[0]=mc('In JavaScript, which keyword declares a variable that can be reassigned?',['const','let','static','fixed'],1,'let declares a reassignable block-scoped binding.');
+   if(stage===1)base[0]=mc('Which keyword starts a conditional in JavaScript?',['when','if','case','choose'],1,'JavaScript uses if for conditional branching.');
+   if(stage===2)base[0]=mc('What does [2, 4, 6].length return?',['2','3','6','undefined'],1,'The array contains three elements.');
+   if(stage===3)base[0]=mc('Which syntax creates an arrow function in JavaScript?',['x -> x + 1','x => x + 1','def x:','function => x'],1,'The arrow-function token is =>.');
+   if(stage===4)base[0]=mc('Which method adds an item to the end of a JavaScript array?',['push()','pop()','shift()','slice()'],0,'push appends an item.');
+  }else if(lang==='c'){
+   if(stage===0)base[0]=mc('In C, which type stores a whole number?',['float','int','char','void'],1,'int is C’s ordinary integer type.');
+   if(stage===1)base[0]=mc('Which keyword starts a conditional in C?',['when','if','case','choose'],1,'C uses if to branch on a condition.');
+   if(stage===2)base[0]=mc('With int operands in C, what is 9 / 2?',['3','4','4.5','5'],1,'Integer division truncates the fractional part, producing 4.');
+   if(stage===3)base[0]=mc('What is the usual entry point of a C program?',['start()','main()','run()','begin()'],1,'Execution begins in main.');
+   if(stage===4)base[0]=mc('Which C type stores a single character?',['string','char','text','letter'],1,'char stores a character-sized integer value.');
   }
-  base.forEach(x=>{x[3]=name+' uses this language feature as part of its standard programming model.'});
  }
  return base;
 }
