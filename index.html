@@ -254,6 +254,64 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .modalbox .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
 .modalbox .modal-copy{color:var(--muted);line-height:1.6}
 
+
+/* Character cast, dynamic trail, review levels and reward chests */
+.path-scene{height:auto;min-height:1120px;overflow:visible;padding-bottom:35px;border-radius:0 0 26px 26px}
+.path-wire{z-index:0;overflow:visible;pointer-events:none}
+.lesson-node{width:78px;height:74px;transform:translate(-50%,-50%);border-radius:50%;z-index:5}
+.lesson-node:hover{transform:translate(-50%,-56%) scale(1.09)}
+.lesson-node:active{transform:translate(-50%,-48%) scale(.97)}
+.lesson-node.locked:hover{transform:translate(-50%,-50%)}
+.lesson-node .node-icon{font-size:28px}
+.lesson-node.done{background:linear-gradient(150deg,#fff2aa,#ffd15d 52%,#e7a32f);color:#875a13;box-shadow:0 7px 0 #bc8324,0 12px 22px #8a5c1d26,inset 0 4px 0 #ffffffd6}
+.lesson-node.current{background:linear-gradient(155deg,#a7f0c0,#65d990 58%,#37b56b);box-shadow:0 7px 0 #249657,0 0 0 5px var(--panel),0 0 0 9px #4fd27b4d,0 13px 25px #1e79432e,inset 0 4px 0 #ffffffbf}
+.lesson-node.locked{background:linear-gradient(155deg,#eaf0ed,#bdcbc5);color:#8b9993;box-shadow:0 6px 0 #98aaa0,0 10px 18px #142d1d17,inset 0 4px 0 #ffffffc9}
+.lesson-node:before{inset:8px 17px auto;height:12px}
+.path-companion{position:absolute;z-index:3;width:112px;height:145px;pointer-events:none;animation:companionFloat 3.5s ease-in-out infinite}
+.path-companion.left{left:0}.path-companion.right{right:0;animation-delay:-1.4s}
+.path-companion .mascot{position:absolute;inset:12px auto auto 0;width:104px;height:128px;filter:drop-shadow(0 8px 7px #162c1724)}
+.path-companion.right .mascot{left:auto;right:0}
+.path-companion .mascot-bubble{position:absolute;z-index:6;top:0;left:75px;right:auto;max-width:190px;white-space:normal;min-width:105px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px 14px 14px 3px;padding:7px 10px;font-size:11px;line-height:1.3;color:var(--ink);font-weight:900;box-shadow:0 4px 12px #152b1d15}
+.path-companion.right .mascot-bubble{left:auto;right:75px;border-radius:14px 14px 3px 14px}
+@keyframes companionFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.mascot{position:relative;display:block;overflow:visible;filter:drop-shadow(0 7px 7px #1a2f251f)}
+.mascot .character-art{display:block;width:100%;height:100%;overflow:visible}
+.mascot .mascot-body{transform-box:fill-box;transform-origin:center;animation:bodySway 4.5s ease-in-out infinite}
+.mascot .eye{transform-box:fill-box;transform-origin:center;animation:characterBlink 4.8s infinite}
+.mascot .arm{transform-box:fill-box;transform-origin:50% 20%;animation:characterWave 3.6s ease-in-out infinite}
+.mascot .arm-right{animation-delay:-1.6s}
+@keyframes bodySway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes characterBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
+@keyframes characterWave{0%,68%,100%{transform:rotate(0)}78%,88%{transform:rotate(-12deg)}}
+.chest-node{position:absolute;z-index:7;transform:translate(-50%,-50%);width:60px;height:62px;border:0;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;background:transparent;cursor:pointer;transition:transform .18s,filter .18s;filter:drop-shadow(0 4px 0 #a96e2c)}
+.chest-node span{font-size:34px;line-height:1.1;filter:drop-shadow(0 2px 0 #d59b42)}
+.chest-node small{font-size:8px;font-weight:1000;letter-spacing:.8px;color:var(--ink);padding:2px 5px;border-radius:6px;background:var(--panel)}
+.chest-node.ready{animation:chestReady 1.7s ease-in-out infinite}
+.chest-node.ready:hover{transform:translate(-50%,-57%) scale(1.13)}
+.chest-node.locked{filter:grayscale(.8) opacity(.62);cursor:not-allowed}
+.chest-node.opened{filter:grayscale(.2) opacity(.75);cursor:default}
+@keyframes chestReady{50%{filter:drop-shadow(0 0 12px #ffcf63) drop-shadow(0 4px 0 #a96e2c)}}
+.review-node{position:absolute;z-index:6;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:linear-gradient(145deg,#dec9ff,#9875db);color:#fff;font-size:27px;font-weight:900;box-shadow:0 5px 0 #7054aa,0 9px 17px #7256a328;cursor:pointer;transition:transform .18s}
+.review-node.ready{animation:reviewPulse 2.2s ease-in-out infinite}
+.review-node:hover:not(:disabled){transform:translate(-50%,-55%) scale(1.08)}
+.review-node.locked{background:linear-gradient(145deg,#e8e8ed,#bdbfc9);box-shadow:0 5px 0 #999dab;color:#f9f9fb;cursor:not-allowed;opacity:.75}
+@keyframes reviewPulse{50%{box-shadow:0 5px 0 #7054aa,0 0 0 7px #b99bf45a,0 9px 20px #7256a328}}
+.review-banner{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:15px;background:linear-gradient(110deg,#f3ecff,#e6f6ff);color:#53418a;margin-bottom:14px}
+.dark .review-banner{background:linear-gradient(110deg,#322849,#1d3341);color:#e0d5ff}
+.chest-reward{font-size:66px;animation:chestRewardPop .65s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes chestRewardPop{from{transform:scale(.2) rotate(-22deg);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:660px){
+ .path-scene{min-height:1080px}
+ .lesson-node{width:68px;height:65px}
+ .path-companion{width:78px;height:112px}
+ .path-companion .mascot{width:74px;height:95px}
+ .path-companion .mascot-bubble{left:56px;max-width:150px;min-width:92px;font-size:10px;padding:6px 8px}
+ .path-companion.right .mascot-bubble{right:56px}
+ .chest-node{width:53px;height:56px}
+ .chest-node span{font-size:30px}
+ .review-node{width:47px;height:47px}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -1139,32 +1197,193 @@ function lessonItems(t,s,l){
  if(t==='olympiad')return l===0?(bank.olympiad[s].items):olympiadPack(s,l);
  return codePack(t,s*5+l);
 }
+let mascotCounter=0;
 function mascotMarkup(type){
- if(type==='robot')return '<svg viewBox="0 0 120 150" role="img" aria-label="Jak the robot"><ellipse cx="60" cy="139" rx="34" ry="7" fill="#142f20" opacity=".13"/><g class="arm"><path d="M27 77 Q12 82 18 101" fill="none" stroke="#4c9bd0" stroke-width="12" stroke-linecap="round"/><circle cx="18" cy="103" r="7" fill="#f4c96e"/></g><path d="M40 112 L36 132 M80 112 L84 132" stroke="#536f86" stroke-width="12" stroke-linecap="round"/><path d="M33 66 Q60 52 87 66 L91 111 Q60 129 29 111Z" fill="#69b8e7" stroke="#397ba6" stroke-width="3"/><path d="M29 32 Q30 13 60 12 Q90 13 91 32 L87 67 Q60 83 33 67Z" fill="#dceef6" stroke="#6c9fba" stroke-width="4"/><rect x="37" y="35" width="46" height="28" rx="12" fill="#29495d"/><circle class="eye" cx="49" cy="49" r="5" fill="#8ff0be"/><circle class="eye" cx="71" cy="49" r="5" fill="#8ff0be"/><path d="M53 58 Q60 64 67 58" fill="none" stroke="#8ff0be" stroke-width="2.5" stroke-linecap="round"/><path d="M60 12 V4" stroke="#6c9fba" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="4" r="5" fill="#f5c95d"/><path d="M37 82 L25 91 M83 82 L96 91" stroke="#8ed8f0" stroke-width="9" stroke-linecap="round"/></svg>';
- return '<svg viewBox="0 0 120 150" role="img" aria-label="Scilly"><ellipse cx="60" cy="140" rx="34" ry="7" fill="#142f20" opacity=".13"/><path d="M34 73 Q20 38 42 17 Q72 -2 92 28 Q101 50 85 75 L91 105 Q60 127 29 105Z" fill="#71482f"/><path d="M36 57 Q33 25 60 23 Q89 23 88 59 L83 94 Q60 111 37 94Z" fill="#f3c69f"/><path d="M31 49 Q22 23 46 12 Q76 -4 94 25 Q99 39 87 47 Q80 32 64 31 Q47 29 31 49Z" fill="#5c352b"/><circle class="eye" cx="49" cy="60" r="3.6" fill="#40312b"/><circle class="eye" cx="72" cy="60" r="3.6" fill="#40312b"/><path d="M53 74 Q61 81 69 74" fill="none" stroke="#b85c64" stroke-width="3" stroke-linecap="round"/><path d="M34 103 Q60 91 87 103 L92 133 L28 133Z" fill="#e96c8c"/><path d="M39 104 L24 124 M81 104 L97 122" stroke="#f3c69f" stroke-width="9" stroke-linecap="round"/><path d="M41 132 L37 143 M79 132 L83 143" stroke="#536c8a" stroke-width="11" stroke-linecap="round"/><path d="M30 26 Q17 28 20 44" fill="none" stroke="#5c352b" stroke-width="8" stroke-linecap="round"/></svg>';
+ const id='mascot'+(++mascotCounter);
+ const defs='<defs>'+
+  '<linearGradient id="'+id+'skin" x2="0" y2="1"><stop stop-color="#ffe2c8"/><stop offset="1" stop-color="#efb99a"/></linearGradient>'+
+  '<linearGradient id="'+id+'blue" x2="0" y2="1"><stop stop-color="#9ceaff"/><stop offset="1" stop-color="#388ed0"/></linearGradient>'+
+  '<linearGradient id="'+id+'dark" x2="0" y2="1"><stop stop-color="#334e78"/><stop offset="1" stop-color="#172840"/></linearGradient>'+
+  '<linearGradient id="'+id+'pink" x2="0" y2="1"><stop stop-color="#ffb6d0"/><stop offset="1" stop-color="#df659d"/></linearGradient>'+
+  '<linearGradient id="'+id+'gold" x2="0" y2="1"><stop stop-color="#ffe99b"/><stop offset="1" stop-color="#e9a83e"/></linearGradient>'+
+  '<linearGradient id="'+id+'purple" x2="0" y2="1"><stop stop-color="#c8b5ff"/><stop offset="1" stop-color="#8066c8"/></linearGradient>'+
+  '<linearGradient id="'+id+'orange" x2="0" y2="1"><stop stop-color="#ffc17b"/><stop offset="1" stop-color="#e57c45"/></linearGradient>'+
+  '<linearGradient id="'+id+'mint" x2="0" y2="1"><stop stop-color="#a9f0d3"/><stop offset="1" stop-color="#4ab99a"/></linearGradient>'+
+  '<radialGradient id="'+id+'shine"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+  '</defs>';
+ if(type==='robot')return '<svg class="character-art" viewBox="0 0 160 190" role="img" aria-label="Jak, the friendly little robot">'+defs+
+  '<ellipse cx="80" cy="178" rx="38" ry="7" fill="#142b38" opacity=".14"/>'+
+  '<g class="mascot-body">'+
+  '<path d="M57 139 L51 165 Q50 171 58 173 L70 174 L76 145Z" fill="#367fb2"/><path d="M104 139 L110 165 Q111 171 103 173 L91 174 L85 145Z" fill="#367fb2"/>'+
+  '<path d="M48 164 Q59 158 73 168 L72 179 Q70 184 51 183 Q43 181 45 173Z" fill="#244c77"/><path d="M88 168 Q102 158 115 164 L119 173 Q121 181 112 183 Q93 184 89 179Z" fill="#244c77"/>'+
+  '<path d="M54 93 Q80 82 106 93 L115 139 Q112 151 80 153 Q48 151 45 139Z" fill="url(#'+id+'blue)" stroke="#327cac" stroke-width="3"/>'+
+  '<path d="M61 105 Q80 98 99 105 L101 134 Q80 143 59 134Z" fill="#d6f5ff" opacity=".95"/>'+
+  '<path d="M74 119 Q80 112 86 119" fill="none" stroke="#3f92b4" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="119" r="3" fill="#4b9cb7"/><circle cx="92" cy="119" r="3" fill="#4b9cb7"/>'+
+  '<path class="arm" d="M48 103 Q30 110 26 132" fill="none" stroke="#61c6eb" stroke-width="13" stroke-linecap="round"/><circle cx="25" cy="134" r="8" fill="#f4c76b" stroke="#cc9749" stroke-width="2"/>'+
+  '<g class="arm arm-right"><path d="M111 103 Q128 111 133 129" fill="none" stroke="#61c6eb" stroke-width="13" stroke-linecap="round"/><circle cx="134" cy="132" r="8" fill="#f4c76b" stroke="#cc9749" stroke-width="2"/></g>'+
+  '<path d="M58 90 L58 82 L102 82 L102 91" fill="#7697ad" stroke="#4f748d" stroke-width="3"/>'+
+  '<path d="M34 38 Q36 13 80 12 Q124 13 126 38 L120 86 Q116 101 80 102 Q44 101 40 86Z" fill="#d9f3fc" stroke="#729ab0" stroke-width="4"/>'+
+  '<path d="M43 42 Q48 27 80 27 Q112 27 117 42 L113 73 Q108 87 80 88 Q52 87 47 73Z" fill="url(#'+id+'dark)" stroke="#6c9ab1" stroke-width="2"/>'+
+  '<ellipse cx="63" cy="59" rx="7" ry="9" fill="#79f2cf" class="eye"/><ellipse cx="97" cy="59" rx="7" ry="9" fill="#79f2cf" class="eye"/>'+
+  '<circle cx="61" cy="56" r="2.5" fill="#fff"/><circle cx="95" cy="56" r="2.5" fill="#fff"/>'+
+  '<path d="M70 73 Q80 81 90 73" fill="none" stroke="#8ef2d4" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M80 13 L80 4" stroke="#799db2" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="5" r="7" fill="url(#'+id+'gold)" stroke="#d99e43" stroke-width="2"/>'+
+  '<path d="M33 51 L22 56 L24 78 L39 79 M127 51 L138 56 L136 78 L121 79" fill="#94d4e8" stroke="#729ab0" stroke-width="3"/>'+
+  '<path d="M66 144 L94 144" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>'+
+  '</g></svg>';
+ if(type==='girl')return '<svg class="character-art" viewBox="0 0 160 190" role="img" aria-label="Scilly, the curious explorer">'+defs+
+  '<ellipse cx="80" cy="179" rx="38" ry="7" fill="#402747" opacity=".13"/>'+
+  '<g class="mascot-body">'+
+  '<path d="M49 50 Q24 39 30 83 Q34 112 24 136 Q19 159 40 162 Q49 149 47 126 L54 88Z" fill="#4b3159"/><path d="M112 48 Q141 55 131 97 Q126 120 140 145 Q143 162 120 164 Q106 146 111 121 L103 82Z" fill="#51345d"/>'+
+  '<path d="M57 141 L53 168 Q53 176 66 178 L76 178 L79 145Z" fill="#426a85"/><path d="M103 141 L108 168 Q108 176 95 178 L84 178 L81 145Z" fill="#426a85"/>'+
+  '<path d="M48 164 Q61 159 76 169 L75 181 L48 183 Q39 179 44 170Z" fill="#ef8caf"/><path d="M84 169 Q98 159 113 164 L118 170 Q122 179 111 183 L85 181Z" fill="#ef8caf"/>'+
+  '<path d="M48 98 Q80 85 112 98 L119 143 Q80 158 41 143Z" fill="url(#'+id+'pink)" stroke="#c75587" stroke-width="3"/>'+
+  '<path d="M59 97 L80 119 L101 97" fill="none" stroke="#fff1f6" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M47 104 Q30 115 35 135" fill="none" stroke="url(#'+id+'skin)" stroke-width="12" stroke-linecap="round"/><path d="M113 104 Q131 115 125 135" fill="none" stroke="url(#'+id+'skin)" stroke-width="12" stroke-linecap="round"/>'+
+  '<path d="M49 55 Q34 23 63 13 Q101 -4 123 28 Q137 48 117 90 L111 112 Q100 99 98 77Z" fill="#54345e"/>'+
+  '<path d="M43 46 Q34 21 60 13 Q91 0 111 18 Q125 30 118 50 Q103 32 91 31 Q70 26 57 48Z" fill="#6d4778"/>'+
+  '<path d="M45 50 Q29 61 39 83 Q44 93 51 99" fill="none" stroke="#8a5c91" stroke-width="8" stroke-linecap="round"/>'+
+  '<path d="M108 44 Q124 57 112 88 Q107 98 101 101" fill="none" stroke="#8a5c91" stroke-width="8" stroke-linecap="round"/>'+
+  '<path d="M50 44 Q61 18 79 24 Q91 28 93 45 Q78 39 70 51 Q61 59 50 58Z" fill="#6d4778"/>'+
+  '<path d="M46 50 Q51 29 67 31 Q76 31 81 42 Q69 38 62 53Z" fill="#815589"/>'+
+  '<ellipse cx="80" cy="70" rx="34" ry="37" fill="url(#'+id+'skin)" stroke="#d99c82" stroke-width="2"/>'+
+  '<path d="M46 59 Q44 35 68 27 Q94 19 111 42 Q102 38 96 39 Q78 34 67 50 Q56 59 46 59Z" fill="#5b3967"/>'+
+  '<path d="M59 65 Q68 58 75 65" stroke="#5a3b48" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86 65 Q94 58 102 65" stroke="#5a3b48" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+  '<ellipse class="eye" cx="67" cy="73" rx="4.5" ry="6.5" fill="#34445b"/><ellipse class="eye" cx="94" cy="73" rx="4.5" ry="6.5" fill="#34445b"/>'+
+  '<circle cx="68" cy="71" r="1.8" fill="#fff"/><circle cx="95" cy="71" r="1.8" fill="#fff"/>'+
+  '<ellipse cx="55" cy="84" rx="7" ry="4" fill="#e9879d" opacity=".45"/><ellipse cx="106" cy="84" rx="7" ry="4" fill="#e9879d" opacity=".45"/>'+
+  '<path d="M76 88 Q81 92 86 88" fill="none" stroke="#be7b72" stroke-width="2" stroke-linecap="round"/><path d="M72 97 Q80 104 89 97" fill="none" stroke="#bc657b" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M111 34 L123 25 L130 39 L117 45Z" fill="url(#'+id+'gold)" stroke="#d89b49" stroke-width="2"/><path d="M121 28 L123 34 L129 36 L123 39 L121 45 L118 39 L112 36 L118 34Z" fill="#fff1b4"/>'+
+  '<path d="M45 112 Q32 122 38 143" fill="none" stroke="#f7bad0" stroke-width="4" opacity=".7"/>'+
+  '</g></svg>';
+ if(type==='lumi')return '<svg class="character-art" viewBox="0 0 160 190" role="img" aria-label="Lumi, the little star guide">'+defs+
+  '<ellipse cx="80" cy="177" rx="32" ry="6" fill="#392d5b" opacity=".14"/>'+
+  '<g class="mascot-body">'+
+  '<path d="M45 74 Q16 54 20 93 Q27 115 52 111 M115 74 Q144 54 140 93 Q133 115 108 111" fill="#d6ccff" stroke="#a395e5" stroke-width="3"/>'+
+  '<path d="M44 108 Q31 142 52 158 Q80 176 108 158 Q129 142 116 108Z" fill="url(#'+id+'purple)" stroke="#7965be" stroke-width="3"/>'+
+  '<path d="M56 127 Q80 142 104 127" fill="none" stroke="#eee7ff" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M58 151 L50 169 M101 151 L110 169" stroke="#6c5caa" stroke-width="10" stroke-linecap="round"/>'+
+  '<path d="M80 13 L96 45 L132 50 L106 74 L112 110 L80 92 L48 110 L54 74 L28 50 L64 45Z" fill="url(#'+id+'gold)" stroke="#d89d50" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M64 38 Q80 22 96 38 Q107 52 101 78 Q96 103 80 108 Q64 103 59 78 Q53 52 64 38Z" fill="#ffe2a2" stroke="#d6a44d" stroke-width="2"/>'+
+  '<path d="M60 53 Q80 31 100 53" fill="none" stroke="#fff7da" stroke-width="5" stroke-linecap="round"/>'+
+  '<ellipse class="eye" cx="72" cy="68" rx="4" ry="6" fill="#55436d"/><ellipse class="eye" cx="89" cy="68" rx="4" ry="6" fill="#55436d"/>'+
+  '<circle cx="73" cy="66" r="1.7" fill="#fff"/><circle cx="90" cy="66" r="1.7" fill="#fff"/>'+
+  '<ellipse cx="63" cy="80" rx="5" ry="3" fill="#ef9e91" opacity=".55"/><ellipse cx="98" cy="80" rx="5" ry="3" fill="#ef9e91" opacity=".55"/>'+
+  '<path d="M74 87 Q81 94 88 87" fill="none" stroke="#a56c6d" stroke-width="2.5" stroke-linecap="round"/>'+
+  '<path d="M80 4 L84 13 L94 15 L86 22 L88 32 L80 27 L72 32 L74 22 L66 15 L76 13Z" fill="#fff1b3" stroke="#d4a14a" stroke-width="2"/>'+
+  '<circle cx="31" cy="35" r="4" fill="#fff1b3"/><circle cx="130" cy="117" r="3" fill="#fff1b3"/>'+
+  '</g></svg>';
+ if(type==='milo')return '<svg class="character-art" viewBox="0 0 160 190" role="img" aria-label="Milo, the fox adventurer">'+defs+
+  '<ellipse cx="80" cy="179" rx="38" ry="7" fill="#3c2b20" opacity=".13"/>'+
+  '<g class="mascot-body">'+
+  '<path d="M100 127 Q142 118 136 151 Q130 171 108 157 Q99 150 103 140" fill="#df824a" stroke="#ac6137" stroke-width="3"/><path d="M127 145 Q139 147 134 158 Q123 161 116 153Z" fill="#f9e2c2"/>'+
+  '<path d="M55 140 L51 168 Q52 177 67 179 L76 176 L78 143Z" fill="#456d7d"/><path d="M103 140 L108 168 Q108 177 94 179 L84 176 L82 143Z" fill="#456d7d"/>'+
+  '<path d="M49 165 Q63 160 77 170 L76 181 L49 183 Q41 179 44 171Z" fill="#364e70"/><path d="M84 170 Q98 160 112 165 L118 172 Q121 181 110 183 L84 181Z" fill="#364e70"/>'+
+  '<path d="M46 99 Q79 87 114 99 L117 146 Q80 159 43 146Z" fill="url(#'+id+'mint)" stroke="#448f83" stroke-width="3"/>'+
+  '<path d="M57 101 L80 122 L102 101" fill="none" stroke="#eafff6" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M49 106 Q31 118 34 139" fill="none" stroke="#eaa067" stroke-width="12" stroke-linecap="round"/><circle cx="34" cy="141" r="7" fill="#f3c69f"/>'+
+  '<path class="arm" d="M111 107 Q130 116 127 136" fill="none" stroke="#eaa067" stroke-width="12" stroke-linecap="round"/><circle cx="127" cy="138" r="7" fill="#f3c69f"/>'+
+  '<path d="M45 53 L35 8 Q32 0 43 7 L70 34Z" fill="#c76e3f" stroke="#9a5635" stroke-width="3"/><path d="M115 53 L125 8 Q128 0 117 7 L90 34Z" fill="#c76e3f" stroke="#9a5635" stroke-width="3"/>'+
+  '<path d="M43 23 L52 39 L42 40Z M117 23 L108 39 L118 40Z" fill="#ffe0c1"/>'+
+  '<path d="M39 48 Q40 22 80 20 Q120 22 121 48 L112 89 Q103 107 80 108 Q57 107 48 89Z" fill="url(#'+id+'orange)" stroke="#a85f3c" stroke-width="3"/>'+
+  '<path d="M51 69 Q58 51 80 52 Q103 51 109 69 Q103 95 80 98 Q57 95 51 69Z" fill="#ffebd6"/>'+
+  '<ellipse class="eye" cx="65" cy="62" rx="4.5" ry="6" fill="#533f42"/><ellipse class="eye" cx="95" cy="62" rx="4.5" ry="6" fill="#533f42"/>'+
+  '<circle cx="66" cy="60" r="1.8" fill="#fff"/><circle cx="96" cy="60" r="1.8" fill="#fff"/>'+
+  '<path d="M75 77 Q80 83 85 77 Q80 72 75 77Z" fill="#8d4e46"/><path d="M80 81 Q73 90 67 85 M80 81 Q87 90 93 85" fill="none" stroke="#9d5e50" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M54 47 Q80 31 106 47" fill="none" stroke="#ffd29f" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M46 117 Q80 128 114 117 L115 138 Q80 151 45 138Z" fill="#568b93" opacity=".65"/>'+
+  '</g></svg>';
+ return '<svg class="character-art" viewBox="0 0 160 190" role="img" aria-label="Friendly companion">'+defs+'<circle cx="80" cy="88" r="55" fill="url(#'+id+'purple)"/><circle cx="64" cy="80" r="5" fill="#27354e"/><circle cx="96" cy="80" r="5" fill="#27354e"/><path d="M67 101 Q80 113 93 101" fill="none" stroke="#6c4c88" stroke-width="4" stroke-linecap="round"/></svg>';
 }
 function mascot(type,message,extra){
  return '<div class="mascot '+type+' '+(extra||'')+'">'+mascotMarkup(type)+'</div><div class="mascot-bubble">'+message+'</div>';
 }
+function pathCompanionMarkup(type,message,side,top){
+ return '<div class="path-companion '+side+'" style="top:'+top+'%"><div class="mascot '+type+'">'+mascotMarkup(type)+'</div><div class="mascot-bubble">'+message+'</div></div>';
+}
+function randomPick(list){return list[Math.floor(Math.random()*list.length)]}
+function randomCompanions(s,height){
+ const cast=['robot','girl','lumi','milo'],sayings=[
+  'Aha! A new idea is waiting.','Psst… a treasure is nearby!','Look how far you’ve come!','Tiny steps. Huge brain power.','Ready for a little challenge?','Remember what you learned?','You’re building something brilliant!','Let’s make this one count!','A fresh star is within reach.','Your next skill is just ahead!','You’ve got this. Breathe and think!','Keep that curiosity glowing!'
+ ];
+ const count=2+Math.floor(Math.random()*2),used=[],slots=[16,47,77].sort(()=>Math.random()-.5);
+ let html='';
+ for(let i=0;i<count;i++){
+  let type=randomPick(cast.filter(x=>!used.includes(x)));used.push(type);
+  const side=Math.random()<.5?'left':'right',top=slots[i]+Math.random()*5-2.5;
+  html+=pathCompanionMarkup(type,randomPick(sayings),side,top);
+ }
+ return html;
+}
 function sectionTheme(i){return i%5}
+function pathRandom(t,s){
+ let seed=stableHash(t+'::'+s+'::winding');
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+}
+function buildPathPoints(t,s,count){
+ const rnd=pathRandom(t,s),points=[],gap=100;
+ for(let i=0;i<count;i++){
+  let x;
+  if(i===0)x=270;
+  else{
+   const side=i%2===1?-1:1;
+   const spread=105+rnd()*82;
+   x=270+side*spread;
+   if(rnd()<.18)x=270+(rnd()-.5)*90;
+   x=Math.max(112,Math.min(428,x));
+  }
+  points.push({x,y:72+i*gap});
+ }
+ return {points,height:points[points.length-1].y+140};
+}
+function pathCurve(points){
+ if(!points.length)return '';
+ let d='M '+points[0].x+' '+points[0].y;
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i],mid=(p.y+q.y)/2;
+  d+=' C '+p.x+' '+(p.y+34)+', '+q.x+' '+(q.y-34)+', '+q.x+' '+q.y;
+ }
+ return d;
+}
+function chestThresholds(count){return count===10?[3,7]:[3,7,10]}
+function chestId(t,s,c){return t+':'+s+':'+c}
+function chestReady(s,threshold){
+ for(let i=0;i<threshold;i++)if(!lessonDone(track,s,i))return false;
+ return true;
+}
+function chestMarkup(s,threshold,index,points,height){
+ const id=chestId(track,s,index),opened=state.chests.includes(id),ready=chestReady(s,threshold);
+ const y=points[Math.min(threshold-1,points.length-1)].y+48;
+ const x=points[Math.min(threshold-1,points.length-1)].x<270?422:118;
+ const top=(y/height)*100,left=(x/540)*100;
+ return '<button class="chest-node '+(opened?'opened':ready?'ready':'locked')+'" style="left:'+left+'%;top:'+top+'%" '+(opened?'disabled':'onclick="openChest('+s+','+index+','+threshold+')"')+' aria-label="'+(opened?'Opened reward chest':ready?'Open reward chest':'Locked reward chest')+'"><span>'+(opened?'✓':'🎁')+'</span><small>'+(opened?'CLAIMED':ready?'OPEN':'LOCKED')+'</small></button>';
+}
+function reviewNodeMarkup(s,threshold,index,points,height){
+ const ready=Array.from({length:threshold},(_,i)=>lessonDone(track,s,i)).some(Boolean);
+ const y=points[Math.min(threshold-1,points.length-1)].y+49;
+ const x=points[Math.min(threshold-1,points.length-1)].x<270?305:235;
+ return '<button class="review-node '+(ready?'ready':'locked')+'" style="left:'+(x/540*100)+'%;top:'+(y/height*100)+'%" '+(ready?'onclick="showReviewPreview('+s+')"':'disabled')+' aria-label="Memory review"><span>↻</span></button>';
+}
 function unitMarkup(u,s){
- const done=Array.from({length:5},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
- const positions=[['50%','6.18%'],['29%','27.21%'],['71%','47.06%'],['29%','66.91%'],['50%','86.77%']];
- const icons=['✦','▤','⚙','★','♛'];
- const nodes=positions.map((p,l)=>{
+ const count=unitNodeCount(track,s),done=Array.from({length:count},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
+ const layout=buildPathPoints(track,s,count),points=layout.points,height=layout.height;
+ const icons=['✦','▤','⚙','★','♛','✧','⌘','◈','✺','✦','⚡','✹'];
+ const nodes=points.map((p,l)=>{
   const d=lessonDone(track,s,l),lock=!unlocked(track,s,l),cl=d?'done':lock?'locked':'current';
-  return '<button class="lesson-node '+cl+'" style="left:'+p[0]+';top:'+p[1]+'" '+(lock?'disabled':'onclick="showLessonPreview('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l])+' lesson '+(l+1)+'">'+
-   '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l])+'</span></button>';
+  const top=(p.y/height)*100,left=(p.x/540)*100;
+  return '<button class="lesson-node '+cl+'" style="left:'+left+'%;top:'+top+'%" '+(lock?'disabled':'onclick="showLessonPreview('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l%lessonTitles.length])+' lesson '+(l+1)+'">'+
+   '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l%icons.length])+'</span></button>';
  }).join('');
- const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a','#2ba6a4','#d16e51','#7793d4','#88aa42','#b06ac7','#3995ac','#d18c3b','#597dba','#c35d66','#4f9b77','#8f73c9'];
- const title=u.title;
- return '<section class="unit" style="--unit-a:'+palette[s%palette.length]+';--unit-b:'+palette[(s+1)%palette.length]+'">'+
-  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+'</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit info">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
-  '<div class="path-scene">'+
-   '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/><path class="dots" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/></svg>'+
-   '<span class="path-star" style="left:15%;top:18%">✦</span><span class="path-star" style="right:14%;top:53%;animation-delay:-1s">✧</span>'+
-   mascot('robot','Aha! Keep going.','')+mascot('girl','You’ve got this!','')+
-   nodes+'<div class="reward-chest" aria-label="Unit reward">🎁</div>'+
+ const palette=['#35b875','#4a9fe0','#9b78df','#e6a744','#dc6d9a','#269d9b','#df7751','#7896d6','#8aa847','#ae6cc7','#3696ac','#d18c3b','#5d7cbb','#c45d67','#4f9b77','#9276d0'];
+ const theme=palette[s%palette.length],next=palette[(s+1)%palette.length];
+ const chests=chestThresholds(count).map((threshold,index)=>chestMarkup(s,threshold,index,points,height)).join('');
+ const reviews=[4,8].filter(n=>n<count).map((n,i)=>reviewNodeMarkup(s,n,i,points,height)).join('');
+ return '<section class="unit" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
+  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+' · '+done+' / '+count+' STARS</div><h3>'+u.title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit guidebook">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
+  '<div class="path-scene" style="height:'+height+'px">'+
+   '<svg class="path-wire" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="'+pathCurve(points)+'"/><path class="dots" d="'+pathCurve(points)+'"/></svg>'+
+   '<span class="path-star" style="left:13%;top:13%">✦</span><span class="path-star" style="right:12%;top:48%;animation-delay:-1s">✧</span>'+
+   randomCompanions(s,height)+nodes+reviews+chests+
   '</div></section>';
 }
 function closeLessonPreview(){const el=$('.node-popover');if(el)el.remove()}
