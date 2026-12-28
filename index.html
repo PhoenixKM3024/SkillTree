@@ -631,19 +631,63 @@ function playSound(kind){
  try{
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')audioCtx.resume();
-  const now=audioCtx.currentTime,notes=kind==='correct'?[660,880]:kind==='wrong'?[210,165]:kind==='complete'?[523,659,784,1046]:kind==='click'?[460]:[330];
-  notes.forEach((n,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='wrong'?'triangle':'sine';o.frequency.setValueAtTime(n,now+i*.085);g.gain.setValueAtTime(.0001,now+i*.085);g.gain.exponentialRampToValueAtTime(kind==='click'?.025:.045,now+i*.085+.018);g.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.18);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.085);o.stop(now+i*.085+.2)});
+  const now=audioCtx.currentTime;
+  const palettes={
+   correct:[660,880,1046],wrong:[220,185],complete:[523,659,784,1046],
+   click:[430],chest:[392,523,659,784,988],review:[440,554,659],
+   unlock:[523,659,880],hover:[560],star:[784,988,1174]
+  };
+  const notes=palettes[kind]||[330];
+  notes.forEach((n,i)=>{
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   o.type=kind==='wrong'?'triangle':'sine';
+   o.frequency.setValueAtTime(n,now+i*.075);
+   if(kind==='chest')o.frequency.exponentialRampToValueAtTime(n*1.25,now+i*.075+.16);
+   g.gain.setValueAtTime(.0001,now+i*.075);
+   g.gain.exponentialRampToValueAtTime((kind==='click'||kind==='hover')?.018:.04,now+i*.075+.02);
+   g.gain.exponentialRampToValueAtTime(.0001,now+i*.075+(kind==='chest'?.36:.22));
+   o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.075);o.stop(now+i*.075+(kind==='chest'?.39:.24));
+  });
  }catch(e){}
 }
 const characterLines={
  jak:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/d3a76dd0-d636-4a30-949a-efc75640f7bb/baf30e04-34d1-4532-b199-b30229607b89.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/74a17f04-9a95-4aee-a8eb-881ba48db4a0/1739f020-300a-4843-bd8c-166232d5b244.mp3'},
- scilly:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/f36df9e9-32f4-403d-9303-e714b391130b/a6432607-f013-4c5a-9bb0-04302e3c8534.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/c2a1c410-41bc-43da-826c-3e1de246182b/9c26c82b-b46a-4c28-9671-031ded5553ec.mp3'}
+ scilly:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/f36df9e9-32f4-403d-9303-e714b391130b/a6432607-f013-4c5a-9bb0-04302e3c8534.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-41bc-43da-826c-3e1de246182b/c2a1c410-41bc-43da-826c-3e1de246182b/9c26c82b-b46c-4c28-9671-031ded5553ec.mp3'}
+};
+const voiceProfiles={
+ jak:{pitch:.82,rate:1.04,voiceHint:['male','david']},
+ scilly:{pitch:1.13,rate:1.04,voiceHint:['female','aria']},
+ lumi:{pitch:1.27,rate:1.1,voiceHint:['female','samantha']},
+ milo:{pitch:.96,rate:1.12,voiceHint:['male','daniel']}
+};
+const voiceLines={
+ jak:{correct:['aha','correct','Nice logic!','That was a clever move!'],encourage:['Try a different angle.','You are closer than you think.','Let’s solve it together.'],reward:['System sparkle! Treasure unlocked.','A new reward for your collection!']},
+ scilly:{correct:['aha','correct','You got it!','That is brilliant!'],encourage:['No worries. Try one more time!','Take a breath and think it through.','Mistakes help ideas grow.'],reward:['A little surprise for your hard work!','You earned every gem!']},
+ lumi:{correct:['Brilliant thinking!','You found the pattern!','That idea just lit up!'],encourage:['Let’s look at it from another side.','Recall the trick from earlier.','You can figure this out.'],reward:['A little sparkle for your memory!','Your progress is glowing!']},
+ milo:{correct:['That was pawsome!','Great work, explorer!','You are getting stronger!'],encourage:['Every explorer gets stuck sometimes.','Let’s retrace the trail.','One more try, you’ve got this!'],reward:['Whoa, shiny reward!','Treasure time!','This chest was waiting for you!']}
 };
 function sayLine(line,speaker){
  if(!state.voice)return;
  const src=characterLines[speaker]&&characterLines[speaker][line];
- if(!src)return;
- try{if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{})}catch(e){}
+ try{
+  if(src){
+   if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}
+   currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{});return;
+  }
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const profile=voiceProfiles[speaker]||voiceProfiles.jak;
+  const u=new SpeechSynthesisUtterance(line);u.rate=profile.rate;u.pitch=profile.pitch;u.volume=.8;
+  const voices=speechSynthesis.getVoices();
+  const chosen=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&profile.voiceHint.some(h=>v.name.toLowerCase().includes(h)));
+  if(chosen)u.voice=chosen;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function sayRandom(character,category){
+ const list=voiceLines[character]&&voiceLines[character][category];
+ if(!list||!list.length)return;
+ sayLine(randomPick(list),character);
 }
 function go(p){if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}if(labWorker){labWorker.terminate();labWorker=null}if(labTimeout){clearTimeout(labTimeout);labTimeout=null}closeModal();closeLessonPreview();const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
 function welcome(){
