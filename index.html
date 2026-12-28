@@ -114,6 +114,8 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .dark .unit:nth-of-type(3){--path-under:#3c2c5b;--path-dots:#8b69c7}
 .dark .unit:nth-of-type(4){--path-under:#4b3725;--path-dots:#bd8841}
 .dark .unit:nth-of-type(5){--path-under:#4a2936;--path-dots:#c66d8e}
+.unit:nth-of-type(n+6){--path-under:color-mix(in srgb,var(--unit-a) 20%,transparent);--path-dots:color-mix(in srgb,var(--unit-b) 82%,white 18%)}
+.dark .unit:nth-of-type(n+6){--path-under:color-mix(in srgb,var(--unit-a) 18%,transparent);--path-dots:color-mix(in srgb,var(--unit-b) 85%,white 15%)}
 .unitbar + .path-scene{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--path-under) 65%,transparent),transparent 62%)}
 .bottom{height:72px;bottom:9px;width:min(560px,calc(100vw - 18px));border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 32px #102b1b24}
 .bottom button{transition:transform .18s,color .18s}.bottom button:hover{transform:translateY(-3px);color:var(--deep)}
