@@ -77,12 +77,12 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .path-wire .under{fill:none;stroke:var(--path-under);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
 .path-wire .dots{fill:none;stroke:var(--path-dots);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 17;animation:pathFlow 2.8s linear infinite}
 @keyframes pathFlow{to{stroke-dashoffset:-72}}
-.lesson-node{position:absolute;z-index:3;width:86px;height:82px;border:0;border-radius:44% 44% 47% 47%;display:grid;place-content:center;justify-items:center;gap:0;color:#14532e;background:linear-gradient(155deg,#a4f0b3 0%,#62d883 52%,#36b969 100%);box-shadow:0 8px 0 #239552,0 12px 19px #1e794327,inset 0 4px 0 #ffffffb8,inset 0 -3px 0 #2b9c5955;transition:transform .18s,filter .18s,box-shadow .18s;transform:translateX(-50%);cursor:pointer}
+.lesson-node{position:absolute;z-index:3;width:86px;height:82px;border:0;border-radius:44% 44% 47% 47%;display:grid;place-content:center;justify-items:center;gap:0;color:#14532e;background:linear-gradient(155deg,#a4f0b3 0%,#62d883 52%,#36b969 100%);box-shadow:0 8px 0 #239552,0 12px 19px #1e794327,inset 0 4px 0 #ffffffb8,inset 0 -3px 0 #2b9c5955;transition:transform .18s,filter .18s,box-shadow .18s;transform:translate(-50%,-50%);cursor:pointer}
 .lesson-node:before{content:"";position:absolute;inset:7px 13px auto;height:13px;border-radius:50%;background:#ffffff68;filter:blur(2px)}
 .lesson-node .node-icon{font-size:29px;line-height:1;position:relative}
 .lesson-node .node-label{font-size:9px;font-weight:1000;letter-spacing:1px;line-height:1.3;margin-top:3px}
-.lesson-node:hover{transform:translate(-50%,-5px) scale(1.08);filter:drop-shadow(0 0 13px #58d77b9c);box-shadow:0 11px 0 #239552,0 18px 26px #1e79433b,inset 0 4px 0 #ffffffb8}
-.lesson-node:active{transform:translate(-50%,3px);box-shadow:0 3px 0 #239552,inset 0 4px 0 #ffffff80}
+.lesson-node:hover{transform:translate(-50%,-55%) scale(1.08);filter:drop-shadow(0 0 13px #58d77b9c);box-shadow:0 11px 0 #239552,0 18px 26px #1e79433b,inset 0 4px 0 #ffffffb8}
+.lesson-node:active{transform:translate(-50%,-45%);box-shadow:0 3px 0 #239552,inset 0 4px 0 #ffffff80}
 .lesson-node.done{background:linear-gradient(155deg,#fff0a4,#f9cd5c 58%,#eaae35);color:#79520c;box-shadow:0 8px 0 #c78f25,0 12px 19px #9b6c1b25,inset 0 4px 0 #ffffffb8}
 .lesson-node.locked{background:linear-gradient(155deg,#e7ece8,#c9d3cb);color:#819087;box-shadow:0 7px 0 #a9b7ad,0 10px 16px #253a2c10,inset 0 4px 0 #ffffffa9;cursor:not-allowed;filter:saturate(.6)}
 .lesson-node.current{animation:nodePulse 2.2s ease-in-out infinite}
@@ -94,20 +94,20 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 @media(max-width:660px){.path-scene{height:660px}.lesson-node{width:76px;height:72px}}
 
 .lesson-node.current:after{content:"";position:absolute;inset:-9px;border:3px solid #5dd47e;border-radius:50%;opacity:.65;animation:ringPulse 2s ease-out infinite}
-.lesson-node.locked:hover{transform:translateX(-50%)}
+.lesson-node.locked:hover{transform:translate(-50%,-50%)}
 @keyframes nodePulse{50%{filter:drop-shadow(0 0 12px #55d7789c)}}
 @keyframes ringPulse{0%{transform:scale(.88);opacity:.65}100%{transform:scale(1.3);opacity:0}}
 .path-star{position:absolute;z-index:1;color:#f1c451;font-size:19px;animation:twinkle 2.8s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.35;transform:scale(.7) rotate(25deg)}}
 .mascot{position:absolute;z-index:2;width:112px;height:138px;filter:drop-shadow(0 8px 7px #162c1720);animation:mascotFloat 3.2s ease-in-out infinite;pointer-events:none}
-.mascot.robot{right:1.5%;top:28%}.mascot.girl{left:0;top:66%;animation-delay:-1.4s}
+.mascot.robot{right:1.5%;top:28%}.mascot.girl{left:0;top:67%;animation-delay:-1.4s}
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 .mascot .eye{transform-origin:center;animation:blink 4.5s infinite}
 @keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
 .mascot .arm{transform-origin:50% 15%;animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{0%,65%,100%{transform:rotate(0)}76%,88%{transform:rotate(-17deg)}}
 .mascot-bubble{position:absolute;z-index:4;padding:8px 11px;border-radius:14px 14px 14px 3px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 12px #152b1d13;color:var(--ink);font-size:11px;font-weight:900;white-space:nowrap;animation:bubbleBob 3s ease-in-out infinite;pointer-events:none}
-.mascot.robot+.mascot-bubble{right:17%;top:25%}.mascot.girl+.mascot-bubble{left:16%;top:63%;animation-delay:-1s}
+.mascot.robot+.mascot-bubble{right:17%;top:25%}.mascot.girl+.mascot-bubble{left:.5%;top:63%;animation-delay:-1s}
 @keyframes bubbleBob{50%{transform:translateY(-4px)}}
 .reward-chest{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:35px;filter:drop-shadow(0 5px 0 #bb8224);animation:chestBob 2.5s ease-in-out infinite}
 @keyframes chestBob{50%{transform:translate(-50%,-5px)}}
@@ -153,8 +153,8 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 @media(max-width:660px){
  .top{height:60px;padding-inline:12px}.brand{font-size:18px}.mark{width:34px;height:34px}.pill{padding:7px 8px;font-size:11px}.iconbtn{width:36px;height:36px}
  .wrap{margin:17px auto;width:calc(100% - 20px)}.pathhead{display:block}.pathhead h1{font-size:31px}.subject-switch{margin-top:14px}
- .path-scene{height:640px}.lesson-node{width:76px;height:72px}.mascot{width:82px;height:110px}.mascot.robot{right:0;top:27%}.mascot.girl{left:-2px;top:68%}
- .mascot.robot+.mascot-bubble{right:14%;top:24%}.mascot.girl+.mascot-bubble{left:12%;top:65%}
+ .path-scene{height:640px}.lesson-node{width:76px;height:72px}.mascot{width:82px;height:110px}.mascot.robot{right:0;top:27%}.mascot.girl{left:-2px;top:69%}
+ .mascot.robot+.mascot-bubble{right:14%;top:24%}.mascot.girl+.mascot-bubble{left:0;top:65%}
  .unitbar{min-height:75px;padding:14px 15px}.unitbar h3{font-size:17px}.unit-emblem{width:42px;height:42px}
  .lessonbox{padding:18px 15px;margin-top:10px}.bottom{height:66px}.bottom button{font-size:19px}
 }
