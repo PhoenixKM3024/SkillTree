@@ -304,14 +304,14 @@ const bank={
    ['What is the units digit of 7²⁰²⁶?',['1','3','7','9'],3,'The units digits cycle 7, 9, 3, 1. Since 2026 mod 4 = 2, the answer is 9.','quick'],
    ['How many integers from 1 to 100 are divisible by 3 or 5?',['40','43','46','47'],3,'⌊100/3⌋ + ⌊100/5⌋ − ⌊100/15⌋ = 33 + 20 − 6 = 47.','quick'],
    ['The greatest common divisor of 2⁴·3² and 2²·3⁵ is…',['18','36','72','108'],1,'Take the smaller exponent of each prime: 2²·3² = 36.','quick'],
-   ['If n leaves remainder 2 when divided by 5, what remainder does 3n leave?',['0','1','2','3'],3,'3n ≡ 3×2 ≡ 6 ≡ 1 (mod 5).','quick'],
+   ['If n leaves remainder 2 when divided by 5, what remainder does 3n leave?',['0','1','2','3'],1,'3n ≡ 3×2 ≡ 6 ≡ 1 (mod 5).','quick'],
    ['Which number has exactly 3 positive divisors?',['8','9','10','12'],1,'A square of a prime, 3² = 9, has exactly 1, 3 and 9.','quick']
   ]},
   {title:'Olympiad reasoning · challenge',items:[
    ['The sum of three consecutive integers is 72. The middle integer is…',['22','23','24','25'],2,'The middle is the average: 72 ÷ 3 = 24.','quick'],
    ['How many diagonals does a hexagon have?',['6','8','9','12'],2,'n(n−3)/2 = 6×3/2 = 9.','quick'],
    ['A two-digit number has digit sum 9. Reversing its digits increases it by 27. The number is…',['36','45','54','63'],0,'Let the digits be a and b. a+b=9 and b−a=3, so a=3 and b=6.','standard'],
-   ['A rectangle has perimeter 34 and integer side lengths. How many different unordered pairs of side lengths are possible?',['4','7','8','9'],1,'a+b=17. The positive unordered pairs are (1,16) through (8,9): 8 pairs.','standard'],
+   ['A rectangle has perimeter 34 and integer side lengths. How many different unordered pairs of side lengths are possible?',['4','7','8','9'],2,'a+b=17. The positive unordered pairs are (1,16) through (8,9): 8 pairs.','standard'],
    ['Find the smallest integer greater than 5 that leaves remainder 1 when divided by 2, 3, 4, and 5.',['31','41','51','61'],3,'The number is 1 more than lcm(2,3,4,5)=60, so 61.','standard'],
    ['A fair coin is tossed three times. What is the probability of getting exactly two heads?',['1/8','1/4','3/8','1/2'],2,'There are 3 favourable outcomes among 8 equally likely outcomes.','standard'],
    ['Find the sum of all integers from 1 to 100 that are not divisible by 5.',['4000','4050','4100','4200'],0,'The total is 5050. Multiples of 5 sum to 5(1+…+20)=1050. Difference: 4000.','hard'],
@@ -480,8 +480,18 @@ function completedCount(t,data){let count=0;data.forEach((u,s)=>{for(let l=0;l<5
 function mc(question,answers,correct,explanation,timing){return [question,answers,correct,explanation,timing||'']}
 function numeric(question,answer,explanation,suffix,timing){
  if(['quick','standard','hard'].includes(suffix)){timing=suffix;suffix=''}
- const vals=[answer+3,answer-2,answer*2+1,answer],labels=vals.map(v=>String(v)+(suffix||''));
- return mc(question,labels,3,explanation,timing);
+ const clean=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
+ const correct=clean(Number(answer));
+ const vals=[];
+ for(const candidate of [correct+3,correct-2,correct*2+1,correct]){
+  const value=clean(candidate);
+  if(!vals.includes(value))vals.push(value);
+ }
+ let offset=4;
+ while(vals.length<4){const value=clean(correct+offset);if(!vals.includes(value))vals.push(value);offset+=2}
+ const correctIndex=vals.indexOf(correct);
+ const labels=vals.map(v=>String(v)+(suffix||''));
+ return mc(question,labels,correctIndex,explanation,timing);
 }
 function mathPack(section,stage){
  const k=stage+1;
