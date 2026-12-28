@@ -249,6 +249,11 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 @keyframes answerEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .lesson-actions .btn{transition:transform .17s,box-shadow .17s}.lesson-actions .btn:hover{transform:translateY(-2px)}
 
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modalbox{animation:modalIn .2s cubic-bezier(.2,.8,.2,1) both}
+.modalbox .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.modalbox .modal-copy{color:var(--muted);line-height:1.6}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -582,7 +587,7 @@ function sayLine(line,speaker){
  if(!src)return;
  try{if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{})}catch(e){}
 }
-function go(p){if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
+function go(p){if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}if(labWorker){labWorker.terminate();labWorker=null}if(labTimeout){clearTimeout(labTimeout);labTimeout=null}closeModal();closeLessonPreview();const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
 function welcome(){
  shell('<section class="welcome-shell"><div class="welcome-card"><div><div class="eyebrow">A LITTLE PROGRESS EVERY DAY</div><h1>Build your skills.<br>Unlock your world.</h1><p>Learn mathematics and programming through short challenges, colourful paths and friendly characters cheering you on.</p><div class="auth-options"><button class="auth-option" disabled title="Account authentication is not configured yet">G&nbsp; Continue with Google <span class="small">· setup needed</span></button><button class="auth-option" disabled title="Email verification is not configured yet">✉&nbsp; Continue with email <span class="small">· setup needed</span></button><button class="auth-option primary" onclick="startGuest()">Continue as a guest&nbsp; →</button></div><div class="auth-status">Guest progress is saved on this browser only. Google sign-in, email verification and cross-device sync need an authentication backend before they can be enabled.</div></div><div class="welcome-art">'+mascot('robot','Ready when you are!','')+'</div></div></section>');
 }
@@ -1164,9 +1169,12 @@ function showLessonPreview(s,l){
  pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p><div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Review lesson':'Start lesson')+' →</button></div>';
  scene.appendChild(pop);playSound('click');
 }
+function closeModal(){const host=$('#modal');if(host)host.innerHTML=''}
 function showUnitInfo(s){
  const u=curriculumUnits(track)[s];
- alert(u.title+'\\n\\n'+unitSubtitle(track,s)+'\\n\\nFive lessons form this unit. Each lesson is a short focused challenge.');
+ const host=$('#modal');if(!host)return;
+ host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Unit information" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="eyebrow">UNIT '+(s+1)+' · YOUR NEXT CHAPTER</div><h2 style="margin:7px 0 9px">'+u.title+'</h2><p class="modal-copy">'+unitSubtitle(track,s)+'</p><div class="modal-copy" style="padding:12px 14px;background:var(--soft);border-radius:13px;margin-top:13px">Five connected lessons take you from a guided start to a mastery challenge. Complete each circle to open the next part of the trail.</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();showLessonPreview('+s+',0)">View first lesson →</button></div></div></div>';
+ playSound('click');
 }
 function unitSubtitle(t,s){
  if(t==='core')t='math';
@@ -1315,6 +1323,7 @@ function editName(){const n=prompt('Choose a display name',state.name);if(n&&n.t
 function resetProgress(){if(confirm('Reset all learning data saved in this browser? This clears XP, gems, streaks and completed lessons. Your name and appearance preferences stay unchanged.')){state.xp=0;state.gems=0;state.streak=0;state.done=[];delete state.lastActive;state.hasStarted=true;save();render();toast('Learning data reset')}}
 function authInfo(){alert('Google sign-in and email verification need a configured authentication provider and project credentials. Guest mode is available now; no fake sign-in is shown as working.')}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal();closeLessonPreview()}});
 $('#theme').onclick=toggleTheme;
 if(state.dark)document.body.classList.add('dark');
 if(state.sound===undefined)state.sound=true;
