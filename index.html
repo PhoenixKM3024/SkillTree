@@ -44,6 +44,113 @@ body.dark{--bg:#111b15;--panel:#1b2920;--ink:#edf7ef;--muted:#9eafa2;--line:#304
 .lessonbox{max-width:620px}.question{font-size:25px;line-height:1.3}
 .answer{border-width:2px;border-radius:14px;box-shadow:0 2px 0 var(--line);padding:15px}
 @media(min-width:650px){.wrap{margin-top:24px}.nodes{gap:22px}}
+
+/* Skilltree course-path v2 */
+:root{--bg:#f6f8f3;--panel:#fff;--ink:#26372d;--muted:#7c8b80;--line:#e2e9e1;--deep:#269653;--soft:#eaf8ed;--shadow:0 5px 0 #dce6dc}
+body{background:var(--bg);padding-bottom:112px}
+body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4033;--deep:#71d48e;--soft:#203d2a;--shadow:0 5px 0 #0a130d;background:var(--bg)}
+.top{height:64px;padding-inline:max(18px,calc((100vw - 980px)/2));border-bottom:1px solid var(--line);box-shadow:0 2px 12px #0d26100a}
+.brand{font-size:22px}.mark{border-radius:13px}
+.wrap{width:min(100% - 28px,900px);margin:24px auto}
+.pathhead{position:relative;padding:10px 0 0;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.pathhead-copy{max-width:680px}.pathhead h1{font-size:clamp(32px,5vw,43px);margin:5px 0 8px;letter-spacing:-1.8px}
+.pathhead p{margin:0;max-width:680px;font-size:15px}
+.subject-switch{flex:none;margin-top:20px}
+.tabs{gap:9px;margin:22px 0 23px;overflow-x:auto;padding:2px 3px 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);border-radius:14px;padding:10px 15px;background:var(--panel);color:var(--muted);box-shadow:0 3px 0 var(--line);font-weight:900;transition:.18s}
+.tab:hover{transform:translateY(-2px);color:var(--deep);box-shadow:0 5px 0 var(--line),0 8px 18px #2c9b5120}
+.tab.active{background:#e6f8e9;color:#23854a;border-color:#91d6a2;box-shadow:0 3px 0 #b8e8c2}
+.dark .tab.active{background:#20442c;color:#a2e8b2;border-color:#39794b;box-shadow:0 3px 0 #16341f}
+.course-progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:18px 0 5px;max-width:520px}
+.course-progress span{display:block;height:100%;background:linear-gradient(90deg,#8ee4a2,#36b86b);border-radius:20px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.course-progress-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.3px}
+.unit{position:relative;margin:30px 0 42px;border:1px solid var(--line);border-radius:25px;overflow:hidden;background:var(--panel);box-shadow:0 5px 0 color-mix(in srgb,var(--line) 72%,transparent)}
+.unitbar{min-height:82px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;background:linear-gradient(115deg,var(--unit-a),var(--unit-b));position:relative;overflow:hidden;border-radius:0}
+.unitbar:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:38px;top:-112px;background:#ffffff16}
+.unitbar .eyebrow{color:#e9ffed;font-size:10px;letter-spacing:1.8px}
+.unitbar h3{font-size:20px;margin:1px 0 0;color:white;letter-spacing:-.5px}
+.unitbar p{margin:3px 0 0;color:#eaffed;font-size:12px;opacity:.9}
+.unit-emblem{width:48px;height:48px;border-radius:16px;background:#ffffff22;border:1px solid #ffffff4a;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 2px 0 #ffffff45;z-index:1;flex:none}
+.path-scene{position:relative;width:min(100%,600px);height:690px;margin:0 auto;isolation:isolate}
+.path-wire{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.path-wire .under{fill:none;stroke:var(--path-under);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+.path-wire .dots{fill:none;stroke:var(--path-dots);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 17;animation:pathFlow 2.8s linear infinite}
+@keyframes pathFlow{to{stroke-dashoffset:-72}}
+.lesson-node{position:absolute;z-index:3;width:86px;height:82px;border:0;border-radius:44% 44% 47% 47%;display:grid;place-content:center;justify-items:center;gap:0;color:#14532e;background:linear-gradient(155deg,#a4f0b3 0%,#62d883 52%,#36b969 100%);box-shadow:0 8px 0 #239552,0 12px 19px #1e794327,inset 0 4px 0 #ffffffb8,inset 0 -3px 0 #2b9c5955;transition:transform .18s,filter .18s,box-shadow .18s;transform:translateX(-50%);cursor:pointer}
+.lesson-node:before{content:"";position:absolute;inset:7px 13px auto;height:13px;border-radius:50%;background:#ffffff68;filter:blur(2px)}
+.lesson-node .node-icon{font-size:29px;line-height:1;position:relative}
+.lesson-node .node-label{font-size:9px;font-weight:1000;letter-spacing:1px;line-height:1.3;margin-top:3px}
+.lesson-node:hover{transform:translate(-50%,-5px) scale(1.08);filter:drop-shadow(0 0 13px #58d77b9c);box-shadow:0 11px 0 #239552,0 18px 26px #1e79433b,inset 0 4px 0 #ffffffb8}
+.lesson-node:active{transform:translate(-50%,3px);box-shadow:0 3px 0 #239552,inset 0 4px 0 #ffffff80}
+.lesson-node.done{background:linear-gradient(155deg,#fff0a4,#f9cd5c 58%,#eaae35);color:#79520c;box-shadow:0 8px 0 #c78f25,0 12px 19px #9b6c1b25,inset 0 4px 0 #ffffffb8}
+.lesson-node.locked{background:linear-gradient(155deg,#e7ece8,#c9d3cb);color:#819087;box-shadow:0 7px 0 #a9b7ad,0 10px 16px #253a2c10,inset 0 4px 0 #ffffffa9;cursor:not-allowed;filter:saturate(.6)}
+.lesson-node.current{animation:nodePulse 2.2s ease-in-out infinite}
+.lesson-node.current:after{content:"";position:absolute;inset:-9px;border:3px solid #5dd47e;border-radius:50%;opacity:.65;animation:ringPulse 2s ease-out infinite}
+.lesson-node.locked:hover{transform:translateX(-50%)}
+@keyframes nodePulse{50%{filter:drop-shadow(0 0 12px #55d7789c)}}
+@keyframes ringPulse{0%{transform:scale(.88);opacity:.65}100%{transform:scale(1.3);opacity:0}}
+.path-star{position:absolute;z-index:1;color:#f1c451;font-size:19px;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.7) rotate(25deg)}}
+.mascot{position:absolute;z-index:2;width:112px;height:138px;filter:drop-shadow(0 8px 7px #162c1720);animation:mascotFloat 3.2s ease-in-out infinite;pointer-events:none}
+.mascot.robot{right:1.5%;top:28%}.mascot.girl{left:0;top:59%;animation-delay:-1.4s}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.mascot .eye{transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.mascot .arm{transform-origin:50% 15%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,65%,100%{transform:rotate(0)}76%,88%{transform:rotate(-17deg)}}
+.mascot-bubble{position:absolute;z-index:4;padding:8px 11px;border-radius:14px 14px 14px 3px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 12px #152b1d13;color:var(--ink);font-size:11px;font-weight:900;white-space:nowrap;animation:bubbleBob 3s ease-in-out infinite;pointer-events:none}
+.mascot.robot+.mascot-bubble{right:17%;top:25%}.mascot.girl+.mascot-bubble{left:16%;top:56%;animation-delay:-1s}
+@keyframes bubbleBob{50%{transform:translateY(-4px)}}
+.reward-chest{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:35px;filter:drop-shadow(0 5px 0 #bb8224);animation:chestBob 2.5s ease-in-out infinite}
+@keyframes chestBob{50%{transform:translate(-50%,-5px)}}
+.unit:nth-of-type(1){--unit-a:#36ad69;--unit-b:#168b55;--path-under:#d9f2df;--path-dots:#54c879}
+.unit:nth-of-type(2){--unit-a:#4c9fe0;--unit-b:#2879c4;--path-under:#dceeff;--path-dots:#66b8f2}
+.unit:nth-of-type(3){--unit-a:#9c72dc;--unit-b:#7853c7;--path-under:#eee5ff;--path-dots:#a98be9}
+.unit:nth-of-type(4){--unit-a:#e6a744;--unit-b:#ce7b31;--path-under:#fff0d7;--path-dots:#e6aa51}
+.unit:nth-of-type(5){--unit-a:#dc6f9a;--unit-b:#c94d7f;--path-under:#ffe3ed;--path-dots:#e987aa}
+.dark .unit:nth-of-type(1){--path-under:#254832;--path-dots:#438c5a}
+.dark .unit:nth-of-type(2){--path-under:#213c56;--path-dots:#4e89bc}
+.dark .unit:nth-of-type(3){--path-under:#3c2c5b;--path-dots:#8b69c7}
+.dark .unit:nth-of-type(4){--path-under:#4b3725;--path-dots:#bd8841}
+.dark .unit:nth-of-type(5){--path-under:#4a2936;--path-dots:#c66d8e}
+.unitbar + .path-scene{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--path-under) 65%,transparent),transparent 62%)}
+.bottom{height:72px;bottom:9px;width:min(560px,calc(100vw - 18px));border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 32px #102b1b24}
+.bottom button{transition:transform .18s,color .18s}.bottom button:hover{transform:translateY(-3px);color:var(--deep)}
+.bottom button.active{background:var(--soft);color:var(--deep)}
+.lessonbox{max-width:670px;margin:14px auto 70px;background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:23px;box-shadow:0 5px 0 var(--line)}
+.lesson-topline{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.lesson-hearts{display:flex;gap:4px;font-size:18px;margin-left:auto}
+.lesson-hearts span{transition:transform .2s,opacity .2s}.lesson-hearts .lost{opacity:.22;filter:grayscale(1);transform:scale(.8)}
+.question{font-size:clamp(22px,4vw,28px);line-height:1.3;margin:25px 0 21px}
+.answer{border-width:2px;border-radius:16px;box-shadow:0 3px 0 var(--line);padding:15px 17px;transition:transform .15s,border .15s,background .15s,box-shadow .15s}
+.answer:hover:not(:disabled){transform:translateY(-2px);border-color:#74d78e;box-shadow:0 5px 0 #c5e8cc,0 8px 16px #359f5718}
+.answer.correct{background:#e7f9ec;border-color:#54c777;color:#1a773c;box-shadow:0 3px 0 #bbe7c6}
+.answer.wrong{background:#fff0ee;border-color:#e27b70;color:#a23e35}
+.dark .answer.correct{background:#1d3c28;color:#9be5ac}.dark .answer.wrong{background:#452822;color:#ffb4a8}
+.feedback{min-height:44px;padding:9px 0;font-weight:850;line-height:1.45}
+.feedback.good{color:#279653}.feedback.bad{color:#cd6359}
+.character-feedback{display:flex;align-items:center;gap:12px;min-height:84px}
+.character-feedback .avatar{width:72px;flex:none;animation:mascotFloat 3s ease-in-out infinite}
+.character-feedback .speech{background:var(--soft);border-radius:16px;padding:11px 14px;font-weight:800;flex:1}
+.lesson-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.finish-card{text-align:center;padding:34px 22px}
+.finish-card .big-cup{font-size:66px;animation:cupPop .65s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cupPop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:scale(1);opacity:1}}
+.toast{position:fixed;z-index:80;left:50%;bottom:98px;transform:translate(-50%,14px);background:#183a26;color:white;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:850;box-shadow:0 8px 22px #0003;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.settings-pop{position:fixed;right:18px;top:76px;z-index:60;width:min(300px,calc(100vw - 36px));padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 38px #0002}
+.settings-pop button{margin:4px 3px 0 0}
+@media(max-width:660px){
+ .top{height:60px;padding-inline:12px}.brand{font-size:18px}.mark{width:34px;height:34px}.pill{padding:7px 8px;font-size:11px}.iconbtn{width:36px;height:36px}
+ .wrap{margin:17px auto;width:calc(100% - 20px)}.pathhead{display:block}.pathhead h1{font-size:31px}.subject-switch{margin-top:14px}
+ .path-scene{height:640px}.lesson-node{width:76px;height:72px}.mascot{width:82px;height:110px}.mascot.robot{right:0;top:27%}.mascot.girl{left:-2px;top:61%}
+ .mascot.robot+.mascot-bubble{right:14%;top:24%}.mascot.girl+.mascot-bubble{left:12%;top:58%}
+ .unitbar{min-height:75px;padding:14px 15px}.unitbar h3{font-size:17px}.unit-emblem{width:42px;height:42px}
+ .lessonbox{padding:18px 15px;margin-top:10px}.bottom{height:66px}.bottom button{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -167,56 +274,303 @@ const bank={
   ]}
  ]
 };
+
+const lessonTitles=['Learn','Practice','Build','Challenge','Mastery'];
+const nodeXY=[['50%','5.5%'],['29%','24%'],['71%','42.5%'],['29%','61%'],['50%','79.5%']];
+let audioCtx=null,toastTimer=null;
 function save(){localStorage.setItem(key,JSON.stringify(state));$('#xp').textContent=state.xp;$('#gems').textContent=state.gems;$('#streak').textContent=state.streak}
 function shell(html){$('#app').innerHTML='<div class="page">'+html+'</div>'}
-function go(p){const f=$('#fade');f.classList.add('on');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on')},190)}
-function home(){
- subject=subject||'math';track=track||'core';
- learn();
+function toast(message){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+function playSound(kind){
+ if(state.sound===false)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const now=audioCtx.currentTime,notes=kind==='correct'?[660,880]:kind==='wrong'?[210,165]:kind==='complete'?[523,659,784,1046]:kind==='click'?[460]:[330];
+  notes.forEach((n,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='wrong'?'triangle':'sine';o.frequency.setValueAtTime(n,now+i*.085);g.gain.setValueAtTime(.0001,now+i*.085);g.gain.exponentialRampToValueAtTime(kind==='click'?.025:.045,now+i*.085+.018);g.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.18);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.085);o.stop(now+i*.085+.2)});
+ }catch(e){}
+}
+function sayLine(line,speaker){
+ if(!state.voice||!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(line);u.rate=speaker==='jak'?1.05:1.0;u.pitch=speaker==='jak'?.8:1.18;u.volume=.72;speechSynthesis.speak(u)}catch(e){}
+}
+function go(p){const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
+function home(){subject=subject||'math';track=track||'core';learn()}
+function changeSubject(){subject=subject==='math'?'coding':'math';track=subject==='math'?'core':'coding';playSound('click');render()}
+function selectTrack(t){track=t;render();window.scrollTo({top:0,behavior:'smooth'})}
+function doneId(t,s,l){return t+'-'+s+'-'+l}
+function lessonDone(t,s,l){return state.done.includes(doneId(t,s,l))||(l===0&&state.done.includes(t+'-'+s))}
+function sectionDone(t,s){for(let l=0;l<5;l++)if(!lessonDone(t,s,l))return false;return true}
+function unlocked(t,s,l){
+ if(l>0)return lessonDone(t,s,l-1);
+ for(let p=0;p<s;p++)if(!sectionDone(t,p))return false;
+ return true;
+}
+function completedCount(t,data){let count=0;data.forEach((u,s)=>{for(let l=0;l<5;l++)if(lessonDone(t,s,l))count++});return count}
+function mc(question,answers,correct,explanation,timing){return [question,answers,correct,explanation,timing||'']}
+function numeric(question,answer,explanation,suffix){
+ const vals=[answer+3,answer-2,answer*2+1,answer],labels=vals.map(v=>String(v)+(suffix||''));
+ return mc(question,labels,3,explanation);
+}
+function mathPack(section,stage){
+ const k=stage+1;
+ if(section===0)return [
+  numeric('What is '+(10+5*k)+'% of '+(40+10*k)+'?',(10+5*k)/100*(40+10*k),'Convert the percentage to a decimal, then multiply.'),
+  numeric('Find '+(k+1)+'/4 of '+(16+8*k)+'.',(k+1)*(4+2*k),'Divide by 4, then multiply by the numerator.'),
+  numeric('Evaluate: −'+(3+k)+' + '+(12+2*k)+'.',(12+2*k)-(3+k),'Adding a positive number moves right on the number line.'),
+  numeric('A ratio is '+(2+k)+':'+(3+k)+'. If the first part is '+(2+k)*3+', find the second part.',(3+k)*3,'The scale factor is 3, so multiply the second ratio part by 3.'),
+  numeric('What is '+(5+k)+'.'+(k+2)+' + '+(2+k)+'.'+(7-k)+ '?', (5+k)*1+(k+2)/10+(2+k)+(7-k)/10,'Add the whole-number and decimal parts carefully.'),
+  numeric('What is the HCF of '+(12+6*k)+' and '+(18+6*k)+'?',6*(k+1),'List the common factors and choose the greatest.'),
+  numeric('Evaluate: '+(4+k)+' × 3 − '+(2*k)+'.',(4+k)*3-2*k,'Multiply before subtracting.'),
+  numeric('A book costs '+(20+5*k)+' credits. A '+(10+5*k)+'% discount is applied. What is the discount?',(20+5*k)*(10+5*k)/100,'Discount = original price × discount rate.')
+ ];
+ if(section===1)return [
+  mc('Solve '+(2+k)+'x = '+((2+k)*(5+k))+'.',['x = '+(4+k),'x = '+(5+k),'x = '+(6+k),'x = '+(7+k)],1,'Divide both sides by the coefficient of x.'),
+  mc('Simplify '+(2+k)+'a + '+(3+k)+'a.',[''+(5+2*k),' '+(5+2*k)+'a',''+(6+2*k)+'a',''+(1)+'a'],1,'Collect the coefficients of the like terms.'),
+  mc('Expand '+(2+k)+'(x + '+(3+k)+').',[''+(2+k)+'x + '+(3+k),''+(2+k)+'x + '+((2+k)*(3+k)),''+(3+k)+'x + '+(2+k),''+(2+k)+'x − '+((2+k)*(3+k))],1,'Multiply the number outside the bracket by every term inside.'),
+  mc('If x = '+(2+k)+', find '+(3+k)+'x + 2.',[''+((3+k)*(2+k)),''+((3+k)*(2+k)+2),''+((3+k)*(2+k)-2),''+(3+k+2)],1,'Substitute the value of x, then follow the order of operations.'),
+  mc('Solve '+(3+k)+'x − '+(2+k)+' = '+((3+k)*(4+k)-(2+k))+'.',[''+(3+k),''+(4+k),''+(5+k),''+(6+k)],1,'Add the constant to both sides, then divide by the coefficient.'),
+  mc('Which expression means “'+(4+k)+' more than twice n”?',['2(n + '+(4+k)+')','2n + '+(4+k),''+(4+k)+'n − 2','n + 2 + '+(4+k)],1,'Twice n is 2n; then add the extra amount.'),
+  mc('A sequence starts '+(2+k)+', '+(5+k)+', '+(8+k)+'. What is the next term?',[''+(9+k),''+(10+k),''+(11+k),''+(12+k)],2,'The sequence increases by 3 each time.'),
+  mc('Factorise '+(2+k)+'x + '+((2+k)*(4+k))+'.',[''+(2+k)+'(x + '+(4+k)+')',''+(4+k)+'(x + '+(2+k)+')','x('+ (2+k)+' + '+((2+k)*(4+k))+')',''+(2+k)+'(x − '+(4+k)+')'],0,'Take out the highest common factor.')
+ ];
+ return [
+  numeric('Two angles on a straight line are '+(55+k)+'° and x°. Find x.',180-(55+k),'Angles on a straight line add to 180°.','°'),
+  numeric('A triangle has base '+(6+2*k)+' cm and height '+(4+k)+' cm. Find its area.',(6+2*k)*(4+k)/2,'Area of a triangle = ½ × base × perpendicular height.',' cm²'),
+  numeric('A square has side '+(4+k)+' cm. Find its perimeter.',4*(4+k),'A square has four equal sides.',' cm'),
+  numeric('A rectangle is '+(5+k)+' cm long and '+(3+k)+' cm wide. Find its area.',(5+k)*(3+k),'Area = length × width.',' cm²'),
+  mc('Which expression gives the circumference of a circle with radius r?',['πr²','2πr','πd²','r²'],1,'Circumference is 2πr, or πd.'),
+  numeric('A cuboid measures '+(2+k)+' cm × '+(3+k)+' cm × '+(4+k)+' cm. Find its volume.',(2+k)*(3+k)*(4+k),'Volume = length × width × height.',' cm³'),
+  numeric('A right triangle has shorter sides '+(3+k)+' and '+(4+k)+'. Find the hypotenuse when they form a Pythagorean triple.',5+2*k,'Use a² + b² = c².'),
+  numeric('Two angles in a triangle are '+(35+k)+'° and '+(65+k)+'°. Find the third angle.',180-(35+k)-(65+k),'The interior angles of a triangle add to 180°.','°')
+ ];
+}
+function olympiadPack(section,stage){
+ const n=stage+1;
+ if(section===0)return [
+  mc('What is the remainder when '+(n+2)+'^'+(2*n+3)+' is divided by '+(n+3)+'?',['0','1','2','3'].map(x=>x),1,'Reduce the base modulo the divisor, then use the repeating powers.','quick'),
+  numeric('How many positive divisors does '+((n+2)*(n+2)*(n+3))+' have?',(2+1)*2,'Write the number as a product of prime powers and multiply (exponent + 1).','quick'),
+  numeric('If gcd(a,b) = '+(n+2)+' and lcm(a,b) = '+((n+2)*10)+', what is ab?',(n+2)*(n+2)*10,'For positive integers, gcd(a,b) × lcm(a,b) = ab.','quick'),
+  mc('What is the units digit of '+(3+n)+'^'+(20+n)+'?',['1','3','7','9'],(n%4),'Units digits repeat in cycles; reduce the exponent modulo the cycle length.','quick'),
+  numeric('How many integers from 1 to '+(60+20*n)+' are divisible by 4 or 6?',Math.floor((60+20*n)/4)+Math.floor((60+20*n)/6)-Math.floor((60+20*n)/12),'Use inclusion-exclusion: count each set, then subtract the overlap.','quick'),
+  mc('Which is the prime factorisation of '+(2**(n%3+2)*3**2)+'?',['2² × 3²','2³ × 3²','2⁴ × 3','2 × 3³'],n%3===0?0:n%3===1?1:2,'The exponents record how many times each prime occurs.','quick'),
+  numeric('If n leaves remainder '+(n+1)+' when divided by 7, what remainder does 3n leave?',(3*(n+1))%7,'Multiply the original congruence by 3 and reduce modulo 7.','quick'),
+  mc('Which number has exactly 3 positive divisors?',['8','25','12','18'],1,'A square of a prime has exactly three divisors: 1, p and p².','quick')
+ ];
+ return [
+  numeric('The sum of three consecutive integers is '+(60+6*n)+'. What is the middle integer?',(60+6*n)/3,'The middle of three consecutive integers is their average.','quick'),
+  numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
+  mc('A two-digit number has digit sum '+(8+n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(21+n)+''+ (7-n),''+(30+n)+''+(6-n),''+(42+n)+''+(3+n),''+(50+n)+''+(1+n)],0,'Let the tens digit be a and units digit b. Use a + b and 9(b − a).','standard'),
+  numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
+  numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+(5+n)+'.',((5+n)%2===0?1:0)+1,'It is one more than the least common multiple of the divisors.','standard'),
+  mc('A fair coin is tossed '+(2+n)+' times. What is the probability of exactly one head?',['1/4',''+(2+n)+'/'+(2**(2+n)),'1/2','3/8'],1,'Choose the position of the single head, then divide by all equally likely outcomes.','standard'),
+  numeric('Find the sum of integers from 1 to '+(40+10*n)+' that are not divisible by 5.',(40+10*n)*(41+10*n)/2-5*(Math.floor((40+10*n)/5))*(Math.floor((40+10*n)/5)+1)/2,'Subtract the sum of multiples of 5 from the triangular sum.','hard'),
+  mc('Which prime-factor pattern gives exactly 12 positive divisors?',['p¹¹','p⁵q','p²qr','p³q²'],2,'The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','hard')
+ ];
+}
+function codePack(t,stage){
+ const lang=t==='coding'?'all':t,idx=stage+1;
+ const output=lang==='python'?'print':lang==='javascript'?'console.log':lang==='c'?'printf':'output';
+ const comment=lang==='python'?'#':lang==='c'||lang==='javascript'?'//':'#';
+ const func=lang==='python'?'def':lang==='javascript'?'function':lang==='c'?'return type + function':'function';
+ const seq=[
+  [
+   mc('Which data type represents true or false?',['string','boolean','integer','array'],1,'A Boolean stores one of two logical values.'),
+   mc('What does '+output+' usually do?',['Stores a value','Displays output','Repeats a loop','Declares a class'],1,'Output instructions show information to the user or developer.'),
+   mc('Which symbol is commonly used for equality comparison?',['=','==','+','=>'],1,'== compares values in many languages.'),
+   mc('What is a variable?',['A named value holder','A screen pixel','A compiler error','A loop only'],0,'A variable gives a name to a stored value.'),
+   mc('Which is a string?',['24','true','"Skilltree"','[4,5]'],2,'A string is a sequence of text characters.'),
+   mc('What does '+comment+' usually begin?',['A comment','A number','A function call','A loop'],0,'Comment markers tell the language to ignore that text as an instruction.'),
+   mc('What is an algorithm?',['A computer brand','A step-by-step solution','A variable type','A syntax error'],1,'An algorithm is an ordered set of steps to solve a task.'),
+   mc('What does debugging mean?',['Adding random features','Finding and fixing mistakes','Deleting every variable','Changing the keyboard'],1,'Debugging is the process of locating and correcting errors.')
+  ],
+  [
+   mc('Which structure lets a program choose between paths?',['if statement','comment','string','import'],0,'An if statement runs code when its condition is true.'),
+   mc('What does an else branch do?',['Repeats forever','Runs when the if condition is false','Creates a variable','Ends the file'],1,'else provides the alternative path.'),
+   mc('What does 8 > 3 evaluate to?',['8','3','true','false'],2,'Eight is greater than three, so the comparison is true.'),
+   mc('Which operator means logical AND in many languages?',['||','&&','!','='],1,'&& is the common logical AND operator in C and JavaScript.'),
+   mc('What is the purpose of input?',['Receive data','Draw a window','Compile code','Delete data'],0,'Input allows a program to receive information.'),
+   mc('A condition is checked before a branch. What is it expected to produce?',['A file','A Boolean result','A picture','A loop counter'],1,'Conditions evaluate to true or false.'),
+   mc('Which is a sensible range check for age 13 or above?',['age < 13','age >= 13','age = 13 only','age + 13'],1,'The greater-than-or-equal operator includes 13 and larger values.'),
+   mc('What is a nested condition?',['An if inside another if','A comment inside text','A variable inside a number','A loop without a body'],0,'Nested conditions put one decision inside another.')
+  ],
+  [
+   mc('What is a loop for?',['Repeating instructions','Storing one value','Naming a file','Drawing a button'],0,'Loops repeat a block of instructions.'),
+   mc('A loop runs 5 times. If it starts at 0, how many values are visited?',['4','5','6','10'],1,'The five values are 0, 1, 2, 3 and 4.'),
+   mc('Which loop is useful when the number of repetitions is known?',['for','if','switch','return'],0,'A for loop is commonly used when iterating a known range.'),
+   mc('What can cause an infinite loop?',['A condition never becomes false','A comment is added','A variable is named','A function returns'],0,'The loop keeps running if its stopping condition is never reached.'),
+   mc('What does break usually do inside a loop?',['Skips the file','Exits the loop','Restarts the computer','Declares a variable'],1,'break exits the nearest loop.'),
+   mc('What does continue usually do?',['Ends the program','Skips to the next iteration','Deletes the loop','Returns a string'],1,'continue moves to the next loop iteration.'),
+   mc('A counter increases by 2 each time. Starting at 1, what is it after 3 increases?',['3','5','6','7'],3,'1 → 3 → 5 → 7.'),
+   mc('Why should a loop have a stopping condition?',['To avoid running forever','To make text bold','To rename variables','To create a screen'],0,'A terminating condition lets the program move on.')
+  ],
+  [
+   mc('What is a function?',['Reusable named code','A kind of monitor','A loop counter','A text file'],0,'Functions package behaviour for reuse.'),
+   mc('What does a parameter provide?',['A value received by a function','A screen colour','An error message','A file path only'],0,'Parameters let a function receive input values.'),
+   mc('What does return do?',['Sends a result back','Repeats the loop','Deletes the function','Prints every variable'],0,'return sends a value from a function to its caller.'),
+   mc('Why use functions?',['To reuse and organise code','To make code longer','To avoid variables','To slow a program'],0,'Functions make programs easier to reuse, test and understand.'),
+   mc('What is a local variable?',['A variable limited to a scope','A variable on the internet','A global constant','A keyboard shortcut'],0,'A local variable is available only in its declared scope.'),
+   mc('What is a function call?',['Using a function','Deleting a function','Commenting a function','Renaming a folder'],0,'A call runs the function body.'),
+   mc('What is recursion?',['A function calling itself','A loop that has no condition','A number type','A compiler warning'],0,'Recursive functions solve problems by calling themselves on smaller cases.'),
+   mc('What should a function ideally do?',['Have a clear responsibility','Do unrelated tasks','Change every global value','Never return'],0,'A clear, focused function is easier to test and maintain.')
+  ],
+  [
+   mc('Which data structure stores an ordered collection?',['List or array','Boolean','Comment','Operator'],0,'Lists and arrays hold ordered groups of values.'),
+   mc('What is an index commonly used for?',['Accessing an item by position','Compiling code','Naming functions','Checking internet speed'],0,'An index identifies an element position.'),
+   mc('In a zero-indexed array, what is the first index?',['0','1','−1','10'],0,'Many languages start array indices at zero.'),
+   mc('What does sorting do?',['Arranges values in an order','Deletes duplicate code','Creates a function','Changes a variable type'],0,'Sorting arranges items according to an ordering rule.'),
+   mc('What is a bug?',['A mistake in a program','A variable name','A programming language','A storage device'],0,'A bug is an error or defect in software.'),
+   mc('What is a test case?',['An input and expected outcome','A comment style','A file extension','A loop syntax'],0,'A test case checks whether a program behaves as expected.'),
+   mc('What is an edge case?',['An unusual boundary situation','A normal middle value only','A code editor','A function name'],0,'Edge cases check behaviour at unusual or boundary inputs.'),
+   mc('What is the goal of refactoring?',['Improve code structure without changing behaviour','Add random outputs','Remove all tests','Change the programming language'],0,'Refactoring improves internal structure while preserving behaviour.')
+  ]
+ ];
+ const base=seq[stage%seq.length].map(x=>x.slice());
+ if(lang!=='all'){
+  const name=lang==='python'?'Python':lang==='javascript'?'JavaScript':'C';
+  base[0][0]=name+': which value represents true or false?';
+  base[1][0]=name+': which structure chooses between paths?';
+  base[2][0]=name+': what is a loop used for?';
+  base[3][0]=name+': what is a function?';
+  base[4][0]=name+': which data structure stores ordered values?';
+  if(lang==='python'){
+   base[0][1]=['"True"','True','1.0','[True]'];base[0][2]=1;
+   base[1][0]='In Python, which keyword starts a conditional?';base[1][1]=['when','if','case','choose'];base[1][2]=1;
+   base[2][0]='In Python, what does range(4) generate?';base[2][1]=['1, 2, 3, 4','0, 1, 2, 3','0, 1, 2, 3, 4','4'];base[2][2]=1;
+   base[3][0]='Which keyword defines a function in Python?';base[3][1]=['function','def','fn','make'];base[3][2]=1;
+   base[4][0]='Which brackets create a Python list?';base[4][1]=['()','{}','[]','<>'];base[4][2]=2;
+  }else if(lang==='javascript'){
+   base[0][0]='In JavaScript, which keyword declares a variable that can be reassigned?';base[0][1]=['const','let','static','fixed'];base[0][2]=1;
+   base[1][0]='Which JavaScript keyword starts a conditional?';base[1][1]=['when','if','case','choose'];base[1][2]=1;
+   base[2][0]='What does [2, 4, 6].length return?';base[2][1]=['2','3','6','undefined'];base[2][2]=1;
+   base[3][0]='Which syntax creates an arrow function?';base[3][1]=['x -> x + 1','x => x + 1','def x:','function => x'];base[3][2]=1;
+   base[4][0]='Which method adds an item to the end of a JavaScript array?';base[4][1]=['push()','pop()','shift()','slice()'];base[4][2]=0;
+  }else{
+   base[0][0]='In C, which type stores a whole number?';base[0][1]=['float','int','char','void'];base[0][2]=1;
+   base[1][0]='Which keyword starts a conditional in C?';base[1][1]=['when','if','case','choose'];base[1][2]=1;
+   base[2][0]='With int operands in C, what is 9 / 2?';base[2][1]=['4','4.5','5','2'];base[2][2]=0;
+   base[3][0]='What is the usual entry point of a C program?';base[3][1]=['start()','main()','run()','begin()'];base[3][2]=1;
+   base[4][0]='Which C type stores a single character?';base[4][1]=['string','char','text','letter'];base[4][2]=1;
+  }
+  base.forEach(x=>{x[3]=name+' uses this language feature as part of its standard programming model.'});
+ }
+ return base;
+}
+function lessonItems(t,s,l){
+ if(l===0)return (bank[t]||bank.math)[s].items;
+ if(t==='math')return mathPack(s,l);
+ if(t==='olympiad')return olympiadPack(s,l);
+ return codePack(t,l);
+}
+function mascotMarkup(type){
+ if(type==='robot')return '<svg viewBox="0 0 120 150" role="img" aria-label="Jak the robot"><ellipse cx="60" cy="139" rx="34" ry="7" fill="#142f20" opacity=".13"/><g class="arm"><path d="M27 77 Q12 82 18 101" fill="none" stroke="#4c9bd0" stroke-width="12" stroke-linecap="round"/><circle cx="18" cy="103" r="7" fill="#f4c96e"/></g><path d="M40 112 L36 132 M80 112 L84 132" stroke="#536f86" stroke-width="12" stroke-linecap="round"/><path d="M33 66 Q60 52 87 66 L91 111 Q60 129 29 111Z" fill="#69b8e7" stroke="#397ba6" stroke-width="3"/><path d="M29 32 Q30 13 60 12 Q90 13 91 32 L87 67 Q60 83 33 67Z" fill="#dceef6" stroke="#6c9fba" stroke-width="4"/><rect x="37" y="35" width="46" height="28" rx="12" fill="#29495d"/><circle class="eye" cx="49" cy="49" r="5" fill="#8ff0be"/><circle class="eye" cx="71" cy="49" r="5" fill="#8ff0be"/><path d="M53 58 Q60 64 67 58" fill="none" stroke="#8ff0be" stroke-width="2.5" stroke-linecap="round"/><path d="M60 12 V4" stroke="#6c9fba" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="4" r="5" fill="#f5c95d"/><path d="M37 82 L25 91 M83 82 L96 91" stroke="#8ed8f0" stroke-width="9" stroke-linecap="round"/></svg>';
+ return '<svg viewBox="0 0 120 150" role="img" aria-label="Scilly"><ellipse cx="60" cy="140" rx="34" ry="7" fill="#142f20" opacity=".13"/><path d="M34 73 Q20 38 42 17 Q72 -2 92 28 Q101 50 85 75 L91 105 Q60 127 29 105Z" fill="#71482f"/><path d="M36 57 Q33 25 60 23 Q89 23 88 59 L83 94 Q60 111 37 94Z" fill="#f3c69f"/><path d="M31 49 Q22 23 46 12 Q76 -4 94 25 Q99 39 87 47 Q80 32 64 31 Q47 29 31 49Z" fill="#5c352b"/><circle class="eye" cx="49" cy="60" r="3.6" fill="#40312b"/><circle class="eye" cx="72" cy="60" r="3.6" fill="#40312b"/><path d="M53 74 Q61 81 69 74" fill="none" stroke="#b85c64" stroke-width="3" stroke-linecap="round"/><path d="M34 103 Q60 91 87 103 L92 133 L28 133Z" fill="#e96c8c"/><path d="M39 104 L24 124 M81 104 L97 122" stroke="#f3c69f" stroke-width="9" stroke-linecap="round"/><path d="M41 132 L37 143 M79 132 L83 143" stroke="#536c8a" stroke-width="11" stroke-linecap="round"/><path d="M30 26 Q17 28 20 44" fill="none" stroke="#5c352b" stroke-width="8" stroke-linecap="round"/></svg>';
+}
+function mascot(type,message,extra){
+ return '<div class="mascot '+type+' '+(extra||'')+'">'+mascotMarkup(type)+'</div><div class="mascot-bubble">'+message+'</div>';
+}
+function sectionTheme(i){return i%5}
+function unitMarkup(u,s){
+ const done=Array.from({length:5},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
+ const positions=[['50%', '5%'],['29%','23.5%'],['71%','42%'],['29%','60.5%'],['50%','79%']];
+ const icons=['✦','▤','⚙','★','♛'];
+ const nodes=positions.map((p,l)=>{
+  const d=lessonDone(track,s,l),lock=!unlocked(track,s,l),cl=d?'done':lock?'locked':'current';
+  return '<button class="lesson-node '+cl+'" style="left:'+p[0]+';top:'+p[1]+'" '+(lock?'disabled':'onclick="startLesson('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l])+' lesson '+(l+1)+'">'+
+   '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l])+'</span><span class="node-label">'+(d?'DONE':lock?'LOCKED':l===0?'START':lessonTitles[l].toUpperCase())+'</span></button>';
+ }).join('');
+ const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a'];
+ const title=u.title;
+ return '<section class="unit" style="--unit-a:'+palette[s%5]+';--unit-b:'+palette[(s+1)%5]+'">'+
+  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+' · '+done+' / 5 STARS</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><div class="unit-emblem">'+(['🌱','🧩','📐','🚀','🏆'][s%5])+'</div></div>'+
+  '<div class="path-scene">'+
+   '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 35 C420 75 420 145 270 177 C120 210 120 270 270 307 C420 345 420 405 270 437 C120 470 120 535 270 567"/><path class="dots" d="M270 35 C420 75 420 145 270 177 C120 210 120 270 270 307 C420 345 420 405 270 437 C120 470 120 535 270 567"/></svg>'+
+   '<span class="path-star" style="left:15%;top:18%">✦</span><span class="path-star" style="right:14%;top:53%;animation-delay:-1s">✧</span>'+
+   mascot('robot','Aha! Keep going.','')+mascot('girl','You’ve got this!','')+
+   nodes+'<div class="reward-chest" aria-label="Unit reward">🎁</div>'+
+  '</div></section>';
+}
+function unitSubtitle(t,s){
+ const hints={
+  math:['Build number confidence with fractions, factors and percentages.','Turn patterns and expressions into equations you can solve.','Explore shapes, angles, area, volume and measurement.'],
+  olympiad:['Train modular arithmetic, divisibility and prime factorisation.','Solve problems with patterns, logic, counting and probability.'],
+  coding:['Learn how programs store data, make choices and repeat actions.'],
+  python:['Write your first Python statements, expressions and functions.'],
+  javascript:['Build browser-ready logic with JavaScript fundamentals.'],
+  c:['Understand C syntax, data types, decisions and memory basics.'],
+  mixed:['Recognise shared ideas across popular programming languages.']
+ };
+ return (hints[t]||hints.coding)[s]||'Strengthen your skills with a new set of ideas.';
 }
 function learn(){
- const choices=subject==='math'?[['core','Math'],['olympiad','Olympiad']]:[['coding','Start here'],['python','Python'],['javascript','JavaScript'],['c','C'],['mixed','Mixed']];
- const data=bank[track]||bank.math;
+ const choices=subject==='math'?[['core','Core mathematics'],['olympiad','Olympiad mathematics']]:[['coding','Foundations'],['python','Python'],['javascript','JavaScript'],['c','C'],['mixed','Mixed']];
+ if(!(bank[track]))track=subject==='math'?'core':'coding';
+ const data=bank[track]||bank.math,total=data.length*5,completed=completedCount(track,data);
  const title=subject==='math'?'Mathematics':'Programming';
- const total=data.length,completed=data.filter((u,i)=>state.done.includes(track+'-'+i)).length;
- shell(`<div class="pathhead"><div class="eyebrow">YOUR LEARNING PATH</div><h1>${title}</h1><p class="muted">Follow the path, one lesson at a time.</p><div class="progress"><span style="width:${total?completed/total*100:0}%"></span></div><div class="small muted">${completed} of ${total} lessons completed</div></div>
- <div class="tabs">${choices.map(t=>`<button class="tab ${track===t[0]?'active':''}" onclick="track='${t[0]}';render()">${t[1]}</button>`).join('')}</div>
- ${data.map((u,i)=>{const id=track+'-'+i,done=state.done.includes(id);return `<section class="unit"><div class="unitbar"><div><div class="eyebrow">SECTION ${i+1}</div><h3>${u.title}</h3><div class="small">${u.items.length} questions · one lesson</div></div></div><div class="nodes"><button class="node ${done?'done':''}" aria-label="Start ${u.title}" onclick="startLesson(${i})">${done?'★':'✦'}<small>${done?'REVIEW':'START'}</small></button></div></section>`}).join('')}
- <div class="card" style="text-align:center;margin:20px 0"><div style="font-size:30px">🌱</div><b>Keep your streak growing</b><p class="muted small" style="margin:4px 0 0">A little progress every day adds up.</p></div>`);
+ const pct=total?completed/total*100:0;
+ shell('<div class="pathhead"><div class="pathhead-copy"><div class="eyebrow">YOUR LEARNING PATH</div><h1>'+title+'</h1><p class="muted">Follow the winding trail. Every glowing circle is a new lesson, and every star moves you forward.</p><div class="course-progress"><span style="width:'+pct+'%"></span></div><div class="course-progress-label">'+completed+' STARS EARNED</div></div><button class="btn alt subject-switch" onclick="changeSubject()">⇄ Switch subject</button></div>'+
+  '<div class="tabs">'+choices.map(t=>'<button class="tab '+(track===t[0]?'active':'')+'" onclick="selectTrack(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>'+
+  data.map((u,i)=>unitMarkup(u,i)).join('')+
+  '<div class="card" style="text-align:center;margin:24px 0"><div style="font-size:32px">🌟</div><b>Your next great idea is one lesson away.</b><p class="muted small" style="margin:5px 0 0">Come back often. Little steps build big skills.</p></div>');
 }
-function startLesson(u){unit=u;q=0;score=0;renderQuestion()}
-function currentItems(){return (bank[track]||bank.math)[unit].items}
+function startLesson(s,l){
+ if(!unlocked(track,s,l)){toast('Complete the lesson before this one to unlock the path.');playSound('wrong');return}
+ unit=s;lesson=l;q=0;score=0;lessonHearts=5;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});
+}
+let lessonHearts=5;
+function currentItems(){return lessonItems(track,unit,lesson)}
 function renderQuestion(){
  const items=currentItems();
- if(q>=items.length){
-  const id=track+'-'+unit;
-  if(!state.done.includes(id))state.done.push(id);
-  state.xp+=score*10+10;state.gems+=5;save();
-  shell(`<div class="lessonbox card" style="text-align:center;padding:35px"><div style="font-size:54px">🏆</div><div class="eyebrow">LESSON COMPLETE</div><h1>Nicely done!</h1><p class="muted">You answered ${score} of ${items.length} correctly.</p><h2>+${score*10+10} XP · +5 gems</h2><button class="btn" onclick="go('learn')">Continue path</button></div>`);
-  return;
- }
+ if(q>=items.length){completeLesson(items);return}
  const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?10:it[4]==='hard'?300:25):0;
- shell(`<div class="lessonbox"><button class="tab" onclick="go('learn')">← Exit lesson</button><div class="progress"><span id="lessonProgress" style="width:${q/items.length*100}%"></span></div><div class="pathhead"><div class="eyebrow">QUESTION ${q+1} OF ${items.length}</div>${timed?`<div class="pill" id="timer">⏱ ${seconds}s</div>`:''}</div><div class="question">${it[0]}</div><div class="answers">${it[1].map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. &nbsp;${a}</button>`).join('')}</div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn hidden" id="next">Continue →</button></div>`);
+ const progress=(q/items.length)*100;
+ const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' hearts remaining">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
+ shell('<div class="lessonbox"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+lessonTitles[lesson].toUpperCase()+' · '+(bank[track][unit].title)+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(track==='olympiad'?'THINK FAST':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+(q%2===0?mascotMarkup('robot'):mascotMarkup('girl'))+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
  let answered=false,remaining=seconds,timerId=null;
- const finish=(choice,expired=false)=>{
+ const finish=(choice,expired)=>{
   if(answered)return;answered=true;if(timerId)clearInterval(timerId);
-  const correct=!expired&&choice===it[2];if(correct)score++;
+  const correct=!expired&&choice===it[2];if(correct)score++;else lessonHearts=Math.max(0,lessonHearts-1);
   document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});
-  if(!correct&&!expired)document.querySelector('[data-answer="'+choice+'"]').classList.add('wrong');
-  $('#feedback').textContent=expired?'Time is up. '+it[3]:correct?'✓ Correct! '+it[3]:'Not quite. '+it[3];
-  $('#next').classList.remove('hidden');
+  if(!correct&&!expired){const wrong=document.querySelector('[data-answer="'+choice+'"]');if(wrong)wrong.classList.add('wrong')}
+  const fb=$('#feedback');fb.textContent=expired?'Time is up. '+it[3]:correct?(score%3===0?'Aha! That’s correct! ':'That’s correct! ')+it[3]:'Not quite. '+it[3];
+  const area=$('#feedbackArea');area.classList.toggle('good',correct);area.classList.toggle('bad',!correct);
+  document.querySelector('.lesson-hearts').innerHTML=[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('');
+  if(correct){playSound('correct');if(score%3===0)sayLine('Aha! That’s correct!','jak')}else{playSound('wrong');sayLine('You can do this. Try the next one!','scilly')}
+  $('#next').classList.remove('hidden');$('#next').textContent=lessonHearts===0?'See results →':'Continue →';
  };
- document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer));
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer,false));
  if(timed){timerId=setInterval(()=>{remaining--;const el=$('#timer');if(el)el.textContent='⏱ '+remaining+'s';if(remaining<=0)finish(-1,true)},1000)}
- $('#next').onclick=()=>{if(timerId)clearInterval(timerId);q++;renderQuestion()};
+ $('#next').onclick=()=>{if(timerId)clearInterval(timerId);if(lessonHearts===0){completeLesson(items,true);return}q++;renderQuestion()};
 }
-function practice(){shell(`<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit a topic or try a short set of questions.</p><div class="grid"><div class="card"><div class="subjecticon">∑</div><h2>Maths warm-up</h2><p class="muted">Quick number and algebra questions.</p><button class="btn" onclick="subject='math';track='core';startLesson(0)">Start practice</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Coding basics</h2><p class="muted">Programming concepts and Python fundamentals.</p><button class="btn" onclick="subject='coding';track='coding';startLesson(0)">Start practice</button></div></div>`)}
-function league(){shell(`<div class="eyebrow">WEEKLY LEAGUE</div><h1>Leaderboard</h1><div class="card"><h2>Learn alongside others</h2><p class="muted">You're using a guest profile. Guest progress is saved only in this browser and isn't eligible for leaderboard placement. Account-based leagues will appear once the live ranking service is connected.</p><button class="btn" onclick="go('profile')">Account settings</button></div>`)}
-function profile(){shell(`<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>${state.name}</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>${state.xp}</strong></div><div class="profile-row"><b>Gems</b><strong>${state.gems}</strong></div><div class="profile-row"><b>Completed lessons</b><strong>${state.done.length}</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">${state.dark?'Dark mode':'Light mode'}</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning progress</button></div></div>`)}
-function render(){save();({home,learn,practice,league,profile}[page]||home)()}
+function completeLesson(items,failed){
+ const id=doneId(track,unit,lesson);
+ if(!failed&&!lessonDone(track,unit,lesson))state.done.push(id);
+ const earned=failed?0:score*10+15;
+ if(!failed){state.xp+=earned;state.gems+=5;playSound('complete');sayLine('Amazing work! You earned a star!','scilly')}
+ save();
+ shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':'🏆')+'</div><div class="eyebrow">'+(failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this lesson.':'+'+earned+' XP · +5 gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="go(\'learn\')">Back to path</button><button class="btn alt" onclick="startLesson('+unit+','+lesson+')">Try again</button></div></div>');
+}
+function practice(){
+ shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Jump back into a subject and strengthen what you know.</p><div class="grid"><div class="card"><div class="subjecticon">∑</div><h2>Mathematics</h2><p class="muted">Numbers, algebra, geometry and olympiad thinking.</p><button class="btn" onclick="subject=\'math\';track=\'core\';go(\'learn\')">Open math path</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Programming</h2><p class="muted">Foundations, Python, JavaScript and C.</p><button class="btn" onclick="subject=\'coding\';track=\'coding\';go(\'learn\')">Open coding path</button></div></div>');
+}
+function league(){
+ shell('<div class="eyebrow">WEEKLY LEAGUE</div><h1>Leaderboard</h1><div class="card"><h2>Learn alongside others</h2><p class="muted">Guest progress is saved only in this browser and is not eligible for leaderboard placement. A real account and ranking service must be connected before live leagues can work.</p><button class="btn" onclick="go(\'profile\')">Account settings</button></div>');
+}
+function profile(){
+ shell('<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>'+state.name+'</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>'+state.xp+'</strong></div><div class="profile-row"><b>Gems</b><strong>'+state.gems+'</strong></div><div class="profile-row"><b>Completed lessons</b><strong>'+state.done.length+'</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">'+(state.dark?'Dark mode':'Light mode')+'</button></div><div class="profile-row"><b>Sound effects</b><button class="btn alt" onclick="toggleSound()">'+(state.sound===false?'Sound off':'Sound on')+'</button></div><div class="profile-row"><b>Character voices</b><button class="btn alt" onclick="toggleVoice()">'+(state.voice?'Voices on':'Voices off')+'</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning progress</button></div></div>');
+}
+function render(){save();document.body.classList.toggle('dark',!!state.dark);({home,learn,practice,league,profile}[page]||home)()}
 function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();render()}
+function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
+function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
 function editName(){const n=prompt('Choose a display name',state.name);if(n&&n.trim()){state.name=n.trim().slice(0,22);save();render()}}
 function resetProgress(){if(confirm('Reset XP, gems and completed lessons in this browser?')){state.xp=0;state.gems=0;state.done=[];save();render()}}
-function authInfo(){alert('Account sign-in is being connected. Guest progress remains stored locally in this browser for now.')}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));$('#theme').onclick=toggleTheme;document.body.classList.toggle('dark',state.dark);render();
+function authInfo(){alert('Google sign-in and email verification need a configured authentication provider and project credentials. Guest mode is available now; no fake sign-in is shown as working.')}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('#theme').onclick=toggleTheme;
+if(state.dark)document.body.classList.add('dark');
+if(state.sound===undefined)state.sound=true;
+if(state.voice===undefined)state.voice=true;
+render();
+
 </script></body></html>
