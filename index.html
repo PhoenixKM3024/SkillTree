@@ -312,6 +312,12 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
  .review-node{width:47px;height:47px}
 }
 
+
+.lesson-node.locked:hover{transform:translate(-50%,-50%)}
+.path-companion .mascot-bubble{z-index:8}
+.path-companion{contain:layout style}
+.path-companion .mascot{pointer-events:none}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -652,7 +658,7 @@ function playSound(kind){
 }
 const characterLines={
  jak:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/d3a76dd0-d636-4a30-949a-efc75640f7bb/baf30e04-34d1-4532-b199-b30229607b89.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/74a17f04-9a95-4aee-a8eb-881ba48db4a0/1739f020-300a-4843-bd8c-166232d5b244.mp3'},
- scilly:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/f36df9e9-32f4-403d-9303-e714b391130b/a6432607-f013-4c5a-9bb0-04302e3c8534.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-41bc-43da-826c-3e1de246182b/c2a1c410-41bc-43da-826c-3e1de246182b/9c26c82b-b46c-4c28-9671-031ded5553ec.mp3'}
+ scilly:{aha:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/f36df9e9-32f4-403d-9303-e714b391130b/a6432607-f013-4c5a-9bb0-04302e3c8534.mp3',correct:'https://cdn.visualsandbox.com/predictions/cfd58508-a6cf-4472-9737-c67e207df802/c2a1c410-41bc-43da-826c-3e1de246182b/9c26c82b-b46c-4c28-9671-031ded5553ec.mp3'}
 };
 const voiceProfiles={
  jak:{pitch:.82,rate:1.04,voiceHint:['male','david']},
@@ -1445,7 +1451,7 @@ function closeModal(){const host=$('#modal');if(host)host.innerHTML=''}
 function showUnitInfo(s){
  const u=curriculumUnits(track)[s];
  const host=$('#modal');if(!host)return;
- host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Unit information" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="eyebrow">UNIT '+(s+1)+' · YOUR NEXT CHAPTER</div><h2 style="margin:7px 0 9px">'+u.title+'</h2><p class="modal-copy">'+unitSubtitle(track,s)+'</p><div class="modal-copy" style="padding:12px 14px;background:var(--soft);border-radius:13px;margin-top:13px">Five connected lessons take you from a guided start to a mastery challenge. Complete each circle to open the next part of the trail.</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();showLessonPreview('+s+',0)">View first lesson →</button></div></div></div>';
+ host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Unit information" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="eyebrow">UNIT '+(s+1)+' · YOUR NEXT CHAPTER</div><h2 style="margin:7px 0 9px">'+u.title+'</h2><p class="modal-copy">'+unitSubtitle(track,s)+'</p><div class="modal-copy" style="padding:12px 14px;background:var(--soft);border-radius:13px;margin-top:13px">This unit has '+unitNodeCount(track,s)+' lesson circles, each with eight questions. Complete the trail, revisit old ideas at memory checkpoints and open the hidden treasure chests.</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();showLessonPreview('+s+',0)">View first lesson →</button></div></div></div>';
  playSound('click');
 }
 function shuffle(list){
