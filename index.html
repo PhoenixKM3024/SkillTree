@@ -1543,22 +1543,39 @@ function renderQuestion(){
  const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?10:it[4]==='hard'?300:25):0;
  const progress=(q/items.length)*100;
  const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' hearts remaining">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
- shell('<div class="lessonbox question-enter"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+lessonTitles[lesson].toUpperCase()+' · '+curriculumUnits(track)[unit].title+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(track==='olympiad'?'THINK FAST':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+(q%2===0?mascotMarkup('robot'):mascotMarkup('girl'))+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
+ const header=reviewMode?'MEMORY GARDEN REVIEW':lessonTitles[lesson%lessonTitles.length].toUpperCase();
+ const companion=randomPick(['robot','girl','lumi','milo']);
+ shell('<div class="lessonbox question-enter"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+header+' · '+curriculumUnits(track)[unit].title+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(reviewMode?'BRING OLD IDEAS BACK':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+mascotMarkup(companion)+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
  let answered=false,remaining=seconds;
  const finish=(choice,expired)=>{
-  if(answered)return;answered=true;if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
-  const correct=!expired&&choice===it[2];if(correct)score++;else lessonHearts=Math.max(0,lessonHearts-1);
+  if(answered)return;answered=true;
+  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
+  const correct=!expired&&choice===it[2];
+  if(correct)score++;else lessonHearts=Math.max(0,lessonHearts-1);
   document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});
   if(!correct&&!expired){const wrong=document.querySelector('[data-answer="'+choice+'"]');if(wrong)wrong.classList.add('wrong')}
-  const fb=$('#feedback');fb.textContent=expired?'Time is up. '+it[3]:correct?(score%3===0?'Aha! That’s correct! ':'That’s correct! ')+it[3]:'Not quite. '+it[3];
+  const fb=$('#feedback');
+  fb.textContent=expired?'Time is up. '+it[3]:correct?(score%3===0?'Aha! That’s correct! ':'That’s correct! ')+it[3]:'Not quite. '+it[3];
   const area=$('#feedbackArea');area.classList.toggle('good',correct);area.classList.toggle('bad',!correct);
   document.querySelector('.lesson-hearts').innerHTML=[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('');
-  if(correct){playSound('correct');const speaker=q%2===0?'jak':'scilly';sayLine(score%3===0?'aha':'correct',speaker)}else{playSound('wrong')}
+  const source=reviewMode?reviewSources[q]:{track,unit,lesson,qIndex:q};
+  if(source){
+   const same=m=>m.track===source.track&&m.unit===source.unit&&m.lesson===source.lesson&&m.qIndex===source.qIndex;
+   if(correct)state.mistakes=state.mistakes.filter(m=>!same(m));
+   else if(!state.mistakes.some(same))state.mistakes.push(source);
+   save();
+  }
+  if(correct){playSound('correct');sayRandom(randomPick(['jak','scilly','lumi','milo']),'correct')}
+  else{playSound('wrong');if(Math.random()<.68)sayRandom(randomPick(['scilly','lumi','milo']),'encourage')}
   $('#next').classList.remove('hidden');$('#next').textContent=lessonHearts===0?'See results →':'Continue →';
  };
  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer,false));
  if(timed){activeLessonTimer=setInterval(()=>{remaining--;const el=$('#timer');if(el)el.textContent='⏱ '+remaining+'s';if(remaining<=0)finish(-1,true)},1000)}
- $('#next').onclick=()=>{if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}if(lessonHearts===0){completeLesson(items,true);return}q++;renderQuestion()};
+ $('#next').onclick=()=>{
+  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
+  if(lessonHearts===0){completeLesson(items,true);return}
+  q++;renderQuestion();
+ };
 }
 function completeLesson(items,failed){
  const id=doneId(track,unit,lesson);
