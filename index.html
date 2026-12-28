@@ -435,9 +435,10 @@ function unlocked(t,s,l){
 }
 function completedCount(t,data){let count=0;data.forEach((u,s)=>{for(let l=0;l<5;l++)if(lessonDone(t,s,l))count++});return count}
 function mc(question,answers,correct,explanation,timing){return [question,answers,correct,explanation,timing||'']}
-function numeric(question,answer,explanation,suffix){
+function numeric(question,answer,explanation,suffix,timing){
+ if(['quick','standard','hard'].includes(suffix)){timing=suffix;suffix=''}
  const vals=[answer+3,answer-2,answer*2+1,answer],labels=vals.map(v=>String(v)+(suffix||''));
- return mc(question,labels,3,explanation);
+ return mc(question,labels,3,explanation,timing);
 }
 function mathPack(section,stage){
  const k=stage+1;
