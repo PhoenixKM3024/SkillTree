@@ -416,6 +416,14 @@ const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getIt
 function tr(en,id){return state.language==='id'?id:en}
 function setLanguage(lang){state.language=lang==='id'?'id':'en';save();render();playSound('click');toast(state.language==='id'?'Bahasa diubah ke Indonesia':'Language switched to English')}
 function toggleLanguage(){setLanguage(state.language==='en'?'id':'en')}
+
+function localUnitTitle(title){
+ const pairs={
+  'Number sense':'Kepekaan bilangan','Algebra foundations':'Dasar aljabar','Geometry and measure':'Geometri dan pengukuran','Ratio and proportion':'Rasio dan perbandingan','Percentages and financial mathematics':'Persentase dan matematika keuangan','Coordinates and linear graphs':'Koordinat dan grafik linear','Statistics and data':'Statistika dan data','Probability':'Peluang','Indices and surds':'Pangkat dan bentuk akar','Quadratic expressions and equations':'Bentuk dan persamaan kuadrat','Trigonometry':'Trigonometri','Functions and transformations':'Fungsi dan transformasi','Exponential and logarithmic functions':'Fungsi eksponensial dan logaritma','Sequences and series':'Barisan dan deret','Vectors and coordinate geometry':'Vektor dan geometri koordinat','Calculus foundations':'Dasar kalkulus','Number theory · foundations':'Teori bilangan · dasar','Olympiad reasoning · challenge':'Penalaran olimpiade · tantangan','Counting and combinatorics':'Pencacahan dan kombinatorika','Algebra and inequalities':'Aljabar dan pertidaksamaan','Olympiad geometry':'Geometri olimpiade','Advanced number theory':'Teori bilangan tingkat lanjut','Programming foundations':'Dasar pemrograman','Python · first steps':'Python · langkah pertama','JavaScript · first steps':'JavaScript · langkah pertama','C · first steps':'C · langkah pertama','Mixed languages · recognise the patterns':'Bahasa campuran · kenali polanya',
+  'Control flow and loops':'Alur kontrol dan perulangan','Functions and collections':'Fungsi dan koleksi','Algorithms and testing':'Algoritma dan pengujian','Conditions and loops':'Kondisi dan perulangan','Files, exceptions and classes':'File, pengecualian, dan kelas','Functions, arrays and objects':'Fungsi, array, dan objek','DOM and browser events':'DOM dan peristiwa browser','Async JavaScript and APIs':'JavaScript asinkron dan API','Functions and control flow':'Fungsi dan alur kontrol','Arrays and strings':'Array dan string','Pointers, structs and memory':'Pointer, struct, dan memori','Core programming ideas':'Konsep inti pemrograman','Control flow and repetition':'Alur kontrol dan pengulangan','Data structures':'Struktur data'
+ };
+ return state.language==='id'?(pairs[title]||title):title;
+}
 function progressForTrack(t){const data=curriculumUnits(t),total=data.reduce((sum,u,index)=>sum+unitNodeCount(t,index),0),done=completedCount(t,data);return {total,done,pct:total?Math.round(done/total*100):0}}
 function nextLessonForTrack(t){const data=curriculumUnits(t);for(let section=0;section<data.length;section++){for(let level=0;level<unitNodeCount(t,section);level++){if(!lessonDone(t,section,level)&&unlocked(t,section,level))return {section,level}}}return null}
 function continueLearning(){const next=nextLessonForTrack(track);if(next){startLesson(next.section,next.level);return}go('learn')}
@@ -1529,6 +1537,7 @@ function reviewNodeMarkup(s,threshold,index,points,height){
  const x=points[Math.min(threshold-1,points.length-1)].x<270?305:235;
  return '<button class="review-node '+(ready?'ready':'locked')+'" style="left:'+(x/540*100)+'%;top:'+(y/height*100)+'%" '+(ready?'onclick="showReviewPreview('+s+')"':'disabled')+' aria-label="Memory review"><span>↻</span></button>';
 }
+
 function unitMarkup(u,s){
  const count=unitNodeCount(track,s),done=Array.from({length:count},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
  const layout=buildPathPoints(track,s,count),points=layout.points,height=layout.height;
@@ -1536,39 +1545,42 @@ function unitMarkup(u,s){
  const nodes=points.map((p,l)=>{
   const d=lessonDone(track,s,l),lock=!unlocked(track,s,l),cl=d?'done':lock?'locked':'current';
   const top=(p.y/height)*100,left=(p.x/540)*100;
-  return '<button class="lesson-node '+cl+'" style="left:'+left+'%;top:'+top+'%" '+(lock?'disabled':'onclick="showLessonPreview('+s+','+l+')"')+' aria-label="'+(lock?'Locked':lessonTitles[l%lessonTitles.length])+' lesson '+(l+1)+'">'+
-   '<span class="node-icon">'+(d?'✓':lock?'🔒':icons[l%icons.length])+'</span></button>';
+  return '<button class="lesson-node '+cl+'" style="left:'+left+'%;top:'+top+'%" '+(lock?'disabled':'onclick="showLessonPreview('+s+','+l+')"')+' aria-label="'+(lock?tr('Locked','Terkunci'):lessonTitles[l%lessonTitles.length])+' '+tr('lesson','pelajaran')+' '+(l+1)+'"><span class="node-icon">'+(d?'✓':lock?'🔒':icons[l%icons.length])+'</span></button>';
  }).join('');
  const palette=['#35b875','#4a9fe0','#9b78df','#e6a744','#dc6d9a','#269d9b','#df7751','#7896d6','#8aa847','#ae6cc7','#3696ac','#d18c3b','#5d7cbb','#c45d67','#4f9b77','#9276d0'];
  const theme=palette[s%palette.length],next=palette[(s+1)%palette.length];
  const chests=chestThresholds(count).map((threshold,index)=>chestMarkup(s,threshold,index,points,height)).join('');
  const reviews=[4,8].filter(n=>n<count).map((n,i)=>reviewNodeMarkup(s,n,i,points,height)).join('');
  return '<section class="unit" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
-  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+' · '+done+' / '+count+' STARS</div><h3>'+u.title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit guidebook">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
+  '<div class="unitbar"><div><div class="eyebrow">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+done+' / '+count+' '+tr('STARS','BINTANG')+'</div><h3>'+localUnitTitle(u.title)+'</h3><p>'+ (state.language==='id'?tr('Build knowledge step by step.','Bangun pemahaman selangkah demi selangkah.'):unitSubtitle(track,s))+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="'+tr('Unit guidebook','Panduan unit')+'">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
   '<div class="path-scene" style="height:'+height+'px">'+
    '<svg class="path-wire" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="'+pathCurve(points)+'"/><path class="dots" d="'+pathCurve(points)+'"/></svg>'+
    '<span class="path-star" style="left:13%;top:13%">✦</span><span class="path-star" style="right:12%;top:48%;animation-delay:-1s">✧</span>'+
    randomCompanions(s,height)+nodes+reviews+chests+
   '</div></section>';
 }
+
 function closeLessonPreview(){const el=$('.node-popover');if(el)el.remove()}
+
 function showLessonPreview(s,l){
- const d=lessonDone(track,s,l), lock=!unlocked(track,s,l);
- if(lock){toast('Finish the previous lesson to unlock this one.');playSound('wrong');return}
+ const d=lessonDone(track,s,l),lock=!unlocked(track,s,l);
+ if(lock){toast(tr('Finish the previous lesson to unlock this one.','Selesaikan pelajaran sebelumnya untuk membuka yang ini.'));playSound('wrong');return}
  closeLessonPreview();
- const u=curriculumUnits(track)[s], label=lessonTitles[l], best=state.bestScores[doneId(track,s,l)];
- const scene=document.querySelectorAll('.path-scene')[s]; if(!scene)return;
+ const u=curriculumUnits(track)[s],label=lessonTitles[l],best=state.bestScores[doneId(track,s,l)];
+ const scene=document.querySelectorAll('.path-scene')[s];if(!scene)return;
  const pop=document.createElement('div');pop.className='node-popover';
- pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p>'+(best!==undefined?'<div class="mini">PERSONAL BEST · '+best+' / 8</div>':'')+'<div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Redo lesson':'Start lesson')+' →</button></div>';
+ pop.innerHTML='<div class="mini">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+tr('LESSON','PELAJARAN')+' '+(l+1)+'</div><h4>'+label+'</h4><p>'+localUnitTitle(u.title)+' — '+(state.language==='id'?'Latihan untuk memperkuat pemahamanmu.':unitSubtitle(track,s))+'</p>'+(best!==undefined?'<div class="mini">'+tr('PERSONAL BEST','NILAI TERBAIK')+' · '+best+' / 8</div>':'')+'<div class="row"><button class="close" onclick="closeLessonPreview()">'+tr('Close','Tutup')+'</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?tr('Redo lesson','Ulangi pelajaran'):tr('Start lesson','Mulai pelajaran'))+' →</button></div>';
  scene.appendChild(pop);playSound('click');
 }
+
 function closeModal(){const host=$('#modal');if(host)host.innerHTML=''}
+
 function showUnitInfo(s){
- const u=curriculumUnits(track)[s];
- const host=$('#modal');if(!host)return;
- host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Unit information" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="eyebrow">UNIT '+(s+1)+' · YOUR NEXT CHAPTER</div><h2 style="margin:7px 0 9px">'+u.title+'</h2><p class="modal-copy">'+unitSubtitle(track,s)+'</p><div class="modal-copy" style="padding:12px 14px;background:var(--soft);border-radius:13px;margin-top:13px">This unit has '+unitNodeCount(track,s)+' lesson circles, a pair of memory checkpoints and hidden treasure chests. Complete the trail to earn its unit reward.</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();showLessonPreview('+s+',0)">View first lesson →</button></div></div></div>';
+ const u=curriculumUnits(track)[s],host=$('#modal');if(!host)return;
+ host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="'+tr('Unit information','Informasi unit')+'" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="eyebrow">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+tr('YOUR NEXT CHAPTER','BAB BERIKUTNYA')+'</div><h2 style="margin:7px 0 9px">'+localUnitTitle(u.title)+'</h2><p class="modal-copy">'+(state.language==='id'?'Teruskan perjalananmu dengan menyelesaikan pelajaran di jalur ini.':unitSubtitle(track,s))+'</p><div class="modal-copy" style="padding:12px 14px;background:var(--soft);border-radius:13px;margin-top:13px">'+tr('This unit has ','Unit ini memiliki ')+unitNodeCount(track,s)+tr(' lesson circles, memory checkpoints and hidden treasure chests. Complete the trail to earn its unit reward.',' lingkaran pelajaran, titik ulasan memori, dan peti harta tersembunyi. Selesaikan jalurnya untuk mendapatkan hadiah unit.')+'</div><div class="modal-actions"><button class="btn alt" onclick="closeModal()">'+tr('Close','Tutup')+'</button><button class="btn" onclick="closeModal();showLessonPreview('+s+',0)">'+tr('View first lesson','Lihat pelajaran pertama')+' →</button></div></div></div>';
  playSound('click');
 }
+
 function shuffle(list){
  const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
 }
@@ -1658,71 +1670,50 @@ function startLesson(s,l){
 }
 let lessonHearts=5;
 function currentItems(){return reviewMode&&reviewQueue?reviewQueue:lessonItems(track,unit,lesson)}
+
 function renderQuestion(){
  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
- const items=currentItems();
- if(q>=items.length){completeLesson(items);return}
+ const items=currentItems();if(q>=items.length){completeLesson(items);return}
  const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?20:it[4]==='hard'?600:60):0;
  const progress=(q/items.length)*100;
- const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' hearts remaining">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
- const header=reviewMode?'MEMORY GARDEN REVIEW':lessonTitles[lesson%lessonTitles.length].toUpperCase();
+ const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' '+tr('hearts remaining','nyawa tersisa')+'">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
+ const header=reviewMode?tr('MEMORY GARDEN REVIEW','ULASAN TAMAN MEMORI'):lessonTitles[lesson%lessonTitles.length].toUpperCase();
  const companion=randomPick(['robot','girl','lumi','milo']);
- shell('<div class="lessonbox question-enter"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+header+' · '+curriculumUnits(track)[unit].title+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(reviewMode?'BRING OLD IDEAS BACK':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+mascotMarkup(companion)+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
+ shell('<div class="lessonbox question-enter"><button class="tab" onclick="go(\'learn\')">← '+tr('Learning path','Jalur belajar')+'</button><div class="lesson-topline"><div class="eyebrow">'+header+' · '+localUnitTitle(curriculumUnits(track)[unit].title)+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(reviewMode?tr('BRING OLD IDEAS BACK','INGAT KEMBALI MATERI LAMA'):tr('KEEP YOUR STREAK','JAGA KONSISTENSIMU'))+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+mascotMarkup(companion)+'</div><div class="speech" id="feedback">'+tr('Choose your answer.','Pilih jawabanmu.')+'</div></div><div class="lesson-actions"><button class="btn hidden" id="next">'+tr('Continue','Lanjut')+' →</button></div></div>');
  let answered=false,remaining=seconds;
  const finish=(choice,expired)=>{
-  if(answered)return;answered=true;
-  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
-  const correct=!expired&&choice===it[2];
-  if(correct)score++;else lessonHearts=Math.max(0,lessonHearts-1);
+  if(answered)return;answered=true;if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
+  const correct=!expired&&choice===it[2];if(correct)score++;else lessonHearts=Math.max(0,lessonHearts-1);
   document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});
   if(!correct&&!expired){const wrong=document.querySelector('[data-answer="'+choice+'"]');if(wrong)wrong.classList.add('wrong')}
   const fb=$('#feedback');
-  fb.textContent=expired?'Time is up. '+it[3]:correct?(score%3===0?'Aha! That’s correct! ':'That’s correct! ')+it[3]:'Not quite. '+it[3];
+  fb.textContent=expired?tr('Time is up. ','Waktu habis. ')+it[3]:correct?(score%3===0?tr('Aha! That is correct! ','Aha! Benar! '):tr('That is correct! ','Benar! '))+it[3]:tr('Not quite. ','Belum tepat. ')+it[3];
   const area=$('#feedbackArea');area.classList.toggle('good',correct);area.classList.toggle('bad',!correct);
   document.querySelector('.lesson-hearts').innerHTML=[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('');
   const source=reviewMode?reviewSources[q]:{track,unit,lesson,qIndex:q};
-  if(source){
-   const same=m=>m.track===source.track&&m.unit===source.unit&&m.lesson===source.lesson&&m.qIndex===source.qIndex;
-   if(correct)state.mistakes=state.mistakes.filter(m=>!same(m));
-   else if(!state.mistakes.some(same))state.mistakes.push(source);
-   save();
-  }
-  if(correct){playSound('correct');sayRandom(randomPick(['jak','scilly','lumi','milo']),'correct')}
-  else{playSound('wrong');if(Math.random()<.68)sayRandom(randomPick(['scilly','lumi','milo']),'encourage')}
-  $('#next').classList.remove('hidden');$('#next').textContent=lessonHearts===0?'See results →':'Continue →';
+  if(source){const same=m=>m.track===source.track&&m.unit===source.unit&&m.lesson===source.lesson&&m.qIndex===source.qIndex;if(correct)state.mistakes=state.mistakes.filter(m=>!same(m));else if(!state.mistakes.some(same))state.mistakes.push(source);save()}
+  if(correct){playSound('correct');sayRandom(randomPick(['jak','scilly','lumi','milo']),'correct')}else{playSound('wrong');if(Math.random()<.68)sayRandom(randomPick(['scilly','lumi','milo']),'encourage')}
+  $('#next').classList.remove('hidden');$('#next').textContent=lessonHearts===0?tr('See results','Lihat hasil')+' →':tr('Continue','Lanjut')+' →';
  };
  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer,false));
  if(timed){activeLessonTimer=setInterval(()=>{remaining--;const el=$('#timer');if(el)el.textContent='⏱ '+remaining+'s';if(remaining<=0)finish(-1,true)},1000)}
- $('#next').onclick=()=>{
-  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
-  if(lessonHearts===0){completeLesson(items,true);return}
-  q++;renderQuestion();
- };
+ $('#next').onclick=()=>{if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}if(lessonHearts===0){completeLesson(items,true);return}q++;renderQuestion()};
 }
 
+
 function completeLesson(items,failed){
- const wasReview=reviewMode,id=doneId(track,unit,lesson);
- const alreadyDone=!wasReview&&lessonDone(track,unit,lesson);
- const oldBest=Number.isFinite(Number(state.bestScores[id]))?Number(state.bestScores[id]):0;
- const improved=!wasReview&&!failed&&score>oldBest;
- if(!wasReview&&!failed){
-  if(!alreadyDone)state.done.push(id);
-  state.bestScores[id]=Math.max(oldBest,score);
- }
+ const wasReview=reviewMode,id=doneId(track,unit,lesson),alreadyDone=!wasReview&&lessonDone(track,unit,lesson);
+ const oldBest=Number.isFinite(Number(state.bestScores[id]))?Number(state.bestScores[id]):0,improved=!wasReview&&!failed&&score>oldBest;
+ if(!wasReview&&!failed){if(!alreadyDone)state.done.push(id);state.bestScores[id]=Math.max(oldBest,score)}
  const earned=failed?0:wasReview?score*8+10:!alreadyDone?score*10+15:improved?Math.max(5,(score-oldBest)*5):0;
  const gemsEarned=failed?0:wasReview?2:!alreadyDone?5:0;
- if(!failed){
-  markDailyActivity();state.xp+=earned;state.gems+=gemsEarned;
-  playSound(wasReview?'review':'complete');
-  sayRandom(wasReview?'lumi':randomPick(['jak','scilly','milo']),'correct');
- }
+ if(!failed){markDailyActivity();state.xp+=earned;state.gems+=gemsEarned;playSound(wasReview?'review':'complete');sayRandom(wasReview?'lumi':randomPick(['jak','scilly','milo']),'correct')}
  save();
- const best=wasReview?null:Math.max(oldBest,score);
- const retryAction=wasReview?'startReview('+unit+')':'startLesson('+unit+','+lesson+')';
+ const best=wasReview?null:Math.max(oldBest,score),retryAction=wasReview?'startReview('+unit+')':'startLesson('+unit+','+lesson+')';
  const backAction="reviewMode=false;reviewQueue=null;reviewSources=[];go('learn')";
- const rewardText=failed?'You can retry this challenge.':wasReview?'+'+earned+' XP · +2 gems':!alreadyDone?'+'+earned+' XP · +5 gems':earned>0?'New personal best! +'+earned+' XP':'Practice complete · no repeat rewards';
- shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':wasReview?'🪄':'🏆')+'</div><div class="eyebrow">'+(wasReview?'MEMORY REVIEW':failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':wasReview?'Memory strengthened!':alreadyDone?'Lesson replayed!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p>'+(best!==null?'<p class="muted small">Personal best: '+best+' / '+items.length+'</p>':'')+'<h2>'+rewardText+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="'+backAction+'">Back to path</button><button class="btn alt" onclick="'+retryAction+'">Try again</button></div></div>');
- if(wasReview&&!failed){reviewMode=false;reviewQueue=null;reviewSources=[];}
+ const rewardText=failed?tr('You can retry this challenge.','Kamu bisa mencoba tantangan ini lagi.'):wasReview?'+'+earned+' XP · +2 '+tr('gems','permata'):!alreadyDone?'+'+earned+' XP · +5 '+tr('gems','permata'):earned>0?tr('New personal best! ','Rekor terbaik baru! ')+earned+' XP':tr('Practice complete · no repeat rewards','Latihan selesai · tidak ada hadiah pengulangan');
+ shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':wasReview?'🪄':'🏆')+'</div><div class="eyebrow">'+(wasReview?tr('MEMORY REVIEW','ULASAN MEMORI'):failed?tr('ONE MORE TRY','COBA SEKALI LAGI'):tr('LESSON COMPLETE','PELAJARAN SELESAI'))+'</div><h1>'+(failed?tr('Keep practising!','Terus berlatih!'):wasReview?tr('Memory strengthened!','Ingatan makin kuat!'):alreadyDone?tr('Lesson replayed!','Pelajaran diulang!'):tr('Star earned!','Bintang didapat!'))+'</h1><p class="muted">'+tr('You answered ','Kamu menjawab ')+score+tr(' of ',' dari ')+items.length+' '+tr('correctly.','dengan benar.')+'</p>'+(best!==null?'<p class="muted small">'+tr('Personal best: ','Nilai terbaik: ')+best+' / '+items.length+'</p>':'')+'<h2>'+rewardText+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="'+backAction+'">'+tr('Back to path','Kembali ke jalur')+'</button><button class="btn alt" onclick="'+retryAction+'">'+tr('Try again','Coba lagi')+'</button></div></div>');
+ if(wasReview&&!failed){reviewMode=false;reviewQueue=null;reviewSources=[]}
 }
 
 
