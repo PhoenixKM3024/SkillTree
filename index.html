@@ -1074,7 +1074,7 @@ function codePack(t,stage){
  );
  seq.push(...extraSeq);
 
- const base=seq[stage%seq.length].map(x=>x.slice());
+ const unitIndex=Math.floor(stage/5)%seq.length,lessonIndex=stage%5;const base=seq[(unitIndex+lessonIndex)%seq.length].map(x=>x.slice());
  if(lang!=='all'&&stage<5){
   if(lang==='python'){
    if(stage===0)base[0]=mc('In Python, which value represents Boolean true?',['"True"','True','1.0','[True]'],1,'True is a Boolean value; "True" is a string.');
@@ -1101,31 +1101,31 @@ function codePack(t,stage){
 function curriculumUnits(t){
  const map={
   coding:[
-   {title:'Programming foundations',items:bank.coding[0].items},
+   {title:'Programming foundations',items:codePack('coding',s*5)},
    {title:'Control flow and loops',items:bank.coding[0].items},
    {title:'Functions and collections',items:bank.coding[0].items},
    {title:'Algorithms and testing',items:bank.coding[0].items}
   ],
   python:[
-   {title:'Python foundations',items:bank.python[0].items},
+   {title:'Python foundations',items:codePack('python',s*5)},
    {title:'Conditions and loops',items:bank.python[0].items},
    {title:'Functions and collections',items:bank.python[0].items},
    {title:'Files, exceptions and classes',items:bank.python[0].items}
   ],
   javascript:[
-   {title:'JavaScript foundations',items:bank.javascript[0].items},
+   {title:'JavaScript foundations',items:codePack('javascript',s*5)},
    {title:'Functions, arrays and objects',items:bank.javascript[0].items},
    {title:'DOM and browser events',items:bank.javascript[0].items},
    {title:'Async JavaScript and APIs',items:bank.javascript[0].items}
   ],
   c:[
-   {title:'C foundations',items:bank.c[0].items},
+   {title:'C foundations',items:codePack('c',s*5)},
    {title:'Functions and control flow',items:bank.c[0].items},
    {title:'Arrays and strings',items:bank.c[0].items},
    {title:'Pointers, structs and memory',items:bank.c[0].items}
   ],
   mixed:[
-   {title:'Core programming ideas',items:bank.mixed[0].items},
+   {title:'Core programming ideas',items:codePack('mixed',s*5)},
    {title:'Control flow and repetition',items:bank.mixed[0].items},
    {title:'Data structures',items:bank.mixed[0].items},
    {title:'Algorithms and testing',items:bank.mixed[0].items}
