@@ -2090,7 +2090,7 @@ function unitMarkup(u,s){
  return '<section class="unit" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
   '<div class="unitbar"><div><div class="eyebrow">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+done+' / '+count+' '+tr('STARS','BINTANG')+'</div><h3>'+localUnitTitle(u.title)+'</h3><p>'+ (state.language==='id'?tr('Build knowledge step by step.','Bangun pemahaman selangkah demi selangkah.'):unitSubtitle(track,s))+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="'+tr('Unit guidebook','Panduan unit')+'">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
   '<div class="path-scene" style="height:'+height+'px">'+
-   '<svg class="path-wire" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="'+pathCurve(points)+'"/><path class="dots" d="'+pathCurve(points)+'"/></svg>'+
+   '<svg class="path-wire" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="glow" d="'+pathCurve(points)+'"/><path class="under" d="'+pathCurve(points)+'"/><path class="dots" d="'+pathCurve(points)+'"/></svg>'+
    '<span class="path-star" style="left:13%;top:13%">✦</span><span class="path-star" style="right:12%;top:48%;animation-delay:-1s">✧</span>'+
    randomCompanions(s,height)+nodes+reviews+chests+
   '</div></section>';
