@@ -385,7 +385,6 @@ body{padding-bottom:154px}
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
-<audio id="bgMusic" preload="auto" playsinline></audio>
 <aside class="music-dock waiting" id="musicDock" aria-label="Background music">
  <div class="music-row"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-time" id="musicTime">0:00 / 1:00</div></div>
  <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
@@ -398,7 +397,7 @@ body{padding-bottom:154px}
 <div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
-const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!state.hasStarted)page='welcome';
+const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!state.bestScores||typeof state.bestScores!=='object'||Array.isArray(state.bestScores))state.bestScores={};if(!state.hasStarted)page='welcome';
 const bank={
  math:[
   {title:'Number sense',items:[
@@ -1515,10 +1514,10 @@ function showLessonPreview(s,l){
  const d=lessonDone(track,s,l), lock=!unlocked(track,s,l);
  if(lock){toast('Finish the previous lesson to unlock this one.');playSound('wrong');return}
  closeLessonPreview();
- const u=curriculumUnits(track)[s], label=lessonTitles[l];
+ const u=curriculumUnits(track)[s], label=lessonTitles[l], best=state.bestScores[doneId(track,s,l)];
  const scene=document.querySelectorAll('.path-scene')[s]; if(!scene)return;
  const pop=document.createElement('div');pop.className='node-popover';
- pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p><div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Redo lesson':'Start lesson')+' →</button></div>';
+ pop.innerHTML='<div class="mini">UNIT '+(s+1)+' · LESSON '+(l+1)+'</div><h4>'+label+'</h4><p>'+u.title+' — '+unitSubtitle(track,s)+'</p>'+(best!==undefined?'<div class="mini">PERSONAL BEST · '+best+' / 8</div>':'')+'<div class="row"><button class="close" onclick="closeLessonPreview()">Close</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?'Redo lesson':'Start lesson')+' →</button></div>';
  scene.appendChild(pop);playSound('click');
 }
 function closeModal(){const host=$('#modal');if(host)host.innerHTML=''}
@@ -1657,21 +1656,32 @@ function renderQuestion(){
   q++;renderQuestion();
  };
 }
+
 function completeLesson(items,failed){
  const wasReview=reviewMode,id=doneId(track,unit,lesson);
- if(!wasReview&&!failed&&!lessonDone(track,unit,lesson))state.done.push(id);
- const earned=failed?0:wasReview?score*8+10:score*10+15;
+ const alreadyDone=!wasReview&&lessonDone(track,unit,lesson);
+ const oldBest=Number.isFinite(Number(state.bestScores[id]))?Number(state.bestScores[id]):0;
+ const improved=!wasReview&&!failed&&score>oldBest;
+ if(!wasReview&&!failed){
+  if(!alreadyDone)state.done.push(id);
+  state.bestScores[id]=Math.max(oldBest,score);
+ }
+ const earned=failed?0:wasReview?score*8+10:!alreadyDone?score*10+15:improved?Math.max(5,(score-oldBest)*5):0;
+ const gemsEarned=failed?0:wasReview?2:!alreadyDone?5:0;
  if(!failed){
-  markDailyActivity();state.xp+=earned;state.gems+=wasReview?2:5;
+  markDailyActivity();state.xp+=earned;state.gems+=gemsEarned;
   playSound(wasReview?'review':'complete');
   sayRandom(wasReview?'lumi':randomPick(['jak','scilly','milo']),'correct');
  }
  save();
+ const best=wasReview?null:Math.max(oldBest,score);
  const retryAction=wasReview?'startReview('+unit+')':'startLesson('+unit+','+lesson+')';
  const backAction="reviewMode=false;reviewQueue=null;reviewSources=[];go('learn')";
- shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':wasReview?'🪄':'🏆')+'</div><div class="eyebrow">'+(wasReview?'MEMORY REVIEW':failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':wasReview?'Memory strengthened!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this challenge.':'+'+earned+' XP · +'+(wasReview?2:5)+' gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="'+backAction+'">Back to path</button><button class="btn alt" onclick="'+retryAction+'">Try again</button></div></div>');
+ const rewardText=failed?'You can retry this challenge.':wasReview?'+'+earned+' XP · +2 gems':!alreadyDone?'+'+earned+' XP · +5 gems':earned>0?'New personal best! +'+earned+' XP':'Practice complete · no repeat rewards';
+ shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':wasReview?'🪄':'🏆')+'</div><div class="eyebrow">'+(wasReview?'MEMORY REVIEW':failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':wasReview?'Memory strengthened!':alreadyDone?'Lesson replayed!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p>'+(best!==null?'<p class="muted small">Personal best: '+best+' / '+items.length+'</p>':'')+'<h2>'+rewardText+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="'+backAction+'">Back to path</button><button class="btn alt" onclick="'+retryAction+'">Try again</button></div></div>');
  if(wasReview&&!failed){reviewMode=false;reviewQueue=null;reviewSources=[];}
 }
+
 function practice(){
  shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit old ideas, strengthen tricky topics and keep your memory fresh.</p><div class="grid"><div class="card"><div class="subjecticon">↻</div><h2>Memory mix</h2><p class="muted">A short review made from lessons you have already completed. Questions you missed come back first.</p><button class="btn" onclick="startSmartReview()">Start memory review</button></div><div class="card"><div class="subjecticon">∑</div><h2>Mathematics</h2><p class="muted">Numbers, algebra, geometry and olympiad thinking.</p><button class="btn alt" onclick="subject=\'math\';track=\'core\';go(\'learn\')">Open math path</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Programming</h2><p class="muted">Foundations, Python, JavaScript and C.</p><button class="btn alt" onclick="subject=\'coding\';track=\'coding\';go(\'learn\')">Open coding path</button></div></div>');
 }
@@ -1681,90 +1691,205 @@ function league(){
 function profile(){
  shell('<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>'+state.name+'</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>'+state.xp+'</strong></div><div class="profile-row"><b>Gems</b><strong>'+state.gems+'</strong></div><div class="profile-row"><b>Completed lessons</b><strong>'+state.done.length+'</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">'+(state.dark?'Dark mode':'Light mode')+'</button></div><div class="profile-row"><b>Sound effects</b><button class="btn alt" onclick="toggleSound()">'+(state.sound===false?'Sound off':'Sound on')+'</button></div><div class="profile-row"><b>Character voices</b><button class="btn alt" onclick="toggleVoice()">'+(state.voice?'Voices on':'Voices off')+'</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning data</button></div></div>');
 }
+
 const studyPlaylist=[
- {name:'Classical Study',duration:60,src:'https://cdn1.suno.ai/b90afda0-febd-4d5a-a4df-caeeba5e1a4f.mp3'},
- {name:'Lo-fi Study',duration:55.16,src:'https://cdn1.suno.ai/3971e487-f14f-43d9-acef-cbfe03418717.mp3'},
- {name:'Chill Ambient',duration:59.92,src:'https://cdn1.suno.ai/cbf1e9ef-d7ec-4aa8-97a1-75840a9f6121.mp3'}
+ {name:'Classical Study',bpm:96,bars:36,kind:'classical'},
+ {name:'Lo-fi Study',bpm:84,bars:34,kind:'lofi'},
+ {name:'Chill Ambient',bpm:72,bars:29,kind:'ambient'}
 ];
-let musicIndex=0,musicReady=false,musicAutoplayBlocked=false,musicChanging=false;
-const musicFormat=seconds=>{
- const s=Math.max(0,Math.floor(Number(seconds)||0));
- return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-};
-function musicAudio(){return $('#bgMusic')}
+function musicDuration(index){const t=studyPlaylist[index];return t.bars*240/t.bpm}
+let musicIndex=0,localMusicContext=null,localMusicMaster=null,musicVoices=[];
+let musicPlaying=false,musicUserPaused=false,musicAutoplayBlocked=false;
+let musicOffset=0,musicStartedAt=0,musicNextBar=0,musicScheduler=null,musicUiTimer=null;
+const musicFormat=seconds=>{const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+function musicPosition(){
+ if(!localMusicContext)return musicOffset;
+ return Math.min(musicDuration(musicIndex),Math.max(0,musicOffset+(musicPlaying?localMusicContext.currentTime-musicStartedAt:0)));
+}
 function updateMusicDock(){
- const audio=musicAudio(),trackInfo=studyPlaylist[musicIndex];
- if(!audio||!trackInfo)return;
- const title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay');
+ const trackInfo=studyPlaylist[musicIndex],title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay');
+ if(!trackInfo)return;
+ const duration=musicDuration(musicIndex),current=musicPosition();
  if(title)title.textContent=trackInfo.name;
- const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:trackInfo.duration;
- const current=Number.isFinite(audio.currentTime)?audio.currentTime:0;
  if(time)time.textContent=musicFormat(current)+' / '+musicFormat(duration);
  if(seek&&!seek.matches(':active'))seek.value=String(Math.round(Math.min(1,current/Math.max(1,duration))*1000));
- if(play){play.textContent=audio.paused?'▶':'Ⅱ';play.setAttribute('aria-label',audio.paused?'Play music':'Pause music');play.title=audio.paused?'Play':'Pause'}
- if(dock){dock.classList.toggle('is-playing',!audio.paused);dock.classList.toggle('waiting',audio.paused&&musicAutoplayBlocked)}
+ if(play){play.textContent=musicPlaying?'Ⅱ':'▶';play.setAttribute('aria-label',musicPlaying?'Pause music':'Play music');play.title=musicPlaying?'Pause':'Play'}
+ if(dock){dock.classList.toggle('is-playing',musicPlaying);dock.classList.toggle('waiting',!musicPlaying&&!musicUserPaused)}
 }
-function loadMusicTrack(index,autoplay){
- const audio=musicAudio();if(!audio)return;
- musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;
- musicAutoplayBlocked=false;
- const info=studyPlaylist[musicIndex];
- musicChanging=true;
- audio.pause();audio.src=info.src;audio.load();
- updateMusicDock();
- if(autoplay)tryPlayMusic();
+function ensureMusicContext(){
+ if(localMusicContext)return true;
+ const AudioCtor=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtor){musicAutoplayBlocked=true;updateMusicDock();return false}
+ try{
+  localMusicContext=new AudioCtor();
+  localMusicMaster=localMusicContext.createGain();
+  localMusicMaster.gain.value=0.0001;
+  localMusicMaster.connect(localMusicContext.destination);
+  return true;
+ }catch(error){musicAutoplayBlocked=true;updateMusicDock();return false}
 }
-function tryPlayMusic(){
- const audio=musicAudio();if(!audio)return;
- audio.volume=.22;
- const attempt=audio.play();
- if(attempt&&typeof attempt.then==='function'){
-  attempt.then(()=>{musicAutoplayBlocked=false;updateMusicDock()})
-   .catch(()=>{musicAutoplayBlocked=true;updateMusicDock()});
+function addMusicVoice(node){
+ musicVoices.push(node);
+ node.addEventListener('ended',()=>{musicVoices=musicVoices.filter(item=>item!==node)},{once:true});
+}
+function musicTone(midi,when,duration,volume,wave,opts){
+ const ctx=localMusicContext;if(!ctx||duration<=0)return;
+ opts=opts||{};
+ const osc=ctx.createOscillator(),env=ctx.createGain(),filter=ctx.createBiquadFilter();
+ const pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
+ osc.type=wave||'sine';osc.frequency.setValueAtTime(440*Math.pow(2,(midi-69)/12),when);
+ filter.type='lowpass';filter.frequency.setValueAtTime(opts.cutoff||6500,when);filter.Q.value=0.45;
+ const attack=Math.min(opts.attack||0.04,duration*0.45),peak=Math.max(0.0003,volume);
+ env.gain.setValueAtTime(0.0001,when);
+ env.gain.exponentialRampToValueAtTime(peak,when+Math.max(0.012,attack));
+ env.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(filter);filter.connect(env);
+ if(pan){pan.pan.setValueAtTime(opts.pan||0,when);env.connect(pan);pan.connect(localMusicMaster)}
+ else env.connect(localMusicMaster);
+ osc.start(when);osc.stop(when+duration+0.025);addMusicVoice(osc);
+}
+function musicNoise(when,duration,volume,cutoff){
+ const ctx=localMusicContext;if(!ctx)return;
+ const length=Math.max(1,Math.floor(ctx.sampleRate*duration));
+ const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(ctx.sampleRate*0.055));
+ const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();
+ filter.type='highpass';filter.frequency.setValueAtTime(cutoff||1800,when);
+ env.gain.setValueAtTime(0.0001,when);
+ env.gain.exponentialRampToValueAtTime(Math.max(0.0003,volume),when+0.008);
+ env.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ source.buffer=buffer;source.connect(filter);filter.connect(env);env.connect(localMusicMaster);
+ source.start(when);source.stop(when+duration+0.02);addMusicVoice(source);
+}
+function musicKick(when){
+ const ctx=localMusicContext,osc=ctx.createOscillator(),env=ctx.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(105,when);osc.frequency.exponentialRampToValueAtTime(48,when+0.13);
+ env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.052,when+0.008);env.gain.exponentialRampToValueAtTime(0.0001,when+0.19);
+ osc.connect(env);env.connect(localMusicMaster);osc.start(when);osc.stop(when+0.21);addMusicVoice(osc);
+}
+const musicChords=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+const musicMelody=[72,74,76,79,76,74,71,67,69,72,76,81,79,76,74,72];
+function scheduleMusicBar(trackIndex,barNumber,barStart){
+ const ctx=localMusicContext,trackInfo=studyPlaylist[trackIndex],beat=60/trackInfo.bpm,bar=beat*4,now=ctx.currentTime+0.018;
+ const start=Math.max(barStart,now),remaining=Math.max(0.08,barStart+bar-start);
+ const chord=musicChords[Math.floor(barNumber/2)%musicChords.length];
+ if(trackInfo.kind==='classical'){
+  chord.forEach((n,i)=>musicTone(n-12,start,remaining*0.94,0.018,'triangle',{attack:0.11,cutoff:1800,pan:(i-1)*0.22}));
+  for(let step=0;step<8;step++){
+   const at=barStart+step*beat/2;if(at<now)continue;
+   const note=musicMelody[(barNumber*3+step*2+(barNumber%3))%musicMelody.length];
+   musicTone(note,at,beat*0.42,step%2===0?0.018:0.012,'triangle',{attack:0.018,cutoff:4200,pan:step%2?0.18:-0.16});
+  }
+ }else if(trackInfo.kind==='lofi'){
+  chord.forEach((n,i)=>musicTone(n-12,start,remaining*0.91,0.021,'sine',{attack:0.12,cutoff:1250,pan:(i-1)*0.2}));
+  chord.forEach((n,i)=>musicTone(n,start,remaining*0.78,0.008,'triangle',{attack:0.16,cutoff:2100,pan:(i-1)*0.24}));
+  for(let beatNo=0;beatNo<4;beatNo++){
+   const at=barStart+beatNo*beat;if(at<now)continue;
+   const note=musicMelody[(barNumber*2+beatNo*3+4)%musicMelody.length];
+   if(beatNo===0||beatNo===2)musicKick(at);
+   else musicNoise(at,0.13,0.006,1600);
+   musicNoise(at+beat*0.5,0.045,0.0028,5700);
+   if(beatNo===1||beatNo===3)musicTone(note,at+beat*0.5,beat*0.35,0.009,'triangle',{attack:0.02,cutoff:3000,pan:beatNo===1?-0.2:0.2});
+  }
+ }else{
+  chord.forEach((n,i)=>musicTone(n-12,start,remaining,0.014,'sawtooth',{attack:0.75,cutoff:700,pan:(i-1)*0.25}));
+  musicTone(chord[1]+12,start,remaining*0.9,0.006,'sine',{attack:0.9,cutoff:2100});
+  [0,2].forEach((beatNo,i)=>{
+   const at=barStart+beat*beatNo;if(at<now)return;
+   musicTone(musicMelody[(barNumber+i*4+7)%musicMelody.length]+12,at,beat*1.4,0.008,'sine',{attack:0.02,cutoff:3600,pan:i?0.28:-0.28});
+  });
  }
 }
-function musicToggle(){
- const audio=musicAudio();if(!audio)return;
- if(audio.paused){musicAutoplayBlocked=false;tryPlayMusic()}
- else{audio.pause();musicAutoplayBlocked=false;updateMusicDock()}
+function stopMusicVoices(){
+ if(!localMusicContext||!localMusicMaster)return;
+ const now=localMusicContext.currentTime;
+ localMusicMaster.gain.cancelScheduledValues(now);
+ localMusicMaster.gain.setTargetAtTime(0.0001,now,0.012);
+ const voices=musicVoices.slice();musicVoices=[];
+ voices.forEach(node=>{try{node.stop(now+0.045)}catch(error){}});
 }
-function musicNext(){loadMusicTrack(musicIndex+1,true)}
-function musicPrevious(){
- const audio=musicAudio();
- if(audio&&audio.currentTime>4){audio.currentTime=0;tryPlayMusic();updateMusicDock();return}
- loadMusicTrack(musicIndex-1,true);
+function scheduleMusicAhead(){
+ if(!musicPlaying||!localMusicContext)return;
+ const duration=musicDuration(musicIndex),position=musicPosition(),trackInfo=studyPlaylist[musicIndex],bar=240/trackInfo.bpm;
+ if(position>=duration-0.06){finishMusicTrack();return}
+ while(musicNextBar<trackInfo.bars&&musicNextBar*bar<position+0.85){
+  const barStart=musicStartedAt+(musicNextBar*bar-musicOffset);
+  scheduleMusicBar(musicIndex,musicNextBar,barStart);
+  musicNextBar++;
+ }
+}
+async function startMusic(){
+ if(!ensureMusicContext())return;
+ musicUserPaused=false;
+ try{await localMusicContext.resume()}catch(error){musicAutoplayBlocked=true;updateMusicDock();return}
+ if(localMusicContext.state!=='running'){musicAutoplayBlocked=true;updateMusicDock();return}
+ musicAutoplayBlocked=false;
+ if(musicPlaying){updateMusicDock();return}
+ if(musicOffset>=musicDuration(musicIndex))musicOffset=0;
+ musicPlaying=true;musicStartedAt=localMusicContext.currentTime;
+ const bar=240/studyPlaylist[musicIndex].bpm;
+ musicNextBar=Math.floor(musicOffset/bar);
+ const firstBarStart=musicStartedAt-(musicOffset-musicNextBar*bar);
+ localMusicMaster.gain.cancelScheduledValues(localMusicContext.currentTime);
+ localMusicMaster.gain.setTargetAtTime(0.115,localMusicContext.currentTime,0.08);
+ if(musicNextBar<studyPlaylist[musicIndex].bars)scheduleMusicBar(musicIndex,musicNextBar,firstBarStart);
+ musicNextBar++;
+ musicScheduler=setInterval(scheduleMusicAhead,110);
+ musicUiTimer=setInterval(updateMusicDock,220);
+ scheduleMusicAhead();updateMusicDock();
+}
+function pauseMusic(){
+ if(!musicPlaying)return;
+ musicOffset=musicPosition();musicPlaying=false;clearInterval(musicScheduler);clearInterval(musicUiTimer);
+ stopMusicVoices();
+ setTimeout(()=>{if(localMusicContext&&localMusicContext.state==='running')localMusicContext.suspend().catch(()=>{})},90);
+ updateMusicDock();
+}
+function musicToggle(){if(musicPlaying)pauseMusic();else startMusic()}
+function switchMusicTrack(index,autoplay){
+ const shouldPlay=autoplay||musicPlaying;
+ clearInterval(musicScheduler);clearInterval(musicUiTimer);
+ if(musicPlaying)musicOffset=musicPosition();
+ musicPlaying=false;stopMusicVoices();
+ musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;musicOffset=0;musicNextBar=0;
+ updateMusicDock();
+ if(shouldPlay)startMusic();
+}
+function musicNext(){switchMusicTrack(musicIndex+1,true)}
+function musicPrevious(){switchMusicTrack(musicIndex-1,true)}
+function finishMusicTrack(){
+ clearInterval(musicScheduler);clearInterval(musicUiTimer);
+ musicPlaying=false;musicOffset=0;stopMusicVoices();
+ musicIndex=(musicIndex+1)%studyPlaylist.length;
+ setTimeout(()=>startMusic(),100);
+}
+function seekMusic(value){
+ const wasPlaying=musicPlaying,ratio=Math.max(0,Math.min(1,Number(value)/1000));
+ if(wasPlaying){musicOffset=musicPosition();musicPlaying=false;clearInterval(musicScheduler);clearInterval(musicUiTimer);stopMusicVoices()}
+ musicOffset=musicDuration(musicIndex)*ratio;
+ if(wasPlaying)startMusic();else updateMusicDock();
 }
 function initMusic(){
- const audio=musicAudio();if(!audio)return;
- audio.volume=.22;
- audio.addEventListener('timeupdate',updateMusicDock);
- audio.addEventListener('durationchange',updateMusicDock);
- audio.addEventListener('loadedmetadata',updateMusicDock);
- audio.addEventListener('play',updateMusicDock);
- audio.addEventListener('pause',updateMusicDock);
- audio.addEventListener('ended',()=>loadMusicTrack(musicIndex+1,true));
- audio.addEventListener('error',()=>{musicAutoplayBlocked=true;updateMusicDock()});
- $('#musicPrev').onclick=musicPrevious;
- $('#musicPlay').onclick=musicToggle;
- $('#musicNext').onclick=musicNext;
- $('#musicSeek').addEventListener('input',event=>{
-  const duration=audio.duration||studyPlaylist[musicIndex].duration;
-  audio.currentTime=(Number(event.target.value)/1000)*duration;
-  updateMusicDock();
- });
- audio.src=studyPlaylist[musicIndex].src;audio.load();musicReady=true;updateMusicDock();
- // Attempt audible autoplay immediately. If the browser blocks it, begin on the
- // first normal page interaction rather than leaving the user with a dead player.
- tryPlayMusic();
+ const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek');
+ if(prev)prev.onclick=musicPrevious;if(play)play.onclick=musicToggle;if(next)next.onclick=musicNext;
+ if(seek)seek.addEventListener('input',event=>seekMusic(event.target.value));
  document.addEventListener('pointerdown',event=>{
-  if(!musicAutoplayBlocked||event.target.closest('#musicDock'))return;
-  tryPlayMusic();
+  if(event.target.closest('#musicDock')||musicUserPaused||musicPlaying)return;
+  startMusic();
  },{capture:true,passive:true});
  document.addEventListener('keydown',event=>{
-  if(!musicAutoplayBlocked||event.target.closest('#musicDock'))return;
-  if(['Tab','Enter',' ','ArrowDown','ArrowUp'].includes(event.key))tryPlayMusic();
+  if(event.target.closest&&event.target.closest('#musicDock'))return;
+  if(musicUserPaused||musicPlaying)return;
+  if(['Tab','Enter',' ','ArrowDown','ArrowUp'].includes(event.key))startMusic();
  },{capture:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&musicPlaying&&localMusicContext&&localMusicContext.state==='suspended')localMusicContext.resume().catch(()=>{});
+ });
+ updateMusicDock();
+ // Try immediately; browsers that block audible autoplay start on the first user gesture.
+ startMusic();
 }
+
 
 
 function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'grid';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={welcome,home,learn,practice,league,profile};(views[page]||home)();updateMusicDock()}
