@@ -260,7 +260,7 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav><div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
-const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!state.hasStarted)page='welcome';
+const key='skilltree-progress-v1';const savedState=JSON.parse(localStorage.getItem(key)||'null');let state=savedState||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner',hasStarted:false};if(savedState&&savedState.hasStarted===undefined)state.hasStarted=true;if(!Array.isArray(state.mistakes))state.mistakes=[];if(!Array.isArray(state.chests))state.chests=[];if(!state.hasStarted)page='welcome';
 const bank={
  math:[
   {title:'Number sense',items:[
@@ -561,11 +561,11 @@ for(const t of programmingTracks){
 }
 
 
-const lessonTitles=['Learn','Practice','Build','Challenge','Mastery'];
+const lessonTitles=['Learn','Practice','Build','Checkpoint','Recall','Challenge','Speed round','Apply','Skill check','Mastery','Boss lesson','Legendary'];
 const nodeXY=[['50%','5.5%'],['29%','24%'],['71%','42.5%'],['29%','61%'],['50%','79.5%']];
 let audioCtx=null,toastTimer=null,currentVoiceAudio=null,activeLessonTimer=null,activeLabExample='starter',labWorker=null,labTimeout=null;
 function markDailyActivity(){const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');if(state.lastActive===today)return;const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),yesterday=[y.getFullYear(),String(y.getMonth()+1).padStart(2,'0'),String(y.getDate()).padStart(2,'0')].join('-');state.streak=state.lastActive===yesterday?(state.streak||0)+1:1;state.lastActive=today}
-function save(){localStorage.setItem(key,JSON.stringify(state));$('#xp').textContent=state.xp;$('#gems').textContent=state.gems;$('#streak').textContent=state.streak}
+function save(){localStorage.setItem(key,JSON.stringify(state));const xp=$('#xp'),gems=$('#gems'),streak=$('#streak');if(xp)xp.textContent=state.xp;if(gems)gems.textContent=state.gems;if(streak)streak.textContent=state.streak}
 function shell(html){$('#app').innerHTML='<div class="page">'+html+'</div>'}
 function toast(message){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
 function playSound(kind){
@@ -597,14 +597,23 @@ function changeSubject(){playSound('click');transitionRender(()=>{subject=subjec
 function transitionRender(action){const f=$('#fade');f.classList.add('on');setTimeout(()=>{action();render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},190)}
 function selectTrack(t){transitionRender(()=>{track=t})}
 function doneId(t,s,l){return t+'-'+s+'-'+l}
+function stableHash(value){
+ let hash=2166136261;
+ for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}
+ return hash>>>0;
+}
+function unitNodeCount(t,s){return 10+(stableHash(t+'::unit::'+s)%3)}
 function lessonDone(t,s,l){return state.done.includes(doneId(t,s,l))||(l===0&&state.done.includes(t+'-'+s))}
-function sectionDone(t,s){for(let l=0;l<5;l++)if(!lessonDone(t,s,l))return false;return true}
+function sectionDone(t,s){for(let l=0;l<unitNodeCount(t,s);l++)if(!lessonDone(t,s,l))return false;return true}
 function unlocked(t,s,l){
  if(l>0)return lessonDone(t,s,l-1);
  for(let p=0;p<s;p++)if(!sectionDone(t,p))return false;
  return true;
 }
-function completedCount(t,data){let count=0;data.forEach((u,s)=>{for(let l=0;l<5;l++)if(lessonDone(t,s,l))count++});return count}
+function completedCount(t,data){
+ let count=0;data.forEach((u,s)=>{for(let l=0;l<unitNodeCount(t,s);l++)if(lessonDone(t,s,l))count++});
+ return count;
+}
 function mc(question,answers,correct,explanation,timing){return [question,answers,correct,explanation,timing||'']}
 function numeric(question,answer,explanation,suffix,timing){
  if(['quick','standard','hard'].includes(suffix)){timing=suffix;suffix=''}
@@ -1201,11 +1210,12 @@ function learn(){
   '<div class="card" style="text-align:center;margin:24px 0"><div style="font-size:32px">🌟</div><b>Your next great idea is one lesson away.</b><p class="muted small" style="margin:5px 0 0">Come back often. Little steps build big skills.</p></div>');
 }
 function startLesson(s,l){
- if(!unlocked(track,s,l)){toast('Complete the lesson before this one to unlock the path.');playSound('wrong');return}
- const begin=()=>{unit=s;lesson=l;q=0;score=0;lessonHearts=5;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})};const f=$('#fade');f.classList.add('on');setTimeout(()=>{begin();f.classList.remove('on')},190);
+ if(!unlocked(track,s,l)){toast('Complete the previous circle to unlock this lesson.');playSound('wrong');return}
+ const begin=()=>{reviewMode=false;reviewQueue=null;reviewSources=[];unit=s;lesson=l;q=0;score=0;lessonHearts=5;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})};
+ const f=$('#fade');f.classList.add('on');setTimeout(()=>{begin();f.classList.remove('on')},190);
 }
 let lessonHearts=5;
-function currentItems(){return lessonItems(track,unit,lesson)}
+function currentItems(){return reviewMode&&reviewQueue?reviewQueue:lessonItems(track,unit,lesson)}
 function renderQuestion(){
  if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
  const items=currentItems();
