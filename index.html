@@ -224,7 +224,7 @@ const bank={
    ['Find the mean of 4, 6, 8 and 10.',['6','7','8','9'],1,'The sum is 28; divide by 4.'],
    ['Find the median of 3, 9, 2, 7 and 5.',['3','5','7','9'],1,'Order the data: 2, 3, 5, 7, 9.'],
    ['What is the mode of 2, 4, 4, 5, 6, 6, 6?',['2','4','5','6'],3,'The mode is the most frequent value.'],
-   ['Find the range of 12, 18, 9, 21 and 14.',['9','10','12','21'],1,'Range = maximum − minimum = 21 − 9 = 12.'],
+   ['Find the range of 12, 18, 9, 21 and 14.',['9','10','12','21'],2,'Range = maximum − minimum = 21 − 9 = 12.'],
    ['Which measure is most affected by one extremely large value?',['mean','median','mode','minimum'],0,'The mean uses every value, so an outlier can pull it strongly.'],
    ['A frequency table has values 1, 2, 3 with frequencies 2, 4, 2. How many data points are there?',['6','7','8','9'],2,'Add the frequencies: 2 + 4 + 2 = 8.'],
    ['The mean of five numbers is 12. Their total is…',['17','24','50','60'],3,'Total = mean × number of values = 12 × 5.'],
@@ -237,7 +237,7 @@ const bank={
    ['If P(A) = 0.35, what is P(not A)?',['0.35','0.5','0.65','1.35'],2,'Complementary probabilities sum to 1.'],
    ['Two fair coins are tossed. What is the probability of two heads?',['1/2','1/3','1/4','3/4'],2,'The equally likely outcomes are HH, HT, TH and TT.'],
    ['A spinner has 8 equal sectors, 3 green. What is P(not green)?',['3/8','5/8','1/8','3/5'],1,'Five of the eight sectors are not green.'],
-   ['Two independent events have probabilities 1/3 and 1/4. What is the probability both occur?',['1/7','1/6','1/4','7/12'],1,'For independent events, multiply: 1/3 × 1/4 = 1/12.'], 
+   ['Two independent events have probabilities 1/3 and 1/4. What is the probability both occur?',['1/7','1/12','1/4','7/12'],1,'For independent events, multiply: 1/3 × 1/4 = 1/12.'], 
    ['A fair die is rolled twice. What is the probability of getting two sixes?',['1/6','1/12','1/18','1/36'],3,'The rolls are independent: 1/6 × 1/6 = 1/36.']
   ]},
   {title:'Indices and surds',items:[
@@ -406,20 +406,110 @@ function mathPack(section,stage){
   numeric('Find '+(k+1)+'/4 of '+(16+8*k)+'.',(k+1)*(4+2*k),'Divide by 4, then multiply by the numerator.'),
   numeric('Evaluate: −'+(3+k)+' + '+(12+2*k)+'.',(12+2*k)-(3+k),'Adding a positive number moves right on the number line.'),
   numeric('A ratio is '+(2+k)+':'+(3+k)+'. If the first part is '+(2+k)*3+', find the second part.',(3+k)*3,'The scale factor is 3, so multiply the second ratio part by 3.'),
-  numeric('What is '+(5+k)+'.'+(k+2)+' + '+(2+k)+'.'+(7-k)+ '?', (5+k)*1+(k+2)/10+(2+k)+(7-k)/10,'Add the whole-number and decimal parts carefully.'),
+  numeric('What is '+(5+k)+'.'+(k+2)+' + '+(2+k)+'.'+(7-k)+'?',(5+k)+(k+2)/10+(2+k)+(7-k)/10,'Add the whole-number and decimal parts carefully.'),
   numeric('What is the HCF of '+(12+6*k)+' and '+(18+6*k)+'?',6,'List the common factors and choose the greatest.'),
   numeric('Evaluate: '+(4+k)+' × 3 − '+(2*k)+'.',(4+k)*3-2*k,'Multiply before subtracting.'),
   numeric('A book costs '+(20+5*k)+' credits. A '+(10+5*k)+'% discount is applied. What is the discount?',(20+5*k)*(10+5*k)/100,'Discount = original price × discount rate.')
  ];
  if(section===1)return [
   mc('Solve '+(2+k)+'x = '+((2+k)*(5+k))+'.',['x = '+(4+k),'x = '+(5+k),'x = '+(6+k),'x = '+(7+k)],1,'Divide both sides by the coefficient of x.'),
-  mc('Simplify '+(2+k)+'a + '+(3+k)+'a.',[''+(5+2*k),' '+(5+2*k)+'a',''+(6+2*k)+'a',''+(1)+'a'],1,'Collect the coefficients of the like terms.'),
+  mc('Simplify '+(2+k)+'a + '+(3+k)+'a.',[''+(5+2*k)+'',''+(5+2*k)+'a',''+(6+2*k)+'a','a'],1,'Collect the coefficients of the like terms.'),
   mc('Expand '+(2+k)+'(x + '+(3+k)+').',[''+(2+k)+'x + '+(3+k),''+(2+k)+'x + '+((2+k)*(3+k)),''+(3+k)+'x + '+(2+k),''+(2+k)+'x − '+((2+k)*(3+k))],1,'Multiply the number outside the bracket by every term inside.'),
   mc('If x = '+(2+k)+', find '+(3+k)+'x + 2.',[''+((3+k)*(2+k)),''+((3+k)*(2+k)+2),''+((3+k)*(2+k)-2),''+(3+k+2)],1,'Substitute the value of x, then follow the order of operations.'),
   mc('Solve '+(3+k)+'x − '+(2+k)+' = '+((3+k)*(4+k)-(2+k))+'.',[''+(3+k),''+(4+k),''+(5+k),''+(6+k)],1,'Add the constant to both sides, then divide by the coefficient.'),
   mc('Which expression means “'+(4+k)+' more than twice n”?',['2(n + '+(4+k)+')','2n + '+(4+k),''+(4+k)+'n − 2','n + 2 + '+(4+k)],1,'Twice n is 2n; then add the extra amount.'),
   mc('A sequence starts '+(2+k)+', '+(5+k)+', '+(8+k)+'. What is the next term?',[''+(9+k),''+(10+k),''+(11+k),''+(12+k)],2,'The sequence increases by 3 each time.'),
   mc('Factorise '+(2+k)+'x + '+((2+k)*(4+k))+'.',[''+(2+k)+'(x + '+(4+k)+')',''+(4+k)+'(x + '+(2+k)+')','x('+ (2+k)+' + '+((2+k)*(4+k))+')',''+(2+k)+'(x − '+(4+k)+')'],0,'Take out the highest common factor.')
+ ];
+ if(section===2)return [
+  numeric('Two angles on a straight line are '+(55+k)+'° and x°. Find x.',180-(55+k),'Angles on a straight line add to 180°.','°'),
+  numeric('A triangle has base '+(6+2*k)+' cm and height '+(4+k)+' cm. Find its area.',(6+2*k)*(4+k)/2,'Area of a triangle = ½ × base × perpendicular height.',' cm²'),
+  numeric('A square has side '+(4+k)+' cm. Find its perimeter.',4*(4+k),'A square has four equal sides.',' cm'),
+  numeric('A rectangle is '+(5+k)+' cm long and '+(3+k)+' cm wide. Find its area.',(5+k)*(3+k),'Area = length × width.',' cm²'),
+  mc('Which expression gives the circumference of a circle with radius r?',['πr²','2πr','πd²','r²'],1,'Circumference is 2πr, or πd.'),
+  numeric('A cuboid measures '+(2+k)+' cm × '+(3+k)+' cm × '+(4+k)+' cm. Find its volume.',(2+k)*(3+k)*(4+k),'Volume = length × width × height.',' cm³'),
+  numeric('A right triangle has shorter sides '+(3*k)+' and '+(4*k)+'. Find the hypotenuse.',5*k,'Use a² + b² = c².'),
+  numeric('Two angles in a triangle are '+(35+k)+'° and '+(65+k)+'°. Find the third angle.',180-(35+k)-(65+k),'The interior angles of a triangle add to 180°.','°')
+ ];
+ if(section===3)return [
+  mc('A ratio is '+(2+k)+':'+(3+k)+'. If the first part is '+((2+k)*4)+', what is the second part?',[''+((3+k)*3),''+((3+k)*4),''+((3+k)*5),''+((2+k)*4)],1,'The scale factor is 4, so multiply the second part by 4.'),
+  numeric('If 4 pens cost '+(8+4*k)+' credits, what do 7 pens cost?',(8+4*k)*7/4,'Find the unit price, then multiply by 7.'),
+  mc('Which pair of quantities is directly proportional?',['Distance and time at constant speed','Speed and time for a fixed distance','Workers and time for a fixed task','Side length and area of a square'],0,'At constant speed, distance increases in the same ratio as time.'),
+  numeric('A map scale is 1:'+((k+1)*10000)+'. What real distance does 3 cm represent, in metres?',3*(k+1)*100,'Multiply by the scale, then convert centimetres to metres.',' m'),
+  numeric('A class has '+(8+k)+' boys and '+(12+k)+' girls. How many students are there?',20+2*k,'Add the two groups.'),
+  numeric('If y is inversely proportional to x and y = '+(12*k)+' when x = 2, find y when x = 8.',3*k,'The product xy is constant.'),
+  numeric('A journey of '+(180+30*k)+' km takes '+(3+k)+' hours. Find its average speed.',(180+30*k)/(3+k),'Average speed equals distance divided by time.',' km/h'),
+  mc('A recipe uses flour and sugar in a 5:2 ratio. If flour is '+(250+50*k)+' g, how much sugar is needed?',[''+(80+20*k)+' g',''+(100+20*k)+' g',''+(120+20*k)+' g',''+(150+20*k)+' g'],1,'The flour amount is five parts; sugar is two parts.')
+ ];
+ if(section===4)return [
+  numeric('Find '+(15+5*k)+'% of '+(80+20*k)+'.',(15+5*k)*(80+20*k)/100,'Convert the percentage to a decimal and multiply.'),
+  numeric('Increase '+(60+10*k)+' by 25%.',(60+10*k)*1.25,'A 25% increase is multiplication by 1.25.'),
+  numeric('A '+(100+20*k)+' credit item is discounted by 15%. Find the sale price.',(100+20*k)*.85,'Subtract 15% of the original price.'),
+  numeric('A value rises from '+(40+10*k)+' to '+(50+10*k)+'. What is the increase?',10,'Subtract the original value from the new value.'),
+  mc('A price including 20% tax is '+(72+12*k)+'. Which operation finds its pre-tax price?',['Multiply by 1.2','Divide by 1.2','Subtract 20','Divide by 0.2'],1,'The tax-inclusive price is 120% of the original.'),
+  numeric('Find simple interest on '+(300+100*k)+' credits at 5% per year for 2 years.',(300+100*k)*.05*2,'Simple interest is principal × rate × time.'),
+  numeric('A '+(200+20*k)+' credit item is reduced by 10%, then another 10%. Find the final price.',(200+20*k)*.81,'Apply the second discount to the already reduced price.'),
+  mc('A multiplier of 1.4 represents…',['a 14% increase','a 40% increase','a 140% increase','a 40% decrease'],1,'1.4 = 1 + 0.4, so the increase is 40%.')
+ ];
+ if(section===5)return [
+  mc('What is the x-coordinate of ('+(-3-k)+', '+(5+k)+')?',[String(-3-k),String(3+k),String(5+k),String(-5-k)],0,'The first coordinate is x.'),
+  numeric('Find the gradient between (0, '+(2+k)+') and (3, '+(8+2*k)+').',(6+k)/3,'Gradient = change in y divided by change in x.'),
+  numeric('For y = '+(3+k)+'x − 4, find y when x = 5.',(3+k)*5-4,'Substitute x = 5.'),
+  mc('What is the y-intercept of y = '+(-2-k)+'x + '+(7+k)+'?',[String(-2-k),String(2+k),String(7+k),String(-7-k)],2,'The y-intercept is the constant term.'),
+  mc('Find the midpoint of (2, 4) and (8, 10).',['(4, 6)','(5, 7)','(6, 8)','(10, 14)'],1,'Average the x-coordinates and the y-coordinates.'),
+  mc('Which equation has gradient '+(k+1)+' and y-intercept −1?',['y = −x + '+(k+1),'y = '+(k+1)+'x − 1','y = '+(k+1)+' − x','y = x − '+(k+1)],1,'In y = mx + c, m is the gradient and c is the intercept.'),
+  numeric('A line has gradient 2 and passes through (0, '+(3+k)+'). Find y when x = 4.',11+k,'Use y = mx + c.'),
+  mc('Two distinct straight lines have the same gradient. They are…',['perpendicular','parallel','always identical','vertical'],1,'Equal gradients and different intercepts give parallel lines.')
+ ];
+ if(section===6)return [
+  numeric('Find the mean of '+(2+k)+', '+(4+k)+', '+(6+k)+' and '+(8+k)+'.',5+k,'Add all values and divide by four.'),
+  mc('Find the median of 3, 9, 2, 7 and 5.',['3','5','7','9'],1,'Order the values: 2, 3, 5, 7, 9.'),
+  mc('Find the mode of 2, 4, 4, 5, 6, 6, 6.',['2','4','5','6'],3,'The mode is the most frequent value.'),
+  numeric('Find the range of '+(10+k)+', '+(16+k)+', '+(7+k)+', '+(19+k)+' and '+(12+k)+'.',12,'Range = maximum − minimum.'),
+  mc('Which measure is most affected by an extremely large outlier?',['mean','median','mode','minimum'],0,'The mean uses every value, so an outlier pulls it.'),
+  numeric('A frequency table has frequencies 2, 4 and '+(2+k)+'. How many data points are there?',8+k,'Add the frequencies.'),
+  numeric('The mean of '+(4+k)+' numbers is 12. What is their total?',12*(4+k),'Total = mean × number of values.'),
+  mc('Which graph is usually best for showing change over time?',['pie chart','line graph','pictogram','two-way table'],1,'A line graph shows trends over time.')
+ ];
+ if(section===7)return [
+  mc('What is the probability of rolling an even number on a fair six-sided die?',['1/6','1/3','1/2','2/3'],2,'Three of six outcomes are even.'),
+  mc('A bag has 3 red and 5 blue counters. What is P(red)?',['3/5','3/8','5/8','1/3'],1,'There are 3 red counters out of 8 total.'),
+  mc('What is the probability of an impossible event?',['0','1/4','1/2','1'],0,'An impossible event has probability zero.'),
+  mc('If P(A) = 0.35, what is P(not A)?',['0.35','0.5','0.65','1.35'],2,'Complementary probabilities sum to 1.'),
+  mc('Two fair coins are tossed. What is the probability of two heads?',['1/2','1/3','1/4','3/4'],2,'The outcomes are HH, HT, TH and TT.'),
+  mc('A spinner has 8 equal sectors, 3 green. What is P(not green)?',['3/8','5/8','1/8','3/5'],1,'Five of the eight sectors are not green.'),
+  mc('Two independent events have probabilities 1/3 and 1/4. What is P(both)?',['1/7','1/12','1/4','7/12'],1,'For independent events, multiply their probabilities.'),
+  mc('A fair die is rolled twice. What is the probability of two sixes?',['1/6','1/12','1/18','1/36'],3,'The rolls are independent: 1/6 × 1/6 = 1/36.')
+ ];
+ if(section===8)return [
+  mc('Simplify 2³ × 2⁴.',['2⁷','2¹²','2¹','2⁴'],0,'Add exponents when multiplying powers with the same base.'),
+  mc('Simplify 5⁶ ÷ 5².',['5³','5⁴','5⁸','5¹²'],1,'Subtract exponents when dividing powers with the same base.'),
+  numeric('What is the square root of '+((10+k)*(10+k))+'?',10+k,'The square root is the positive number whose square gives the radicand.'),
+  mc('Evaluate 3⁰.',['0','1','3','−3'],1,'Any non-zero base raised to zero equals 1.'),
+  mc('Simplify (x³)².',['x⁵','x⁶','x⁹','2x³'],1,'Multiply the exponents when raising a power to a power.'),
+  mc('Rationalise the denominator of 1/√5.',['√5','√5/5','5√5','1/5'],1,'Multiply numerator and denominator by √5.'),
+  mc('Simplify √50.',['2√5','5√2','10√5','25√2'],1,'√50 = √(25 × 2) = 5√2.'),
+  mc('Write 0.00072 in standard form.',['7.2 × 10⁻³','7.2 × 10⁻⁴','72 × 10⁻⁵','7.2 × 10⁴'],1,'Move the decimal point four places right: 7.2 × 10⁻⁴.')
+ ];
+ if(section===9)return [
+  mc('Factorise x² + '+(5+k)+'x + '+((2+k)*(3+k))+'.',['(x + '+(2+k)+')(x + 3)','(x + 2)(x + '+(3+k)+')','(x − 2)(x − '+(3+k)+')','(x + 1)(x + '+((2+k)*(3+k))+')'],0,'Find two numbers with the required product and sum.'),
+  mc('Solve x² − 5x + 6 = 0.',['x = 1 or 6','x = 2 or 3','x = −2 or −3','x = −1 or −6'],1,'Factorise as (x − 2)(x − 3) = 0.'),
+  mc('Expand (x + 5)(x − 2).',['x² + 7x − 10','x² + 3x − 10','x² − 3x + 10','x² + 10x − 7'],1,'Multiply each term to get x² + 3x − 10.'),
+  mc('What is the discriminant of ax² + bx + c?',['b² − 4ac','b² + 4ac','a² − 4bc','4ac − b'],0,'The discriminant is b² − 4ac.'),
+  mc('How many real roots does x² + 1 = 0 have?',['0','1','2','infinitely many'],0,'For real x, x² cannot equal −1.'),
+  mc('The vertex of y = (x − 3)² + 2 is…',['(−3, 2)','(3, 2)','(2, 3)','(3, −2)'],1,'Vertex form y = (x − h)² + k gives (h, k).'),
+  mc('Which is the axis of symmetry of y = x² − 6x + 8?',['x = −3','x = 3','x = 6','y = 3'],1,'The axis is x = −b/(2a) = 3.'),
+  mc('Solve x² = 49.',['x = 7 only','x = −7 only','x = ±7','x = ±49'],2,'Both 7² and (−7)² equal 49.')
+ ];
+ if(section===10)return [
+  mc('What is sin 30°?',['0','1/2','√3/2','1'],1,'The exact sine of 30° is 1/2.'),
+  mc('What is cos 60°?',['0','1/2','√3/2','1'],1,'The exact cosine of 60° is 1/2.'),
+  mc('What is tan 45°?',['0','1/2','1','√3'],2,'At 45°, opposite and adjacent sides are equal.'),
+  mc('In a right triangle, sin θ equals…',['adjacent/hypotenuse','opposite/hypotenuse','opposite/adjacent','hypotenuse/opposite'],1,'SOH: sine = opposite divided by hypotenuse.'),
+  mc('A right triangle has opposite side 6 and hypotenuse 10. Find sin θ.',['0.4','0.5','0.6','0.8'],2,'sin θ = 6/10 = 0.6.'),
+  mc('Which ratio is opposite divided by adjacent?',['sin','cos','tan','sec'],2,'TOA: tangent = opposite divided by adjacent.'),
+  mc('A ladder 5 m long reaches 4 m up a wall. How far is its foot from the wall?',['2 m','3 m','4 m','5 m'],1,'Use Pythagoras: √(5² − 4²) = 3 m.'),
+  mc('What is the exact value of sin 90°?',['0','1/2','√2/2','1'],3,'At 90°, sine is 1.')
  ];
  return [
   numeric('Two angles on a straight line are '+(55+k)+'° and x°. Find x.',180-(55+k),'Angles on a straight line add to 180°.','°'),
