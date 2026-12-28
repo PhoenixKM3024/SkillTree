@@ -520,6 +520,57 @@ body{padding-bottom:154px}
 .finish-card{padding:28px;border-radius:27px;background:radial-gradient(circle at 50% 0%,var(--soft),transparent 48%),var(--panel);box-shadow:0 7px 0 var(--line),0 18px 36px #193d2414}
 @media(max-width:620px){.home-hero{min-height:285px;padding:24px 21px}.home-stat{min-height:74px}.unitbar{padding:17px}.lesson-node{width:78px;height:76px}}
 @media(prefers-reduced-motion:reduce){.home-hero:after,.home-hero-character .mascot,.world-art:before,.lesson-node.current,.path-companion .mascot{animation:none!important}.home-stat,.world-card,.home-tip,.lesson-node,.answer{transition:none!important}}
+
+/* --- Path polish: aligned nodes, broad flowing trail, and a reliable lesson dialog --- */
+.path-scene{position:relative;isolation:isolate;overflow:visible;contain:paint}
+.path-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.path-wire .glow{fill:none;stroke:color-mix(in srgb,var(--unit-a) 48%,#ffffff);stroke-width:34;stroke-linecap:round;stroke-linejoin:round;opacity:.2;filter:blur(9px)}
+.path-wire .under{fill:none;stroke:color-mix(in srgb,var(--unit-a) 34%,#b5d6c1);stroke-width:21;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.path-wire .dots{fill:none;stroke:color-mix(in srgb,var(--unit-a) 66%,#fff);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 19;filter:drop-shadow(0 1px 2px #0d241755);animation:pathFlow 3.6s linear infinite}
+.path-scene .lesson-node{box-sizing:border-box;width:84px;height:84px;min-width:84px;min-height:84px;padding:0;border:2px solid #ffffffd9;border-radius:50%;display:grid;place-items:center;align-content:center;overflow:visible;transform:translate(-50%,-50%);transform-origin:center center;backface-visibility:hidden;will-change:transform;box-shadow:0 8px 0 #20894b,0 13px 23px #102b1e35,inset 0 4px 0 #ffffffde,inset 0 -4px 0 #248a4c55}
+.path-scene .lesson-node:before{content:"";position:absolute;inset:7px 12px auto;height:13px;border-radius:50%;background:linear-gradient(90deg,#ffffff28,#ffffffb9,#ffffff28);filter:blur(1px);pointer-events:none}
+.path-scene .lesson-node .node-icon{position:relative;display:block;line-height:1;font-size:29px;margin:0;z-index:1}
+.path-scene .lesson-node:hover:not(.locked){transform:translate(-50%,-56%) scale(1.075);filter:saturate(1.15) drop-shadow(0 8px 10px #35b76655)}
+.path-scene .lesson-node:active:not(.locked){transform:translate(-50%,-47%) scale(.97)}
+.path-scene .lesson-node.locked,.path-scene .lesson-node.locked:hover{transform:translate(-50%,-50%);filter:grayscale(.12) opacity(.92)}
+.path-scene .lesson-node.current:after{content:"";position:absolute;box-sizing:border-box;inset:-9px;border:2px solid #65e895;border-radius:50%;pointer-events:none;transform-origin:center;animation:ringPulse 2.2s ease-out infinite}
+.path-scene .lesson-node.done{border-color:#fff6d9;box-shadow:0 8px 0 #bf861c,0 13px 23px #8e651f35,inset 0 4px 0 #ffffffdf,inset 0 -4px 0 #c58a2855}
+.path-scene .lesson-node.locked{border-color:#f6faf7;box-shadow:0 7px 0 #9eafa4,0 12px 20px #122c1d24,inset 0 4px 0 #ffffffd0}
+.path-scene .review-node{box-sizing:border-box;display:grid;place-items:center;line-height:1;border:3px solid #ffffffed;box-shadow:0 6px 0 #7054aa,0 11px 19px #34224a35,inset 0 3px 0 #ffffff88;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.path-scene .review-node:hover:not(:disabled){transform:translate(-50%,-55%) scale(1.08)}
+.path-scene .chest-node{box-sizing:border-box;filter:drop-shadow(0 5px 0 #a96e2c) drop-shadow(0 9px 10px #182b1d28);transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s}
+.path-scene .chest-node.ready:hover{transform:translate(-50%,-57%) scale(1.12)}
+.path-companion{z-index:4;will-change:transform}
+.path-companion .mascot-bubble{max-width:min(190px,42vw);border:1px solid color-mix(in srgb,var(--unit-a) 22%,var(--line));box-shadow:0 8px 20px #102b1e2a,0 2px 0 #ffffff20;backdrop-filter:blur(8px)}
+.lesson-preview-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow-y:auto;padding:22px 16px calc(104px + env(safe-area-inset-bottom));background:rgba(3,13,9,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:previewFadeIn .16s ease-out both}
+.node-popover{position:relative;inset:auto;left:auto;top:auto;transform:none;box-sizing:border-box;width:min(420px,100%);max-height:calc(100dvh - 132px);overflow:auto;margin:auto;padding:22px;border-radius:24px;background:linear-gradient(150deg,var(--panel),color-mix(in srgb,var(--unit-a) 7%,var(--panel)));border:1px solid color-mix(in srgb,var(--unit-a) 24%,var(--line));box-shadow:0 24px 70px #0005,0 7px 0 color-mix(in srgb,var(--unit-a) 16%,var(--line)),inset 0 1px 0 #ffffff42;animation:previewCardIn .24s cubic-bezier(.2,.85,.25,1) both}
+.node-popover .preview-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.node-popover .preview-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;color:#15552e;font-size:25px;background:linear-gradient(145deg,#b8f4c8,#4acb7a);box-shadow:0 5px 0 #219754,0 10px 20px #1d79432b,inset 0 3px 0 #ffffffc2}
+.node-popover .mini{font-size:10px;letter-spacing:1.1px;font-weight:1000;color:var(--deep);line-height:1.4}
+.node-popover h4{margin:3px 0 0;font-size:clamp(20px,4vw,24px);line-height:1.16;letter-spacing:-.5px}
+.node-popover p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.55}
+.node-popover .preview-best{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;margin:0 0 15px;border-radius:12px;background:var(--soft);color:var(--deep);font-size:11px;font-weight:900}
+.node-popover .row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:5px}
+.node-popover .close,.node-popover .preview-start{box-sizing:border-box;min-height:48px;border-radius:14px;font:inherit;font-size:13px;font-weight:1000;cursor:pointer}
+.node-popover .close{padding:0 16px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+.node-popover .preview-start{padding:0 19px;min-width:150px;box-shadow:0 4px 0 color-mix(in srgb,var(--deep) 60%,#173b23);transition:transform .18s,filter .18s,box-shadow .18s}
+.node-popover .preview-start:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 6px 0 color-mix(in srgb,var(--deep) 60%,#173b23)}
+.node-popover .preview-start:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--deep) 60%,#173b23)}
+@keyframes previewFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes previewCardIn{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:660px){
+ .path-scene .lesson-node{width:76px;height:76px;min-width:76px;min-height:76px}
+ .path-wire .under{stroke-width:18}
+ .path-wire .dots{stroke-width:6;stroke-dasharray:1 17}
+ .node-popover{width:min(420px,100%);padding:19px;border-radius:21px}
+ .node-popover .row{display:grid;grid-template-columns:minmax(72px,.7fr) minmax(145px,1.3fr);gap:8px}
+ .node-popover .close,.node-popover .preview-start{width:100%;min-width:0;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .path-wire .dots,.path-scene .lesson-node.current:after,.path-companion,.path-companion .mascot{animation:none!important}
+ .lesson-preview-overlay,.node-popover{animation:none!important}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -1969,27 +2020,36 @@ function pathRandom(t,s){
  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 }
 function buildPathPoints(t,s,count){
- const rnd=pathRandom(t,s),points=[],gap=100;
+ const rnd=pathRandom(t,s),points=[],gap=128;
+ let previousSide=0;
  for(let i=0;i<count;i++){
   let x;
   if(i===0)x=270;
-  else{
-   const side=i%2===1?-1:1;
-   const spread=105+rnd()*82;
-   x=270+side*spread;
-   if(rnd()<.18)x=270+(rnd()-.5)*90;
-   x=Math.max(112,Math.min(428,x));
+  else if(rnd()<.2){
+   x=270+(rnd()-.5)*118;
+   previousSide=0;
+  }else{
+   const side=previousSide===0?(rnd()<.5?-1:1):(rnd()<.22?previousSide:-previousSide);
+   previousSide=side;
+   const spread=132+rnd()*72;
+   x=270+side*spread+(rnd()-.5)*38;
   }
+  x=Math.max(104,Math.min(436,x));
   points.push({x,y:72+i*gap});
  }
- return {points,height:points[points.length-1].y+140};
+ return {points,height:points[points.length-1].y+190};
 }
 function pathCurve(points){
  if(!points.length)return '';
  let d='M '+points[0].x+' '+points[0].y;
- for(let i=1;i<points.length;i++){
-  const p=points[i-1],q=points[i],mid=(p.y+q.y)/2;
-  d+=' C '+p.x+' '+(p.y+34)+', '+q.x+' '+(q.y-34)+', '+q.x+' '+q.y;
+ const tension=1.48;
+ for(let i=0;i<points.length-1;i++){
+  const p=points[i],q=points[i+1],prev=points[i-1]||p,next=points[i+2]||q;
+  const c1x=p.x+(q.x-prev.x)/6*tension;
+  const c1y=p.y+(q.y-prev.y)/6*tension;
+  const c2x=q.x-(next.x-p.x)/6*tension;
+  const c2y=q.y-(next.y-p.y)/6*tension;
+  d+=' C '+c1x.toFixed(1)+' '+c1y.toFixed(1)+', '+c2x.toFixed(1)+' '+c2y.toFixed(1)+', '+q.x+' '+q.y;
  }
  return d;
 }
@@ -2036,17 +2096,33 @@ function unitMarkup(u,s){
   '</div></section>';
 }
 
-function closeLessonPreview(){const el=$('.node-popover');if(el)el.remove()}
+function closeLessonPreview(){
+ const layer=document.querySelector('.lesson-preview-overlay');
+ if(layer)layer.remove();
+ const legacy=document.querySelector('.node-popover');
+ if(legacy)legacy.remove();
+}
 
 function showLessonPreview(s,l){
  const d=lessonDone(track,s,l),lock=!unlocked(track,s,l);
  if(lock){toast(tr('Finish the previous lesson to unlock this one.','Selesaikan pelajaran sebelumnya untuk membuka yang ini.'));playSound('wrong');return}
  closeLessonPreview();
  const u=curriculumUnits(track)[s],label=lessonTitles[l],best=state.bestScores[doneId(track,s,l)];
- const scene=document.querySelectorAll('.path-scene')[s];if(!scene)return;
+ if(!document.querySelectorAll('.path-scene')[s])return;
+ const layer=document.createElement('div');
+ layer.className='lesson-preview-overlay';
+ layer.setAttribute('role','presentation');
  const pop=document.createElement('div');pop.className='node-popover';
- pop.innerHTML='<div class="mini">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+tr('LESSON','PELAJARAN')+' '+(l+1)+'</div><h4>'+label+'</h4><p>'+localUnitTitle(u.title)+' — '+(state.language==='id'?'Latihan untuk memperkuat pemahamanmu.':unitSubtitle(track,s))+'</p>'+(best!==undefined?'<div class="mini">'+tr('PERSONAL BEST','NILAI TERBAIK')+' · '+best+' / 8</div>':'')+'<div class="row"><button class="close" onclick="closeLessonPreview()">'+tr('Close','Tutup')+'</button><button class="btn" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?tr('Redo lesson','Ulangi pelajaran'):tr('Start lesson','Mulai pelajaran'))+' →</button></div>';
- scene.appendChild(pop);playSound('click');
+ pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
+ pop.setAttribute('aria-label',tr('Lesson preview','Pratinjau pelajaran'));
+ pop.innerHTML='<div class="preview-top"><span class="preview-mark">✦</span><div><div class="mini">'+tr('UNIT','UNIT')+' '+(s+1)+' · '+tr('LESSON','PELAJARAN')+' '+(l+1)+'</div><h4>'+label+'</h4></div></div><p>'+localUnitTitle(u.title)+' — '+(state.language==='id'?'Latihan untuk memperkuat pemahamanmu.':unitSubtitle(track,s))+'</p>'+(best!==undefined?'<div class="preview-best">🏅 '+tr('PERSONAL BEST','NILAI TERBAIK')+' · '+best+' / 8</div>':'')+'<div class="row"><button class="close" type="button" onclick="closeLessonPreview()">'+tr('Close','Tutup')+'</button><button class="btn preview-start" type="button" onclick="closeLessonPreview();startLesson('+s+','+l+')">'+(d?tr('Redo lesson','Ulangi pelajaran'):tr('Start lesson','Mulai pelajaran'))+' →</button></div>';
+ layer.appendChild(pop);
+ layer.addEventListener('click',e=>{if(e.target===layer)closeLessonPreview()});
+ layer.addEventListener('keydown',e=>{if(e.key==='Escape')closeLessonPreview()});
+ document.body.appendChild(layer);
+ const start=pop.querySelector('.preview-start');
+ if(start)requestAnimationFrame(()=>start.focus({preventScroll:true}));
+ playSound('click');
 }
 
 function closeModal(){const host=$('#modal');if(host)host.innerHTML=''}
