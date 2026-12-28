@@ -25,6 +25,11 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+          # A fresh name per retry prevents duplicate github-pages artifacts
+          # when GitHub Actions reruns a partially failed deployment job.
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
