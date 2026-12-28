@@ -413,7 +413,8 @@ const bank={
 
 const lessonTitles=['Learn','Practice','Build','Challenge','Mastery'];
 const nodeXY=[['50%','5.5%'],['29%','24%'],['71%','42.5%'],['29%','61%'],['50%','79.5%']];
-let audioCtx=null,toastTimer=null,currentVoiceAudio=null;
+let audioCtx=null,toastTimer=null,currentVoiceAudio=null,activeLessonTimer=null;
+function markDailyActivity(){const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');if(state.lastActive===today)return;const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),yesterday=[y.getFullYear(),String(y.getMonth()+1).padStart(2,'0'),String(y.getDate()).padStart(2,'0')].join('-');state.streak=state.lastActive===yesterday?(state.streak||0)+1:1;state.lastActive=today}
 function save(){localStorage.setItem(key,JSON.stringify(state));$('#xp').textContent=state.xp;$('#gems').textContent=state.gems;$('#streak').textContent=state.streak}
 function shell(html){$('#app').innerHTML='<div class="page">'+html+'</div>'}
 function toast(message){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
@@ -436,7 +437,7 @@ function sayLine(line,speaker){
  if(!src)return;
  try{if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{})}catch(e){}
 }
-function go(p){const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
+function go(p){if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}const f=$('#fade');f.classList.add('on');playSound('click');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})},210)}
 function welcome(){
  shell('<section class="welcome-shell"><div class="welcome-card"><div><div class="eyebrow">A LITTLE PROGRESS EVERY DAY</div><h1>Build your skills.<br>Unlock your world.</h1><p>Learn mathematics and programming through short challenges, colourful paths and friendly characters cheering you on.</p><div class="auth-options"><button class="auth-option" disabled title="Account authentication is not configured yet">G&nbsp; Continue with Google <span class="small">· setup needed</span></button><button class="auth-option" disabled title="Email verification is not configured yet">✉&nbsp; Continue with email <span class="small">· setup needed</span></button><button class="auth-option primary" onclick="startGuest()">Continue as a guest&nbsp; →</button></div><div class="auth-status">Guest progress is saved on this browser only. Google sign-in, email verification and cross-device sync need an authentication backend before they can be enabled.</div></div><div class="welcome-art">'+mascot('robot','Ready when you are!','')+'</div></div></section>');
 }
@@ -635,7 +636,7 @@ function olympiadPack(section,stage){
   numeric('A regular polygon has each exterior angle '+(360/(n+4))+'°. How many sides does it have?',n+4,'The exterior angles of a convex polygon sum to 360°.','quick'),
   mc('Two similar triangles have side ratio 2:3. What is their area ratio?',['2:3','4:9','6:9','8:27'],1,'Area scales as the square of the side ratio.','standard'),
   mc('The interior angles of a quadrilateral are 80°, 95°, 100° and x°. Find x.',['75°','85°','90°','95°'],1,'The interior angle sum is 360°; x = 85°.','quick'),
-  numeric('A chord is 8 cm long and 3 cm from the centre of a circle. Find the radius.',5,'The perpendicular from the centre bisects the chord: r² = 4² + 3².',' cm'),
+  numeric('A chord is 8 cm long and 3 cm from the centre of a circle. Find the radius.',5,'The perpendicular from the centre bisects the chord: r² = 4² + 3².',' cm','standard'),
   numeric('A triangle has side lengths 13, 14 and 15. Its area is…',84,'Heron’s formula gives √(21×8×7×6) = 84.','hard'),
   numeric('A right triangle has legs '+(3*n)+' and '+(4*n)+'. Find its hypotenuse.',5*n,'Use Pythagoras’ theorem.','quick'),
   mc('Opposite angles in a cyclic quadrilateral are…',['equal','supplementary','complementary','always 90°'],1,'Opposite angles in a cyclic quadrilateral add to 180°.','standard'),
@@ -815,15 +816,16 @@ function startLesson(s,l){
 let lessonHearts=5;
 function currentItems(){return lessonItems(track,unit,lesson)}
 function renderQuestion(){
+ if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
  const items=currentItems();
  if(q>=items.length){completeLesson(items);return}
  const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?10:it[4]==='hard'?300:25):0;
  const progress=(q/items.length)*100;
  const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' hearts remaining">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
  shell('<div class="lessonbox"><button class="tab" onclick="go(\'learn\')">← Learning path</button><div class="lesson-topline"><div class="eyebrow">'+lessonTitles[lesson].toUpperCase()+' · '+((bank[track]||bank.math)[unit].title)+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(track==='olympiad'?'THINK FAST':'KEEP YOUR STREAK')+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+(q%2===0?mascotMarkup('robot'):mascotMarkup('girl'))+'</div><div class="speech" id="feedback">Choose your answer.</div></div><div class="lesson-actions"><button class="btn hidden" id="next">Continue →</button></div></div>');
- let answered=false,remaining=seconds,timerId=null;
+ let answered=false,remaining=seconds;
  const finish=(choice,expired)=>{
-  if(answered)return;answered=true;if(timerId)clearInterval(timerId);
+  if(answered)return;answered=true;if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
   const correct=!expired&&choice===it[2];if(correct)score++;else lessonHearts=Math.max(0,lessonHearts-1);
   document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});
   if(!correct&&!expired){const wrong=document.querySelector('[data-answer="'+choice+'"]');if(wrong)wrong.classList.add('wrong')}
@@ -834,14 +836,14 @@ function renderQuestion(){
   $('#next').classList.remove('hidden');$('#next').textContent=lessonHearts===0?'See results →':'Continue →';
  };
  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer,false));
- if(timed){timerId=setInterval(()=>{remaining--;const el=$('#timer');if(el)el.textContent='⏱ '+remaining+'s';if(remaining<=0)finish(-1,true)},1000)}
- $('#next').onclick=()=>{if(timerId)clearInterval(timerId);if(lessonHearts===0){completeLesson(items,true);return}q++;renderQuestion()};
+ if(timed){activeLessonTimer=setInterval(()=>{remaining--;const el=$('#timer');if(el)el.textContent='⏱ '+remaining+'s';if(remaining<=0)finish(-1,true)},1000)}
+ $('#next').onclick=()=>{if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}if(lessonHearts===0){completeLesson(items,true);return}q++;renderQuestion()};
 }
 function completeLesson(items,failed){
  const id=doneId(track,unit,lesson);
  if(!failed&&!lessonDone(track,unit,lesson))state.done.push(id);
  const earned=failed?0:score*10+15;
- if(!failed){state.xp+=earned;state.gems+=5;playSound('complete');sayLine('aha','scilly')}
+ if(!failed){markDailyActivity();state.xp+=earned;state.gems+=5;playSound('complete');sayLine('aha','scilly')}
  save();
  shell('<div class="lessonbox finish-card"><div class="big-cup">'+(failed?'💪':'🏆')+'</div><div class="eyebrow">'+(failed?'ONE MORE TRY':'LESSON COMPLETE')+'</div><h1>'+(failed?'Keep practising!':'Star earned!')+'</h1><p class="muted">You answered '+score+' of '+items.length+' correctly.</p><h2>'+(failed?'You can retry this lesson.':'+'+earned+' XP · +5 gems')+'</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="go(\'learn\')">Back to path</button><button class="btn alt" onclick="startLesson('+unit+','+lesson+')">Try again</button></div></div>');
 }
