@@ -1593,75 +1593,7 @@ function completeLesson(items,failed){
  if(wasReview&&!failed){reviewMode=false;reviewQueue=null;reviewSources=[];}
 }
 function practice(){
- shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit a learning path or try a short hands-on programming exercise.</p><div class="practice-grid">'+
-  '<div class="practice-card"><div class="subjecticon">∑</div><h2>Core mathematics</h2><p class="muted">Numbers, algebra, geometry, functions and calculus.</p><button class="btn" onclick="subject=\'math\';track=\'core\';go(\'learn\')">Open math path →</button></div>'+
-  '<div class="practice-card"><div class="subjecticon">✦</div><h2>Olympiad mathematics</h2><p class="muted">Number theory, combinatorics, proof and problem solving.</p><button class="btn" onclick="subject=\'math\';track=\'olympiad\';go(\'learn\')">Open Olympiad path →</button></div>'+
-  '<div class="practice-card"><div class="subjecticon">⌘</div><h2>Programming paths</h2><p class="muted">Foundations, Python, JavaScript, C and mixed practice.</p><button class="btn" onclick="subject=\'coding\';track=\'coding\';go(\'learn\')">Open coding paths →</button></div>'+
-  '<div class="practice-card"><div class="subjecticon">{ }</div><h2>JavaScript playground</h2><p class="muted">Write a little code, run it and read the console output.</p><button class="btn" onclick="go(\'codelab\')">Open code lab →</button></div>'+
- '</div>');
-}
-const labExamples={
- starter:{label:'Variables and output',code:'const learner = "Skilltree";\nconst lessonsCompleted = 3;\nconsole.log("Welcome, " + learner + "!");\nconsole.log("Lessons completed:", lessonsCompleted);'},
- loops:{label:'Loops and totals',code:'const scores = [7, 9, 8, 10];\nlet total = 0;\n\nfor (const score of scores) {\n  total += score;\n}\n\nconsole.log("Total:", total);\nconsole.log("Average:", total / scores.length);'},
- functions:{label:'Functions',code:'function rectangleArea(width, height) {\n  return width * height;\n}\n\nconst area = rectangleArea(8, 5);\nconsole.log("Area:", area);'},
- arrays:{label:'Arrays and filtering',code:'const numbers = [3, 12, 5, 18, 7, 20];\nconst largeNumbers = numbers.filter((number) => number >= 10);\nconsole.log("All numbers:", numbers);\nconsole.log("Numbers at least 10:", largeNumbers);'}
-};
-function escapeCodeHTML(value){return String(value).replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]))}
-function codeLab(){
- const current=labExamples[activeLabExample]||labExamples.starter;
- shell('<button class="tab" onclick="go(\'practice\')">← Practice</button><div class="eyebrow" style="margin-top:18px">HANDS-ON PRACTICE</div><h1>JavaScript playground</h1><p class="muted">Edit the example, press Run, and inspect the output. Your code runs locally in a separate worker; it is not uploaded.</p>'+
-  '<section class="code-lab"><div class="code-toolbar"><label for="labExample" class="eyebrow">CHOOSE AN EXAMPLE</label><select id="labExample" class="code-select">'+Object.entries(labExamples).map(([key,item])=>'<option value="'+key+'" '+(key===activeLabExample?'selected':'')+'>'+item.label+'</option>').join('')+'</select></div>'+
-  '<textarea id="labEditor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off">'+escapeCodeHTML(current.code)+'</textarea>'+
-  '<div class="code-toolbar"><div class="small muted">JavaScript · console output</div><div style="display:flex;gap:9px"><button class="btn alt" id="resetLab">Reset</button><button class="btn" id="runLab">▶ Run code</button></div></div>'+
-  '<div class="console-box"><div class="console-head"><span>Console</span><span id="consoleState">READY</span></div><div class="console-output" id="consoleOutput">Press Run code to see what your program does.</div></div>'+
-  '<div class="lab-hint">This beginner sandbox supports JavaScript logic and console output. It has no access to the Skilltree page or its saved progress, and runs with a short time limit.</div></section>');
- $('#labExample').onchange=()=>{activeLabExample=$('#labExample').value;$('#labEditor').value=labExamples[activeLabExample].code;$('#consoleOutput').textContent='Example loaded. Press Run code.';$('#consoleState').textContent='READY';$('#consoleOutput').classList.remove('error')};
- $('#resetLab').onclick=()=>{$('#labEditor').value=labExamples[activeLabExample].code;$('#consoleOutput').textContent='Example reset. Press Run code.';$('#consoleState').textContent='READY';$('#consoleOutput').classList.remove('error');playSound('click')};
- $('#runLab').onclick=runLabCode;
-}
-function runLabCode(){
- const editor=$('#labEditor'),output=$('#consoleOutput'),status=$('#consoleState');
- if(!editor||!output||!status)return;
- const source=editor.value;
- if(source.length>8000){output.textContent='This playground accepts code up to 8,000 characters.';output.classList.add('error');status.textContent='LIMIT';return}
- if(labWorker){labWorker.terminate();labWorker=null}
- if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
- output.textContent='Running…';output.classList.remove('error');status.textContent='RUNNING';
- const workerSource=[
-  'self.fetch=undefined;self.XMLHttpRequest=undefined;self.WebSocket=undefined;self.importScripts=undefined;self.Worker=undefined;',
-  'self.onmessage=function(event){',
-  ' const lines=[];',
-  ' const format=value=>{if(typeof value==="string")return value;try{const result=JSON.stringify(value);return result===undefined?String(value):result}catch(error){return String(value)}};',
-  ' const safeConsole={log:(...args)=>lines.push(args.map(format).join(" ")),error:(...args)=>lines.push("ERROR: "+args.map(format).join(" ")),warn:(...args)=>lines.push("WARNING: "+args.map(format).join(" "))};',
-  ' try{',
-  '  const runner=new Function("console","fetch","XMLHttpRequest","WebSocket","importScripts","Worker","document","window","parent","top","self",event.data);',
-  '  runner(safeConsole,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined);',
-  '  self.postMessage({ok:true,lines:lines});',
-  ' }catch(error){self.postMessage({ok:false,lines:lines,error:error&&error.message?error.message:String(error)})}',
-  '};'
- ].join("\n");
- try{
-  const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
-  labWorker=new Worker(url);URL.revokeObjectURL(url);
-  labWorker.onmessage=event=>{
-   if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
-   const data=event.data||{},lines=data.lines||[];
-   output.textContent=(lines.length?lines.join("\n"):'Program finished. No console output was produced.')+(data.ok?'':'\n'+(data.error||'An error occurred.'));
-   output.classList.toggle('error',!data.ok);status.textContent=data.ok?'DONE':'ERROR';
-   labWorker.terminate();labWorker=null;
-  };
-  labWorker.onerror=event=>{
-   if(labTimeout){clearTimeout(labTimeout);labTimeout=null}
-   output.textContent='Could not run this code: '+(event.message||'Worker error');output.classList.add('error');status.textContent='ERROR';
-   if(labWorker){labWorker.terminate();labWorker=null}
-  };
-  labWorker.postMessage(source);
-  labTimeout=setTimeout(()=>{
-   if(labWorker){labWorker.terminate();labWorker=null}
-   output.textContent='Stopped after 1.5 seconds. Check for a loop that never ends or code that takes too long.';
-   output.classList.add('error');status.textContent='STOPPED';labTimeout=null;
-  },1500);
- }catch(error){output.textContent='Your browser could not start the code sandbox: '+error.message;output.classList.add('error');status.textContent='ERROR'}
+ shell('<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit old ideas, strengthen tricky topics and keep your memory fresh.</p><div class="grid"><div class="card"><div class="subjecticon">↻</div><h2>Memory mix</h2><p class="muted">A short review made from lessons you have already completed. Questions you missed come back first.</p><button class="btn" onclick="startSmartReview()">Start memory review</button></div><div class="card"><div class="subjecticon">∑</div><h2>Mathematics</h2><p class="muted">Numbers, algebra, geometry and olympiad thinking.</p><button class="btn alt" onclick="subject=\'math\';track=\'core\';go(\'learn\')">Open math path</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Programming</h2><p class="muted">Foundations, Python, JavaScript and C.</p><button class="btn alt" onclick="subject=\'coding\';track=\'coding\';go(\'learn\')">Open coding path</button></div></div>');
 }
 function league(){
  shell('<div class="eyebrow">WEEKLY LEAGUE</div><h1>Leaderboard</h1><div class="card"><h2>Learn alongside others</h2><p class="muted">Guest progress is saved only in this browser and is not eligible for leaderboard placement. A real account and ranking service must be connected before live leagues can work.</p><button class="btn" onclick="go(\'profile\')">Account settings</button></div>');
