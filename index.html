@@ -72,7 +72,7 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .unitbar h3{font-size:20px;margin:1px 0 0;color:white;letter-spacing:-.5px}
 .unitbar p{margin:3px 0 0;color:#eaffed;font-size:12px;opacity:.9}
 .unit-emblem{width:48px;height:48px;border-radius:16px;background:#ffffff22;border:1px solid #ffffff4a;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 2px 0 #ffffff45;z-index:1;flex:none}
-.path-scene{position:relative;width:min(100%,600px);height:690px;margin:0 auto;isolation:isolate}
+.path-scene{position:relative;width:min(100%,600px);height:690px;margin:0 auto;isolation:isolate;overflow:hidden}
 .path-wire{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
 .path-wire .under{fill:none;stroke:var(--path-under);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
 .path-wire .dots{fill:none;stroke:var(--path-dots);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 17;animation:pathFlow 2.8s linear infinite}
@@ -86,6 +86,13 @@ body.dark{--bg:#101b15;--panel:#1a2a20;--ink:#f0f8f1;--muted:#a4b4a8;--line:#2e4
 .lesson-node.done{background:linear-gradient(155deg,#fff0a4,#f9cd5c 58%,#eaae35);color:#79520c;box-shadow:0 8px 0 #c78f25,0 12px 19px #9b6c1b25,inset 0 4px 0 #ffffffb8}
 .lesson-node.locked{background:linear-gradient(155deg,#e7ece8,#c9d3cb);color:#819087;box-shadow:0 7px 0 #a9b7ad,0 10px 16px #253a2c10,inset 0 4px 0 #ffffffa9;cursor:not-allowed;filter:saturate(.6)}
 .lesson-node.current{animation:nodePulse 2.2s ease-in-out infinite}
+.lesson-node:focus-visible{outline:4px solid #fff;outline-offset:5px}
+.path-scene:before{content:"";position:absolute;inset:10% 5%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,#ffffff80,transparent 55%);opacity:.35}
+.dark .path-scene:before{opacity:.08}
+.unitbar .eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:1000}
+.unitbar{box-shadow:inset 0 -1px 0 #ffffff22}
+@media(max-width:660px){.path-scene{height:660px}.lesson-node{width:76px;height:72px}}
+
 .lesson-node.current:after{content:"";position:absolute;inset:-9px;border:3px solid #5dd47e;border-radius:50%;opacity:.65;animation:ringPulse 2s ease-out infinite}
 .lesson-node.locked:hover{transform:translateX(-50%)}
 @keyframes nodePulse{50%{filter:drop-shadow(0 0 12px #55d7789c)}}
@@ -412,6 +419,19 @@ const bank={
   ]}
  ]
 };
+const programmingTracks=['coding','python','javascript','c','mixed'];
+const programmingUnitTitles={
+ coding:['Programming foundations','Control flow and iteration','Functions and data','Algorithms and quality'],
+ python:['Python foundations','Conditions and loops','Functions and collections','Files, errors and objects'],
+ javascript:['JavaScript foundations','Control flow and iteration','Functions, arrays and objects','Browser programming and APIs'],
+ c:['C fundamentals','Control flow and functions','Arrays and strings','Pointers and memory'],
+ mixed:['Programming foundations','Control flow and loops','Data structures','Algorithms and software quality']
+};
+for(const t of programmingTracks){
+ const seed=bank[t][0].items;
+ bank[t]=programmingUnitTitles[t].map(title=>({title,items:seed}));
+}
+
 
 const lessonTitles=['Learn','Practice','Build','Challenge','Mastery'];
 const nodeXY=[['50%','5.5%'],['29%','24%'],['71%','42.5%'],['29%','61%'],['50%','79.5%']];
@@ -608,7 +628,7 @@ function olympiadPack(section,stage){
    numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
    mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3, so the number is '+(10*(n+1)+(n+4))+'.','standard'),
    numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
-   numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+m+'.',least+1,'It is one more than the least common multiple of 12 and '+m+'.','standard'),
+   numeric('Find the smallest integer greater than the largest divisor that leaves remainder 1 on division by 2, 3, 4 and '+m+'.',least+1,'It is one more than the least common multiple of 12 and '+m+'.','standard'),
    mc('A fair coin is tossed four times. What is the probability of exactly one head?',['1/4','1/8','3/8','1/2'],0,'There are four choices for the position of the head among 16 equally likely outcomes.','standard'),
    numeric('Find the sum of integers from 1 to '+(40+10*n)+' that are not divisible by 5.',(40+10*n)*(41+10*n)/2-5*(Math.floor((40+10*n)/5))*(Math.floor((40+10*n)/5)+1)/2,'Subtract the sum of multiples of 5 from the triangular sum.','hard'),
    mc('Which prime-factor pattern gives exactly 12 positive divisors?',['p¹¹','p⁵q','p²qr','p³q²'],2,'The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','hard')
@@ -722,8 +742,143 @@ function codePack(t,stage){
    mc('What is the goal of refactoring?',['Improve code structure without changing behaviour','Add random outputs','Remove all tests','Change the programming language'],0,'Refactoring improves internal structure while preserving behaviour.')
   ]
  ];
+ const qx=(q,a,c,e)=>mc(q,a,c,e);
+ const extraSeq=[
+  [
+   qx('What is a nested conditional?',['A condition placed inside another conditional','A loop inside a function','A variable with two values','A comment block'],0,'The inner decision is evaluated only within the outer branch.'),
+   qx('When should an else-if branch be used?',['To test another condition when earlier ones failed','To repeat the same block forever','To declare a function','To end the program'],0,'An else-if chain checks further alternatives.'),
+   qx('What does a guard clause do?',['Handles an early exit for a condition','Creates a loop','Declares a data type','Sorts a collection'],0,'Guard clauses handle special cases early and reduce nesting.'),
+   qx('What is the result of (true AND false) OR true?',['true','false','undefined','An error'],0,'AND is evaluated before OR: false OR true is true.'),
+   qx('What is the logical opposite of (x > 5)?',['x >= 5','x < 5','x == 5','x != 5'],1,'The negation of greater than five is less than or equal to five; among these, x < 5 is not the exact opposite.'),
+   qx('Which test checks that a number is between 1 and 10 inclusive?',['x > 1 AND x < 10','x >= 1 AND x <= 10','x < 1 OR x > 10','x == 1 OR x == 10'],1,'Both boundary values must be included.'),
+   qx('What is a truth table used for?',['Showing the output of logical expressions for input combinations','Sorting numbers','Displaying a list','Declaring a function'],0,'Truth tables systematically list Boolean input combinations and results.'),
+   qx('What is the main risk of using assignment where equality was intended?',['The variable may be changed instead of compared','The program becomes a comment','The loop always stops','The file is renamed'],0,'Assignment changes a value; comparison tests a relationship.')
+  ],
+  [
+   qx('What is a sentinel value?',['A special value used to signal stopping or a special state','The first element in every array','A function parameter','A compiler warning'],0,'A sentinel marks a condition such as the end of input.'),
+   qx('A loop counter starts at 0 and increases by 1 while it is less than 4. How many iterations occur?',['3','4','5','0'],1,'The counter takes the values 0, 1, 2 and 3.'),
+   qx('What is an accumulator?',['A variable that keeps a running total or result','A loop that never ends','A string index','A class constructor'],0,'An accumulator is updated repeatedly to combine values.'),
+   qx('What is the difference between break and continue?',['break exits a loop; continue skips to its next iteration','They always do the same thing','break skips one iteration; continue exits all loops','Neither affects loops'],0,'They change the current loop in different ways.'),
+   qx('How many times does an inner loop run if it executes 3 times for each of 4 outer iterations?',['7','9','12','16'],2,'The inner body runs 3 × 4 = 12 times.'),
+   qx('What is an off-by-one error most likely to affect?',['Loop boundaries and array indices','A variable name style','A comment','The colour of a button'],0,'Incorrect start or stop boundaries often cause one extra or missing iteration.'),
+   qx('Which is a good way to avoid an accidental endless loop?',['Ensure the loop condition can eventually become false','Remove the loop body','Use more global variables','Never change the counter'],0,'The loop must make progress toward its stopping condition.'),
+   qx('What does iterating over a collection mean?',['Visiting its elements in sequence','Deleting the collection','Changing its type','Compiling the collection'],0,'Iteration processes collection elements one at a time.')
+  ],
+  [
+   qx('What is a default parameter value?',['A value used when an argument is omitted','A global variable','A return type','A loop counter'],0,'Default values provide fallback arguments.'),
+   qx('What is a pure function?',['A function whose result depends only on its inputs and has no side effects','A function with no parameters ever','A function that prints text only','A function that calls itself'],0,'Pure functions are predictable and do not change external state.'),
+   qx('What is a side effect?',['A change outside the function result, such as modifying shared state','A type of parameter','A syntax rule','An array index'],0,'Side effects include modifying external variables, files or the DOM.'),
+   qx('Why should functions have clear names?',['Names communicate intent and make code easier to understand','They reduce the number of bits in every value','They prevent all runtime errors','They replace testing'],0,'Descriptive names make function purpose easier to recognise.'),
+   qx('What does a return statement usually do?',['Ends the function and sends a result to its caller','Repeats the current loop','Declares a class','Imports a module'],0,'return transfers control back to the caller.'),
+   qx('What is variable scope?',['The region in which a variable name can be accessed','The number of values in a list','The speed of a function','The order of imports'],0,'Scope determines where a binding is visible.'),
+   qx('Why avoid changing global state from many functions?',['It makes behaviour harder to track and test','It always slows down arithmetic','It prevents functions from returning','It removes all local variables'],0,'Shared mutable state creates hidden dependencies.'),
+   qx('What is recursion?',['A function solving a problem by calling itself on a smaller instance','A function that never ends by definition','A loop with a counter','A list of functions'],0,'Recursive solutions need a base case and progress toward it.')
+  ],
+  [
+   qx('What does an array index represent?',['The position of an element','The total memory in a computer','The element data type','The array name'],0,'An index identifies a position in an ordered collection.'),
+   qx('What is the typical time complexity of reading an array element by index?',['O(1)','O(log n)','O(n)','O(n²)'],0,'Direct indexing takes constant time in a standard array.'),
+   qx('What does append or push usually do?',['Adds an element to the end of a collection','Removes the first element','Sorts all elements','Reverses the collection'],0,'These methods add an element at the end of common list/array types.'),
+   qx('What does a slice usually represent?',['A selected range of elements','A sorted copy only','A memory address','A function return type'],0,'Slicing selects a portion of a sequence.'),
+   qx('What is a two-dimensional array often used to model?',['A grid or table','A single Boolean','A function call','A comment'],0,'Rows and columns make a grid representation.'),
+   qx('What does an empty collection contain?',['Zero elements','One null element always','Only strings','An invalid type'],0,'An empty collection has length zero.'),
+   qx('What is a common reason to use a linked list instead of an array?',['Frequent insertions and removals when node positions are known','Fast random access by index','Storing only fixed-size numbers','Sorting without comparisons'],0,'Linked lists can insert or remove by changing links without shifting a whole array.'),
+   qx('What is a common array boundary mistake?',['Accessing an index outside the valid range','Reading the first element','Using a loop','Storing a number'],0,'Valid indices usually range from 0 to length minus one.')
+  ],
+  [
+   qx('What does a dictionary or map store?',['Key-value pairs','Only an ordered string','Loop conditions','Function definitions'],0,'Keys are used to retrieve associated values.'),
+   qx('What must be true of keys in a typical map?',['They must be unique within that map','They must all be numbers','They must be sorted alphabetically','They cannot be strings'],0,'A key identifies one associated value at a time.'),
+   qx('What is a set useful for?',['Keeping unique values and checking membership','Preserving every duplicate in sequence','Representing a single variable only','Storing function code'],0,'Sets are designed around uniqueness and membership.'),
+   qx('Which structure naturally represents parent-child relationships?',['Tree','Queue','Stack','String'],0,'Trees represent hierarchical data.'),
+   qx('Which structure is commonly used to model social connections or routes?',['Graph','Boolean','Scalar','Comment'],0,'Graphs represent entities as vertices and relationships as edges.'),
+   qx('What does a queue remove first?',['The earliest item added','The latest item added','The smallest value only','A random item'],0,'A queue normally follows first-in, first-out order.'),
+   qx('What does a stack remove first?',['The latest item added','The earliest item added','The middle item','A random item'],0,'A stack follows last-in, first-out order.'),
+   qx('What is a hash table designed for?',['Efficient key-based lookup on average','Drawing pictures','Repeating loops','Managing screen layout'],0,'Hash tables use a hash function to find a storage location for a key.')
+  ],
+  [
+   qx('What does linear search do?',['Checks elements one at a time','Always divides the range in half','Requires a tree','Sorts before every comparison'],0,'Linear search scans the sequence until a match is found or it ends.'),
+   qx('What condition does binary search require?',['The data must be sorted','All values must be negative','There must be an even number of values','Every value must be unique'],0,'Binary search relies on order to discard half the search range each step.'),
+   qx('What is the typical time complexity of binary search?',['O(1)','O(log n)','O(n)','O(n²)'],1,'Each step halves the remaining search interval.'),
+   qx('What is the worst-case time complexity of linear search?',['O(1)','O(log n)','O(n)','O(n²)'],2,'In the worst case, every element is checked.'),
+   qx('What is a base case in recursion?',['A condition that stops further recursive calls','A global variable','The largest possible input','A sorting method'],0,'The base case prevents recursion from continuing forever.'),
+   qx('What is algorithm correctness?',['The algorithm produces results that meet its specification','The code uses short variable names','The code has no comments','The program is always the fastest'],0,'Correctness means it solves the stated problem for valid inputs.'),
+   qx('What does Big O notation describe?',['How resource use grows with input size','The exact time on one laptop','The number of source files','The number of comments'],0,'Big O captures asymptotic growth as input size increases.'),
+   qx('Why compare algorithms on large inputs?',['Growth rates become more important as input size increases','Large inputs always make every algorithm equal','Small inputs are never valid','It removes the need for correctness'],0,'Scalability matters as the amount of data grows.')
+  ],
+  [
+   qx('Which sorting algorithm repeatedly compares adjacent elements and swaps them when out of order?',['Bubble sort','Binary search','Depth-first search','Hashing'],0,'Bubble sort repeatedly swaps adjacent out-of-order values.'),
+   qx('Which sorting algorithm repeatedly selects the smallest remaining item?',['Selection sort','Merge sort','Binary search','Breadth-first search'],0,'Selection sort chooses the minimum from the unsorted region.'),
+   qx('What is a major idea behind merge sort?',['Divide the data, sort parts, then merge them','Swap only adjacent items forever','Choose a random pivot once','Search for one value only'],0,'Merge sort is a divide-and-conquer sorting algorithm.'),
+   qx('What is the usual average time complexity of merge sort?',['O(1)','O(log n)','O(n log n)','O(n²)'],2,'Merge sort divides the input and merges across logarithmic levels.'),
+   qx('What is a stable sorting algorithm?',['One that preserves the relative order of equal-key elements','One that never changes the input','One that uses no memory','One that sorts only numbers'],0,'Stability preserves the order of elements with equal keys.'),
+   qx('What is an in-place algorithm?',['One that uses a small amount of extra memory relative to input size','One that runs only on a phone','One that never modifies data','One that uses a database'],0,'In-place algorithms use little extra storage.'),
+   qx('Why might a built-in sorting method be preferable?',['It is usually tested, optimised and maintained','It always uses zero memory','It never has edge cases','It works without comparisons'],0,'Standard library implementations are typically robust and efficient.'),
+   qx('What does a comparator determine?',['The ordering relationship between two elements','The number of files','The screen size','The loop count'],0,'A comparator defines how two values should be ordered.')
+  ],
+  [
+   qx('What is a unit test?',['A test of a small piece of behaviour','A test of every user at once','A compiler option','A code comment'],0,'Unit tests focus on small units such as functions or classes.'),
+   qx('What is an assertion used for in a test?',['Checking that an expected condition is true','Creating an input file','Sorting test names','Skipping all test cases'],0,'Assertions fail when actual behaviour differs from expectations.'),
+   qx('What is an edge case?',['An unusual or boundary input','The most typical input only','A random code style','A compiler version'],0,'Edge cases explore boundaries and unusual conditions.'),
+   qx('What is regression testing?',['Checking that a change has not broken existing behaviour','Testing only the first line','Removing old tests','Measuring screen brightness'],0,'Regression tests protect behaviour that used to work.'),
+   qx('What is a good debugging first step?',['Reproduce the problem reliably','Rewrite the entire program immediately','Delete the tests','Ignore the error message'],0,'A repeatable reproduction narrows the cause.'),
+   qx('What is a useful bug report?',['Steps to reproduce, expected result and actual result','Only the developer’s opinion','A screenshot of the desktop only','A list of unrelated ideas'],0,'Clear reproduction steps and expected-versus-actual behaviour help isolate defects.'),
+   qx('Why test boundary values?',['Errors often occur at minimums, maximums and empty inputs','They always run faster','They replace ordinary tests','They guarantee the program is correct'],0,'Boundary tests catch off-by-one and range handling mistakes.'),
+   qx('What is code review useful for?',['Finding issues and improving clarity before changes are merged','Replacing all automated tests','Making the code longer','Changing the programming language'],0,'Review gives another perspective on correctness and maintainability.')
+  ],
+  [
+   qx('What is an exception?',['An event that interrupts normal program flow','A type of loop','A variable name','A sorting method'],0,'Exceptions report unusual conditions during execution.'),
+   qx('Why handle errors near the appropriate boundary?',['To respond meaningfully without hiding unrelated failures','To ignore every error','To disable testing','To make all functions global'],0,'Good error handling turns failures into understandable outcomes.'),
+   qx('What is a finally block commonly used for?',['Cleanup that should happen whether an error occurs or not','Running only when the program starts','Declaring a new class','Sorting a list'],0,'Finally blocks are useful for cleanup such as releasing resources.'),
+   qx('Why validate user input?',['To check that it meets expected rules before using it','To make input longer','To remove all error messages','To ensure every user types the same thing'],0,'Validation catches missing, malformed or out-of-range values.'),
+   qx('What should a program do when a required file cannot be opened?',['Handle the failure and show or record a useful error','Pretend the file was read','Delete the folder','Continue using uninitialised data'],0,'Failure should be handled explicitly rather than ignored.'),
+   qx('What is a resource leak?',['A resource such as a file or memory allocation is not released','A variable has too many letters','A test has no assertion','An array is sorted'],0,'Unreleased resources can accumulate and degrade program behaviour.'),
+   qx('What is defensive programming?',['Checking assumptions and handling invalid states deliberately','Writing code without tests','Avoiding all functions','Using only global variables'],0,'Defensive checks make code more resilient to unexpected inputs.'),
+   qx('Why avoid catching every error with no action?',['It can hide the real cause and leave the program in a bad state','It makes programs safer automatically','It guarantees no bugs','It improves the user interface'],0,'Silently swallowing errors makes failures harder to diagnose.')
+  ],
+  [
+   qx('What is a module?',['A reusable file or package of code','A loop counter','A keyboard layout','A Boolean operator'],0,'Modules group code so it can be imported and reused.'),
+   qx('Why separate code into modules?',['To organise related functionality and reduce coupling','To make every variable global','To avoid naming functions','To stop tests from running'],0,'Modules make a project easier to navigate and maintain.'),
+   qx('What is an API?',['A defined interface for software components to communicate','A graphics card','A programming language only','A text editor'],0,'APIs specify how one component can use another.'),
+   qx('What does HTTP GET usually request?',['A representation of a resource','Deletion of a resource','A password reset only','A stylesheet compilation'],0,'GET requests a representation of a resource.'),
+   qx('Why should an application not expose secret API keys in public client code?',['Anyone can inspect and reuse them','It makes buttons smaller','It slows down loops','It changes the page layout'],0,'Public client code is visible to users; secrets belong on a protected server.'),
+   qx('What is JSON commonly used for?',['Representing structured data as text','Styling buttons','Compiling source code','Storing only images'],0,'JSON is a text format for structured data exchange.'),
+   qx('What is a dependency?',['External code or a package that a project relies on','A loop stopping rule','A local variable','A test result only'],0,'Dependencies provide functionality used by the project.'),
+   qx('What is version control used for?',['Tracking changes and collaborating on code','Changing font sizes','Running a browser only','Replacing documentation'],0,'Version control records project history and supports collaboration.')
+  ],
+  [
+   qx('What is an invariant in a loop?',['A condition that remains true throughout the relevant iterations','A random counter','A syntax error','A file name'],0,'Loop invariants help reason about correctness.'),
+   qx('What is decomposition in problem solving?',['Breaking a complex problem into smaller parts','Combining all files into one line','Removing every test','Changing input values randomly'],0,'Decomposition makes complex tasks easier to reason about.'),
+   qx('What is abstraction?',['Hiding unnecessary details behind a simpler interface','Adding more global variables','Repeating every instruction','Replacing algorithms with comments'],0,'Abstraction exposes essential behaviour while hiding implementation detail.'),
+   qx('What is a precondition?',['A condition expected to be true before an operation runs','A condition after a function ends','A compiler version','A list index'],0,'Preconditions describe what callers must provide.'),
+   qx('What is a postcondition?',['A condition expected to be true after an operation completes','The first loop iteration','A variable declaration','A type of database'],0,'Postconditions describe what the operation guarantees.'),
+   qx('Why document a public function?',['To explain its purpose, inputs, outputs and constraints','To replace its implementation','To hide how it behaves','To add unrelated information'],0,'Documentation helps callers use the function correctly.'),
+   qx('What is maintainability?',['How easily software can be understood, fixed and changed','How bright the screen is','How many users are online','How large the font is'],0,'Maintainable code supports safe future changes.'),
+   qx('What is a useful sign that a lesson-sized programming project is well scoped?',['It has a clear goal and testable completion criteria','It includes every possible feature','It has no error handling','It avoids user feedback'],0,'Clear scope keeps work manageable and measurable.')
+  ],
+  [
+   qx('What does O(1) mean?',['Constant time with respect to input size','One second exactly','One line of code','A loop with one iteration always'],0,'Constant time does not grow with input size in the model.'),
+   qx('Which growth rate is generally faster for large n?',['O(n)','O(n²)','They are always equal','O(1)'],1,'Quadratic growth eventually exceeds linear growth.'),
+   qx('What does space complexity measure?',['How extra memory use grows with input size','How many buttons are on screen','The size of source comments','The program download speed'],0,'Space complexity describes memory requirements.'),
+   qx('Why can an algorithm with fewer steps still run slower in practice?',['Constant factors and hardware effects also matter','Big O always predicts exact milliseconds','The operating system ignores algorithms','Variables decide all timing'],0,'Asymptotic growth omits constant factors and practical effects.'),
+   qx('What is a trade-off in algorithm design?',['Improving one aspect may worsen another, such as memory versus speed','Every algorithm has identical costs','A syntax rule','A type of loop'],0,'Designers balance time, space and implementation complexity.'),
+   qx('What is profiling used for?',['Measuring where a program spends time or resources','Changing a function name','Creating test data only','Compiling documentation'],0,'Profiling measures performance to identify bottlenecks.'),
+   qx('Why optimise only after measuring?',['It avoids spending effort on code that is not a real bottleneck','It prevents all regressions','It makes code shorter automatically','It removes the need for tests'],0,'Measurement guides optimisation toward meaningful improvements.'),
+   qx('What should happen after a performance optimisation?',['Re-run correctness tests and measure again','Delete the tests','Assume the result is correct','Remove the documentation'],0,'Optimisation can introduce bugs, so verify correctness and performance.')
+  ],
+  [
+   qx('What is a command-line argument?',['A value passed to a program when it starts','A comment in a source file','A return type','A loop variable only'],0,'Arguments let users configure program execution.'),
+   qx('What is configuration data?',['Settings that control how a program behaves','Only source code comments','A CPU instruction','An array index'],0,'Configuration keeps adjustable settings separate from core logic.'),
+   qx('Why keep secrets out of a source repository?',['A repository may be visible or copied by others','It changes the code syntax','It prevents compilation','It makes tests slower'],0,'Secrets should be managed through protected environment settings or secret stores.'),
+   qx('What is a README commonly used for?',['Explaining what a project does and how to run it','Storing compiled graphics only','Replacing source files','Declaring a variable'],0,'A README introduces the project and basic setup instructions.'),
+   qx('What is a continuous integration check?',['An automated build or test run triggered by changes','A manual colour theme','A database table','A code comment'],0,'CI checks project health as changes are pushed.'),
+   qx('What should a small program do when an operation succeeds?',['Provide a clear result or confirmation','Hide all results','Delete its input','Print a stack trace'],0,'Useful feedback tells the user what happened.'),
+   qx('What is the value of a minimum reproducible example?',['It isolates the smallest code and input that still show the problem','It includes the whole project every time','It removes the error','It replaces debugging'],0,'A minimal example reduces noise while preserving the issue.'),
+   qx('What makes a good first version of a project?',['A small working slice that can be tested and improved','Every imagined feature at once','No user-visible result','A design with no implementation'],0,'A small complete slice provides a dependable starting point.')
+  ]
+ ];
+ seq.push(...extraSeq);
+
  const base=seq[stage%seq.length].map(x=>x.slice());
- if(lang!=='all'){
+ if(lang!=='all'&&stage<5){
   const name=lang==='python'?'Python':lang==='javascript'?'JavaScript':'C';
   base[0][0]=name+': which value represents true or false?';
   base[1][0]=name+': which structure chooses between paths?';
@@ -769,7 +924,7 @@ function mascot(type,message,extra){
 function sectionTheme(i){return i%5}
 function unitMarkup(u,s){
  const done=Array.from({length:5},(_,l)=>lessonDone(track,s,l)).filter(Boolean).length;
- const positions=[['50%', '0%'],['29%','18.5%'],['71%','37.5%'],['29%','56.5%'],['50%','75%']];
+ const positions=[['50%','0.1%'],['29%','20.5%'],['71%','39.8%'],['29%','59.1%'],['50%','78.3%']];
  const icons=['✦','▤','⚙','★','♛'];
  const nodes=positions.map((p,l)=>{
   const d=lessonDone(track,s,l),lock=!unlocked(track,s,l),cl=d?'done':lock?'locked':'current';
@@ -781,7 +936,7 @@ function unitMarkup(u,s){
  return '<section class="unit" style="--unit-a:'+palette[s%5]+';--unit-b:'+palette[(s+1)%5]+'">'+
   '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+' · '+done+' / 5 STARS</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><div class="unit-emblem">'+(['🌱','🧩','📐','🚀','🏆'][s%5])+'</div></div>'+
   '<div class="path-scene">'+
-   '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 35 C420 75 420 145 270 177 C120 210 120 270 270 307 C420 345 420 405 270 437 C120 470 120 535 270 567"/><path class="dots" d="M270 35 C420 75 420 145 270 177 C120 210 120 270 270 307 C420 345 420 405 270 437 C120 470 120 535 270 567"/></svg>'+
+   '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/><path class="dots" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/></svg>'+
    '<span class="path-star" style="left:15%;top:18%">✦</span><span class="path-star" style="right:14%;top:53%;animation-delay:-1s">✧</span>'+
    mascot('robot','Aha! Keep going.','')+mascot('girl','You’ve got this!','')+
    nodes+'<div class="reward-chest" aria-label="Unit reward">🎁</div>'+
@@ -792,11 +947,11 @@ function unitSubtitle(t,s){
  const hints={
   math:['Build number confidence with fractions, factors and percentages.','Turn patterns and expressions into equations you can solve.','Explore shapes, angles, area, volume and measurement.','Use ratios, rates and proportional relationships.','Master percentage change, interest, tax and discounts.','Connect coordinates, gradients and linear models.','Read data, compare averages and analyse distributions.','Understand chance, complementary events and independence.','Work confidently with powers, roots, surds and standard form.','Factorise and solve quadratic equations.','Use trigonometric ratios to solve right-triangle problems.'],
   olympiad:['Train modular arithmetic, divisibility and prime factorisation.','Solve problems with patterns, logic, counting and probability.','Count arrangements, selections and structured cases.','Use algebraic identities, inequalities and substitutions.','Explore proof-based geometry and circle theorems.','Develop deeper modular arithmetic and number theory.'],
-  coding:['Learn how programs store data, make choices and repeat actions.'],
-  python:['Write your first Python statements, expressions and functions.'],
-  javascript:['Build browser-ready logic with JavaScript fundamentals.'],
-  c:['Understand C syntax, data types, decisions and memory basics.'],
-  mixed:['Recognise shared ideas across popular programming languages.']
+  coding:['Start with variables, data and output.','Control branching, repetition and nested decisions.','Build reusable functions and work with collections.','Practise algorithms, debugging and software quality.'],
+  python:['Write Python statements, variables and expressions.','Use conditions, loops and iteration.','Create functions and work with lists, tuples and dictionaries.','Read files, handle errors and organise projects.'],
+  javascript:['Learn values, variables and operators.','Control branching and repetition.','Build functions, arrays and objects.','Work with browser interfaces, events and APIs.'],
+  c:['Learn C syntax, types and input/output.','Use conditions, loops and functions.','Work with arrays and strings.','Understand pointers, structs and memory.'],
+  mixed:['Learn core programming concepts.','Use conditions and loops to control a program.','Choose useful data structures.','Reason about algorithms and test software.']
  };
  return (hints[t]||hints.coding)[s]||'Strengthen your skills with a new set of ideas.';
 }
