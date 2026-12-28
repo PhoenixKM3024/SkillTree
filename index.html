@@ -328,7 +328,7 @@ body{padding-bottom:154px}
  transform:translateX(-50%)!important;
  width:min(610px,calc(100vw - 24px))!important;
  height:76px!important;padding:6px!important;
- display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr))!important;
  align-items:stretch!important;gap:4px!important;
  border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;
  border-radius:24px!important;
@@ -1681,23 +1681,6 @@ function league(){
 function profile(){
  shell('<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>'+state.name+'</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>'+state.xp+'</strong></div><div class="profile-row"><b>Gems</b><strong>'+state.gems+'</strong></div><div class="profile-row"><b>Completed lessons</b><strong>'+state.done.length+'</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">'+(state.dark?'Dark mode':'Light mode')+'</button></div><div class="profile-row"><b>Sound effects</b><button class="btn alt" onclick="toggleSound()">'+(state.sound===false?'Sound off':'Sound on')+'</button></div><div class="profile-row"><b>Character voices</b><button class="btn alt" onclick="toggleVoice()">'+(state.voice?'Voices on':'Voices off')+'</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning data</button></div></div>');
 }
-function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'grid';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={welcome,home,learn,practice,league,profile};(views[page]||home)();updateMusicDock()}
-function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();render()}
-function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
-function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
-function editName(){const n=prompt('Choose a display name',state.name);if(n&&n.trim()){state.name=n.trim().slice(0,22);save();render()}}
-function resetProgress(){if(confirm('Reset all learning data saved in this browser? This clears XP, gems, streaks, lesson progress, mistakes and unopened rewards. Your name and appearance preferences stay unchanged.')){state.xp=0;state.gems=0;state.streak=0;state.done=[];state.mistakes=[];state.chests=[];delete state.lastActive;state.hasStarted=true;save();render();toast('Learning data reset')}}
-function authInfo(){alert('Google sign-in and email verification need a configured authentication provider and project credentials. Guest mode is available now; no fake sign-in is shown as working.')}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal();closeLessonPreview()}});
-$('#theme').onclick=toggleTheme;
-if(state.dark)document.body.classList.add('dark');
-if(state.sound===undefined)state.sound=true;
-if(state.voice===undefined)state.voice=true;
-render();
-initMusic();
-
-
 const studyPlaylist=[
  {name:'Classical Study',duration:60,src:'https://cdn1.suno.ai/b90afda0-febd-4d5a-a4df-caeeba5e1a4f.mp3'},
  {name:'Lo-fi Study',duration:55.16,src:'https://cdn1.suno.ai/3971e487-f14f-43d9-acef-cbfe03418717.mp3'},
@@ -1782,5 +1765,23 @@ function initMusic(){
   if(['Tab','Enter',' ','ArrowDown','ArrowUp'].includes(event.key))tryPlayMusic();
  },{capture:true});
 }
+
+
+function render(){save();document.body.classList.toggle('dark',!!state.dark);const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'grid';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const views={welcome,home,learn,practice,league,profile};(views[page]||home)();updateMusicDock()}
+function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('dark',state.dark);save();render()}
+function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
+function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
+function editName(){const n=prompt('Choose a display name',state.name);if(n&&n.trim()){state.name=n.trim().slice(0,22);save();render()}}
+function resetProgress(){if(confirm('Reset all learning data saved in this browser? This clears XP, gems, streaks, lesson progress, mistakes and unopened rewards. Your name and appearance preferences stay unchanged.')){state.xp=0;state.gems=0;state.streak=0;state.done=[];state.mistakes=[];state.chests=[];delete state.lastActive;state.hasStarted=true;save();render();toast('Learning data reset')}}
+function authInfo(){alert('Google sign-in and email verification need a configured authentication provider and project credentials. Guest mode is available now; no fake sign-in is shown as working.')}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal();closeLessonPreview()}});
+$('#theme').onclick=toggleTheme;
+if(state.dark)document.body.classList.add('dark');
+if(state.sound===undefined)state.sound=true;
+if(state.voice===undefined)state.voice=true;
+render();
+initMusic();
+
 
 </script></body></html>
