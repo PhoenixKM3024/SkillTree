@@ -920,7 +920,7 @@ function olympiadPack(section,stage){
   mc('What is the remainder when '+(n+2)+'^'+(2*n+3)+' is divided by '+(n+3)+'?',[String(((n+2)**(2*n+3))%(n+3)+2),String(((n+2)**(2*n+3))%(n+3)+1),String(((n+2)**(2*n+3))%(n+3)),String(((n+2)**(2*n+3))%(n+3)-1)],2,'Reduce the base modulo the divisor, then use the repeating powers.','quick'),
   mc('How many positive divisors does p²q have when p and q are distinct primes?',['4','5','6','8'],2,'Its divisor count is (2 + 1)(1 + 1) = 6.','quick'),
   numeric('If gcd(a,b) = '+(n+2)+' and lcm(a,b) = '+((n+2)*10)+', what is ab?',(n+2)*(n+2)*10,'For positive integers, gcd(a,b) × lcm(a,b) = ab.','quick'),
-  mc('What is the units digit of 7^'+(20+n)+'?',['1','3','7','9'],([0,2,3,1][((20+n)%4)]),'The units digits of powers of 7 repeat 7, 9, 3, 1.','quick'),
+  mc('What is the units digit of 7^'+(20+n)+'?',['1','3','7','9'],([1,7,9,3][((20+n)%4)]),'The units digits of powers of 7 repeat 7, 9, 3, 1.','quick'),
   numeric('How many integers from 1 to '+(60+20*n)+' are divisible by 4 or 6?',Math.floor((60+20*n)/4)+Math.floor((60+20*n)/6)-Math.floor((60+20*n)/12),'Use inclusion-exclusion: count each set, then subtract the overlap.','quick'),
   mc('Which is the prime factorisation of '+(2**(n%3+2)*3**2)+'?',['2² × 3²','2³ × 3²','2⁴ × 3²','2 × 3³'],n%3,'The exponents record how many times each prime occurs.','quick'),
   numeric('If an integer leaves remainder '+(n+1)+' when divided by 7, what remainder does three times that integer leave?',(3*(n+1))%7,'Multiply the congruence by 3 and reduce modulo 7.','quick'),
@@ -1612,7 +1612,7 @@ function toggleTheme(){state.dark=!state.dark;document.body.classList.toggle('da
 function toggleSound(){state.sound=state.sound===false;save();render();toast(state.sound?'Sound effects enabled':'Sound effects muted')}
 function toggleVoice(){state.voice=!state.voice;save();render();toast(state.voice?'Character voice lines enabled':'Character voice lines muted')}
 function editName(){const n=prompt('Choose a display name',state.name);if(n&&n.trim()){state.name=n.trim().slice(0,22);save();render()}}
-function resetProgress(){if(confirm('Reset all learning data saved in this browser? This clears XP, gems, streaks and completed lessons. Your name and appearance preferences stay unchanged.')){state.xp=0;state.gems=0;state.streak=0;state.done=[];delete state.lastActive;state.hasStarted=true;save();render();toast('Learning data reset')}}
+function resetProgress(){if(confirm('Reset all learning data saved in this browser? This clears XP, gems, streaks, lesson progress, mistakes and unopened rewards. Your name and appearance preferences stay unchanged.')){state.xp=0;state.gems=0;state.streak=0;state.done=[];state.mistakes=[];state.chests=[];delete state.lastActive;state.hasStarted=true;save();render();toast('Learning data reset')}}
 function authInfo(){alert('Google sign-in and email verification need a configured authentication provider and project credentials. Guest mode is available now; no fake sign-in is shown as working.')}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeModal();closeLessonPreview()}});
