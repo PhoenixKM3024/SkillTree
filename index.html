@@ -16,27 +16,156 @@ const $=s=>document.querySelector(s);let page='home',track='core',subject='math'
 const key='skilltree-progress-v1';let state=JSON.parse(localStorage.getItem(key)||'null')||{xp:0,gems:0,streak:0,done:[],dark:false,guest:true,name:'Learner'};
 const bank={
  math:[
-  {title:'Number sense',items:[['Which number is prime?',['21','29','39','49'],1,'A prime number has exactly two positive factors: 1 and itself.'],['What is 3/4 of 28?',['18','20','21','24'],2,'28 ÷ 4 = 7, then 7 × 3 = 21.'],['Evaluate: −6 + 14',['6','8','−8','20'],1,'Adding 14 to −6 gives 8.'],['What is the HCF of 18 and 30?',['3','6','9','12'],1,'The greatest common factor is 6.'],['Write 0.375 as a fraction.',['3/8','5/8','3/ deset','1/4'],0,'0.375 = 375/1000 = 3/8.'],['A ratio is 2:5. If the first part is 8, what is the second?',['10','16','20','24'],2,'Scale factor 4, so 5 × 4 = 20.'],['What is 15% of 80?',['8','10','12','15'],2,'0.15 × 80 = 12.'],['Which is the smallest?',['0.4','3/8','0.39','41%'],1,'3/8 = 0.375, the smallest value.']],
-  {title:'Algebra foundations',items:[['Simplify 3x + 5x.',['8','8x','15x','2x'],1,'Collect like terms: 3x + 5x = 8x.'],['If x + 7 = 19, x = ?',['10','11','12','13'],2,'Subtract 7 from both sides.'],['Expand 4(a + 3).',['4a + 3','4a + 7','4a + 12','a + 12'],2,'Multiply each term by 4.'],['Which expression means “5 less than n”?',['5 − n','n − 5','5n','n + 5'],1,'Less than reverses the order.'],['Solve 2x = 18.',['7','8','9','10'],2,'Divide both sides by 2.'],['Simplify 2(x + 3) + x.',['3x + 3','3x + 6','2x + 6','3x + 9'],1,'Expand, then collect x terms.'],['If y = 3, evaluate y² + 2.',['8','9','11','12'],2,'3² + 2 = 11.']],
-  {title:'Geometry and measure',items:[['Angles on a straight line total…',['90°','180°','270°','360°'],1,'Angles on a straight line sum to 180°.'],['Area of a triangle?',['bh','½bh','2b + 2h','b + h'],1,'Triangle area is half base times perpendicular height.'],['A square has side 7 cm. Its perimeter?',['14 cm','21 cm','28 cm','49 cm'],2,'Four equal sides: 4 × 7 = 28 cm.'],['How many degrees in a triangle?',['90°','180°','270°','360°'],1,'The interior angles of a triangle sum to 180°.'],['Circumference formula?',['πr²','2πr','πd²','r²'],1,'Circumference is 2πr or πd.'],['Volume of a cuboid?',['l+w+h','2lw+2lh','lwh','lw'],2,'Multiply length, width and height.'],['A 5-12-13 triangle is…',['equilateral','right-angled','isosceles','obtuse'],1,'5² + 12² = 13².']]
- ],
- coding:[
-  {title:'Programming basics',items:[['What does a variable do?',['Repeats code','Stores a value','Draws a picture','Stops a program'],1,'A variable is a named place to store data.'],['Which is a boolean value?',['"hello"','42','true','3.14'],2,'Boolean values represent true or false.'],['What does an if statement do?',['Makes a decision','Always repeats','Creates a file','Deletes a variable'],0,'An if statement runs code when a condition is true.'],['What is a loop used for?',['Storing text','Repeating instructions','Naming a function','Comparing files'],1,'Loops repeat a block of instructions.'],['What is a function?',['A reusable block of code','A type of monitor','A number only','A comment'],0,'Functions package reusable behaviour.'],['Which is a string?',['17','false','"Skilltree"','[1,2]'],2,'A string is text.'],['What is an algorithm?',['A programming language','A step-by-step procedure','A computer part','A bug'],1,'Algorithms describe steps to solve a problem.'],['What does debugging mean?',['Writing music','Finding and fixing errors','Making a copy','Compressing code'],1,'Debugging is the process of locating and correcting bugs.']],
-  {title:'Python essentials',items:[['Which prints text in Python?',['echo("Hi")','print("Hi")','console.log("Hi")','printf<Hi>'],1,'Python uses print().'],['Which symbol starts a Python comment?',['//','#','<!--',';'],1,'Python comments start with #.'],['What is len("cat")?',['2','3','4','cat'],1,'There are three characters.'],['Which creates a list?',['(1,2)','{1,2}','[1,2]','<1,2>'],2,'Square brackets create a list.'],['What does range(3) produce?',['1,2,3','0,1,2','0,1,2,3','3'],1,'range(3) counts from 0 up to, but not including, 3.'],['Which checks equality?',['=','==','!=','=>'],1,'== compares two values.'],['How do you define a function?',['function f():','def f():','fn f {}','make f()'],1,'Python function definitions begin with def.'],['What is the result of 7 // 2?',['3.5','4','3','2'],2,'// performs floor division.']]
+  {title:'Number sense',items:[
+   ['Which number is prime?',['21','29','39','49'],1,'A prime number has exactly two positive factors: 1 and itself.'],
+   ['What is 3/4 of 28?',['18','20','21','24'],2,'28 ÷ 4 = 7, then 7 × 3 = 21.'],
+   ['Evaluate: −6 + 14',['6','8','−8','20'],1,'Adding 14 to −6 gives 8.'],
+   ['What is the HCF of 18 and 30?',['3','6','9','12'],1,'The greatest common factor is 6.'],
+   ['Write 0.375 as a fraction.',['3/8','5/8','3/5','1/4'],0,'0.375 = 375/1000 = 3/8.'],
+   ['A ratio is 2:5. If the first part is 8, what is the second?',['10','16','20','24'],2,'The scale factor is 4, so 5 × 4 = 20.'],
+   ['What is 15% of 80?',['8','10','12','15'],2,'0.15 × 80 = 12.'],
+   ['Which is the smallest?',['0.4','3/8','0.39','41%'],1,'3/8 = 0.375, the smallest value.']
+  ]},
+  {title:'Algebra foundations',items:[
+   ['Simplify 3x + 5x.',['8','8x','15x','2x'],1,'Collect like terms: 3x + 5x = 8x.'],
+   ['If x + 7 = 19, x = ?',['10','11','12','13'],2,'Subtract 7 from both sides.'],
+   ['Expand 4(a + 3).',['4a + 3','4a + 7','4a + 12','a + 12'],2,'Multiply each term by 4.'],
+   ['Which expression means “5 less than n”?',['5 − n','n − 5','5n','n + 5'],1,'“Less than” reverses the order.'],
+   ['Solve 2x = 18.',['7','8','9','10'],2,'Divide both sides by 2.'],
+   ['Simplify 2(x + 3) + x.',['3x + 3','3x + 6','2x + 6','3x + 9'],1,'Expand, then collect x terms.'],
+   ['If y = 3, evaluate y² + 2.',['8','9','11','12'],2,'3² + 2 = 11.'],
+   ['Solve 3x − 4 = 17.',['5','6','7','8'],2,'Add 4, then divide 21 by 3.']
+  ]},
+  {title:'Geometry and measure',items:[
+   ['Angles on a straight line total…',['90°','180°','270°','360°'],1,'Angles on a straight line sum to 180°.'],
+   ['Area of a triangle?',['bh','½bh','2b + 2h','b + h'],1,'Triangle area is half base times perpendicular height.'],
+   ['A square has side 7 cm. Its perimeter?',['14 cm','21 cm','28 cm','49 cm'],2,'Four equal sides: 4 × 7 = 28 cm.'],
+   ['How many degrees are in a triangle?',['90°','180°','270°','360°'],1,'The interior angles of a triangle sum to 180°.'],
+   ['Circumference of a circle?',['πr²','2πr','πd²','r²'],1,'Circumference is 2πr or πd.'],
+   ['Volume of a cuboid?',['l+w+h','2lw+2lh','lwh','lw'],2,'Multiply length, width and height.'],
+   ['A 5-12-13 triangle is…',['equilateral','right-angled','isosceles','obtuse'],1,'5² + 12² = 13², so it is right-angled.'],
+   ['Two angles in a triangle are 48° and 67°. The third is…',['55°','65°','75°','85°'],1,'180° − 48° − 67° = 65°.']
+  ]}
  ],
  olympiad:[
-  {title:'Number theory warm-up',items:[['The remainder when 2²⁰ is divided by 3 is…',['0','1','2','2²⁰'],1,'2 ≡ −1 (mod 3), so 2²⁰ ≡ 1.'],['How many positive divisors does 36 have?',['6','8','9','12'],2,'36 = 2² × 3², giving (2+1)(2+1)=9 divisors.'],['If gcd(a,b)=6 and lcm(a,b)=180, then ab = ?',['186','540','1080','2160'],2,'For positive integers, gcd × lcm = product.']],
-  {title:'Olympiad reasoning',items:[['The sum of three consecutive integers is 72. The middle integer is…',['22','23','24','25'],2,'The middle is the average: 72 ÷ 3 = 24.'],['How many diagonals does a hexagon have?',['6','8','9','12'],2,'n(n−3)/2 = 6×3/2 = 9.'],['A two-digit number has digit sum 9. Reversing its digits increases it by 27. The number is…',['36','45','54','63'],0,'Let 10a+b; reversal gives 10b+a. Then 9(b−a)=27, b−a=3 and a+b=9, so 36.']]
- ]};
+  {title:'Number theory · foundations',items:[
+   ['The remainder when 2²⁰ is divided by 3 is…',['0','1','2','2²⁰'],1,'2 ≡ −1 (mod 3), so 2²⁰ ≡ 1.','quick'],
+   ['How many positive divisors does 36 have?',['6','8','9','12'],2,'36 = 2² × 3², giving (2+1)(2+1) = 9 divisors.','quick'],
+   ['If gcd(a,b)=6 and lcm(a,b)=180, then ab = ?',['186','540','1080','2160'],2,'For positive integers, gcd × lcm = product.','quick'],
+   ['What is the units digit of 7²⁰²⁶?',['1','3','7','9'],3,'The units digits cycle 7, 9, 3, 1. Since 2026 mod 4 = 2, the answer is 9.','quick'],
+   ['How many integers from 1 to 100 are divisible by 3 or 5?',['40','43','46','47'],1,'⌊100/3⌋ + ⌊100/5⌋ − ⌊100/15⌋ = 33 + 20 − 6 = 47.','quick'],
+   ['The greatest common divisor of 2⁴·3² and 2²·3⁵ is…',['18','36','72','108'],2,'Take the smaller exponent of each prime: 2²·3² = 36.','quick'],
+   ['If n leaves remainder 2 when divided by 5, what remainder does 3n leave?',['0','1','2','3'],3,'3n ≡ 3×2 ≡ 6 ≡ 1 (mod 5).','quick'],
+   ['Which number has exactly 3 positive divisors?',['8','9','10','12'],1,'A square of a prime, 3² = 9, has exactly 1, 3 and 9.','quick']
+  ]},
+  {title:'Olympiad reasoning · challenge',items:[
+   ['The sum of three consecutive integers is 72. The middle integer is…',['22','23','24','25'],2,'The middle is the average: 72 ÷ 3 = 24.','quick'],
+   ['How many diagonals does a hexagon have?',['6','8','9','12'],2,'n(n−3)/2 = 6×3/2 = 9.','quick'],
+   ['A two-digit number has digit sum 9. Reversing its digits increases it by 27. The number is…',['36','45','54','63'],0,'Let the digits be a and b. a+b=9 and b−a=3, so a=3 and b=6.','standard'],
+   ['A rectangle has perimeter 34 and integer side lengths. How many different unordered pairs of side lengths are possible?',['4','7','8','9'],1,'a+b=17. The positive unordered pairs are (1,16) through (8,9): 8 pairs.','standard'],
+   ['Find the smallest positive integer that leaves remainder 1 when divided by 2, 3, 4, and 5.',['31','41','51','61'],0,'The number is 1 more than lcm(2,3,4,5)=60, so 61.','standard'],
+   ['A fair coin is tossed three times. What is the probability of getting exactly two heads?',['1/8','1/4','3/8','1/2'],2,'There are 3 favourable outcomes among 8 equally likely outcomes.','standard'],
+   ['Find the sum of all integers from 1 to 100 that are not divisible by 5.',['4000','4050','4100','4200'],1,'The total is 5050. Multiples of 5 sum to 5(1+…+20)=1050. Difference: 4000.','hard'],
+   ['A positive integer has exactly 12 divisors. Which could be its prime factorisation?',['p¹¹','p⁵q','p²q²','p²q r'],3,'The divisor count is (2+1)(1+1)(1+1)=12 for p²qr.','hard']
+  ]}
+ ],
+ coding:[
+  {title:'Programming foundations',items:[
+   ['What does a variable do?',['Repeats code','Stores a value','Draws a picture','Stops a program'],1,'A variable is a named place to store data.'],
+   ['Which is a boolean value?',['"hello"','42','true','3.14'],2,'Boolean values represent true or false.'],
+   ['What does an if statement do?',['Makes a decision','Always repeats','Creates a file','Deletes a variable'],0,'An if statement runs code when a condition is true.'],
+   ['What is a loop used for?',['Storing text','Repeating instructions','Naming a function','Comparing files'],1,'Loops repeat a block of instructions.'],
+   ['What is a function?',['A reusable block of code','A type of monitor','A number only','A comment'],0,'Functions package reusable behaviour.'],
+   ['Which is a string?',['17','false','"Skilltree"','[1,2]'],2,'A string is text.'],
+   ['What is an algorithm?',['A programming language','A step-by-step procedure','A computer part','A bug'],1,'Algorithms describe steps to solve a problem.'],
+   ['What does debugging mean?',['Writing music','Finding and fixing errors','Making a copy','Compressing code'],1,'Debugging is the process of locating and correcting bugs.']
+  ]}
+ ],
+ python:[
+  {title:'Python · first steps',items:[
+   ['Which prints text in Python?',['echo("Hi")','print("Hi")','console.log("Hi")','printf<Hi>'],1,'Python uses print().'],
+   ['Which symbol starts a Python comment?',['//','#','<!--',';'],1,'Python comments start with #.'],
+   ['What is len("cat")?',['2','3','4','cat'],1,'There are three characters.'],
+   ['Which creates a list?',['(1,2)','{1,2}','[1,2]','<1,2>'],2,'Square brackets create a list.'],
+   ['What does range(3) produce?',['1,2,3','0,1,2','0,1,2,3','3'],1,'range(3) counts from 0 up to, but not including, 3.'],
+   ['Which checks equality?',['=','==','!=','=>'],1,'== compares two values.'],
+   ['How do you define a function?',['function f():','def f():','fn f {}','make f()'],1,'Python function definitions begin with def.'],
+   ['What is the result of 7 // 2?',['3.5','4','3','2'],2,'// performs floor division.']
+  ]}
+ ],
+ javascript:[
+  {title:'JavaScript · first steps',items:[
+   ['Which writes a message to the browser console?',['print("Hi")','console.log("Hi")','echo("Hi")','System.out("Hi")'],1,'JavaScript commonly uses console.log().'],
+   ['Which keyword declares a block-scoped variable that can change?',['const','let','fixed','varies'],1,'let declares a reassignment-friendly block-scoped variable.'],
+   ['What is typeof "hello"?',['text','string','char','word'],1,'JavaScript reports text values as type string.'],
+   ['Which operator checks strict equality?',['=','==','===','!='],2,'=== compares value and type without coercion.'],
+   ['What does [10,20,30].length return?',['2','3','30','undefined'],1,'The array contains three elements.'],
+   ['Which starts a single-line comment?',['#','//','<!--','**'],1,'JavaScript single-line comments start with //.'],
+   ['What does a function return when no return statement is used?',['null','0','undefined','false'],2,'The default return value is undefined.'],
+   ['Which method adds an item to the end of an array?',['push()','pop()','shift()','join()'],0,'push() appends an item to an array.']
+  ]}
+ ],
+ c:[
+  {title:'C · first steps',items:[
+   ['Which function is the usual entry point of a C program?',['start()','main()','run()','init()'],1,'Execution begins at main().'],
+   ['Which header provides printf()?',['<math.h>','<stdio.h>','<string.h>','<stdlib>'],1,'printf is declared in stdio.h.'],
+   ['Which format specifier prints an int?',['%f','%c','%d','%s'],2,'%d is commonly used for int values.'],
+   ['Which statement ends most C statements?',[':', ';', '.', ','],1,'C statements usually end with a semicolon.'],
+   ['Which operator assigns a value?',['==','=','=>','!='],1,'The single equals sign is assignment.'],
+   ['What is the value of 7 / 2 with both operands int?',['3','3.5','4','2'],0,'Integer division discards the fractional part.'],
+   ['Which loop checks its condition before each iteration?',['do-while only','while','Neither','Both while and for'],3,'Both while and for check before executing the body.'],
+   ['Which type stores a single character?',['string','char','letter','text'],1,'C uses char for a character value.']
+  ]}
+ ],
+ mixed:[
+  {title:'Mixed languages · recognise the patterns',items:[
+   ['Which language commonly uses print("Hello")?',['Python','HTML','CSS','SQL'],0,'print() is the familiar Python output function.'],
+   ['Which language uses console.log("Hello")?',['C','JavaScript','Python','Java'],1,'console.log() is a JavaScript console output method.'],
+   ['Which language commonly uses printf("%d", n)?',['Python','JavaScript','C','HTML'],2,'printf is part of C standard I/O.'],
+   ['Which of these is a data structure rather than a language?',['Python','JavaScript','Array','C'],2,'An array is a data structure used in many languages.'],
+   ['What is common to Python, JavaScript and C?',['They all use identical syntax','They support variables and control flow','They only run in browsers','They cannot use functions'],1,'All three support variables, branching and functions.'],
+   ['Which symbol is commonly used for equality comparison in all three?',['=','==','===',':='],1,'All three use == for equality; JavaScript also has ===.'],
+   ['What is a compiler primarily responsible for?',['Drawing UI','Translating source code','Storing passwords','Designing algorithms'],1,'A compiler translates source code into another form, often machine code.'],
+   ['What does an API provide?',['A way for software to communicate','A keyboard layout','A file extension','A CPU instruction'],0,'An API defines how software components interact.']
+  ]}
+ ]
+};
 function save(){localStorage.setItem(key,JSON.stringify(state));$('#xp').textContent=state.xp;$('#gems').textContent=state.gems;$('#streak').textContent=state.streak}
 function shell(html){$('#app').innerHTML='<div class="page">'+html+'</div>'}
 function go(p){const f=$('#fade');f.classList.add('on');setTimeout(()=>{page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();f.classList.remove('on')},190)}
 function home(){shell(`<section class="hero"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>Small steps.<br>Big discoveries.</h1><p>Build confidence in mathematics and programming with focused lessons, thoughtful challenges and a path that grows with you.</p><div class="actions"><button class="btn" onclick="go('learn')">Continue learning →</button><button class="btn alt" onclick="go('practice')">Quick practice</button></div></section><div class="sectionhead"><div><div class="eyebrow">CHOOSE YOUR WORLD</div><h2 style="margin:3px 0">What will you learn today?</h2></div></div><div class="grid"><article class="card"><div class="subject"><div class="subjecticon">∑</div><div><h3>Mathematics</h3><p>Core skills and Olympiad problem-solving</p></div></div><div class="progress"><span style="width:${Math.min(100,state.done.filter(x=>x.startsWith('math')).length*8)}%"></span></div><button class="btn" onclick="subject='math';track='core';go('learn')">Explore mathematics</button></article><article class="card"><div class="subject"><div class="subjecticon">⌘</div><div><h3>Programming</h3><p>Learn to code, starting from zero</p></div></div><div class="progress"><span style="width:${Math.min(100,state.done.filter(x=>x.startsWith('coding')).length*8)}%"></span></div><button class="btn" onclick="subject='coding';track='core';go('learn')">Explore coding</button></article></div><div class="sectionhead"><h2>Today's focus</h2></div><div class="card"><b>One complete lesson</b><p class="muted" style="margin:4px 0 0">Each lesson circle contains a set of 7–10 questions. Finish the set to earn XP and unlock the next step.</p></div>`)}
-function learn(){const tracks=subject==='math'?[['core','Core mathematics'],['olympiad','Olympiad mathematics']]:[['coding','Programming']];const data=bank[track]||bank.math; shell(`<div class="pathhead"><div><div class="eyebrow">LEARNING PATH</div><h1>${subject==='math'?'Mathematics':'Programming'}</h1><p class="muted">Complete each lesson circle to move forward.</p></div><button class="btn alt" onclick="subject=subject==='math'?'coding':'math';track=subject==='math'?'core':'coding';render()">Switch subject</button></div><div class="tabs">${tracks.map(t=>`<button class="tab ${track===t[0]?'active':''}" onclick="track='${t[0]}';render()">${t[1]}</button>`).join('')}${subject==='coding'?'<button class="tab active">Python · more languages coming</button>':''}</div>${data.map((u,i)=>`<section class="unit"><div class="unitbar"><div><div class="eyebrow">UNIT ${i+1}</div><h3>${u.title}</h3></div><span class="small muted">${u.items.length} questions · ${state.done.includes(track+'-'+i)?'Completed':'In progress'}</span></div><div class="nodes">${Array.from({length:Math.max(1,Math.ceil(u.items.length/7))},(_,j)=>{let id=track+'-'+i+'-'+j,done=state.done.includes(id),locked=j>0&&!state.done.includes(track+'-'+i+'-'+(j-1));return `<button class="node ${done?'done':''} ${locked?'locked':''}" ${locked?'disabled':''} onclick="startLesson(${i},${j})">${done?'✓':j+1}<small>${done?'DONE':'LESSON'}</small></button>`}).join('')}</div></section>`).join('')}`)}
-function startLesson(u,j){unit=u;lesson=j;q=0;score=0;renderQuestion()}
-function currentItems(){const u=(bank[track]||bank.math)[unit];return u.items.slice(lesson*7,lesson*7+7)}
-function renderQuestion(){const items=currentItems();if(q>=items.length){const id=track+'-'+unit+'-'+lesson;if(!state.done.includes(id))state.done.push(id);state.xp+=score*10+10;state.gems+=5;save();shell(`<div class="lessonbox card" style="text-align:center;padding:35px"><div style="font-size:54px">🏆</div><div class="eyebrow">LESSON COMPLETE</div><h1>Nicely done!</h1><p class="muted">You answered ${score} of ${items.length} correctly.</p><h2>+${score*10+10} XP · +5 gems</h2><button class="btn" onclick="go('learn')">Continue path</button></div>`);return}const it=items[q];shell(`<div class="lessonbox"><button class="tab" onclick="go('learn')">← Exit lesson</button><div class="progress"><span style="width:${q/items.length*100}%"></span></div><div class="eyebrow">QUESTION ${q+1} OF ${items.length}</div><div class="question">${it[0]}</div><div class="answers">${it[1].map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. &nbsp;${a}</button>`).join('')}</div><div class="feedback" id="feedback"></div><button class="btn hidden" id="next">Continue →</button></div>`);document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if($('#next').classList.contains('hidden')){let correct=+b.dataset.answer===it[2];if(correct)score++;document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});if(!correct)b.classList.add('wrong');$('#feedback').textContent=correct?'✓ Correct! '+it[3]:'Not quite. '+it[3];$('#next').classList.remove('hidden')}});$('#next').onclick=()=>{q++;renderQuestion()}}
-function practice(){shell(`<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit a topic or try a short set of questions.</p><div class="grid"><div class="card"><div class="subjecticon">∑</div><h2>Maths warm-up</h2><p class="muted">Quick number and algebra questions.</p><button class="btn" onclick="subject='math';track='core';startLesson(0,0)">Start practice</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Coding basics</h2><p class="muted">Programming concepts and Python fundamentals.</p><button class="btn" onclick="subject='coding';track='coding';startLesson(0,0)">Start practice</button></div></div>`)}
+function learn(){
+ const choices=subject==='math'?[['core','Core mathematics'],['olympiad','Olympiad mathematics']]:[['coding','Foundations'],['python','Python'],['javascript','JavaScript'],['c','C'],['mixed','Mixed languages']];
+ const data=bank[track]||bank.math;
+ shell(`<div class="pathhead"><div><div class="eyebrow">LEARNING PATH</div><h1>${subject==='math'?'Mathematics':'Programming'}</h1><p class="muted">One circle is a complete lesson, with eight questions and a clear explanation after each answer.</p></div><button class="btn alt" onclick="subject=subject==='math'?'coding':'math';track=subject==='math'?'core':'coding';render()">Switch subject</button></div><div class="tabs">${choices.map(t=>`<button class="tab ${track===t[0]?'active':''}" onclick="track='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${data.map((u,i)=>{const id=track+'-'+i,done=state.done.includes(id);return `<section class="unit"><div class="unitbar"><div><div class="eyebrow">UNIT ${i+1}</div><h3>${u.title}</h3></div><span class="small muted">${u.items.length} questions · ${done?'Completed':'Lesson'}</span></div><div class="nodes"><button class="node ${done?'done':''}" onclick="startLesson(${i})">${done?'✓':'✦'}<small>${done?'DONE':'START'}</small></button></div></section>`}).join('')}`);
+}
+function startLesson(u){unit=u;q=0;score=0;renderQuestion()}
+function currentItems(){return (bank[track]||bank.math)[unit].items}
+function renderQuestion(){
+ const items=currentItems();
+ if(q>=items.length){
+  const id=track+'-'+unit;
+  if(!state.done.includes(id))state.done.push(id);
+  state.xp+=score*10+10;state.gems+=5;save();
+  shell(`<div class="lessonbox card" style="text-align:center;padding:35px"><div style="font-size:54px">🏆</div><div class="eyebrow">LESSON COMPLETE</div><h1>Nicely done!</h1><p class="muted">You answered ${score} of ${items.length} correctly.</p><h2>+${score*10+10} XP · +5 gems</h2><button class="btn" onclick="go('learn')">Continue path</button></div>`);
+  return;
+ }
+ const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?10:it[4]==='hard'?300:25):0;
+ shell(`<div class="lessonbox"><button class="tab" onclick="go('learn')">← Exit lesson</button><div class="progress"><span id="lessonProgress" style="width:${q/items.length*100}%"></span></div><div class="pathhead"><div class="eyebrow">QUESTION ${q+1} OF ${items.length}</div>${timed?`<div class="pill" id="timer">⏱ ${seconds}s</div>`:''}</div><div class="question">${it[0]}</div><div class="answers">${it[1].map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. &nbsp;${a}</button>`).join('')}</div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn hidden" id="next">Continue →</button></div>`);
+ let answered=false,remaining=seconds,timerId=null;
+ const finish=(choice,expired=false)=>{
+  if(answered)return;answered=true;if(timerId)clearInterval(timerId);
+  const correct=!expired&&choice===it[2];if(correct)score++;
+  document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});
+  if(!correct&&!expired)document.querySelector('[data-answer="'+choice+'"]').classList.add('wrong');
+  $('#feedback').textContent=expired?'Time is up. '+it[3]:correct?'✓ Correct! '+it[3]:'Not quite. '+it[3];
+  $('#next').classList.remove('hidden');
+ };
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(+b.dataset.answer));
+ if(timed){timerId=setInterval(()=>{remaining--;const el=$('#timer');if(el)el.textContent='⏱ '+remaining+'s';if(remaining<=0)finish(-1,true)},1000)}
+ $('#next').onclick=()=>{if(timerId)clearInterval(timerId);q++;renderQuestion()};
+}
+function practice(){shell(`<div class="eyebrow">KEEP YOUR SKILLS SHARP</div><h1>Practice</h1><p class="muted">Revisit a topic or try a short set of questions.</p><div class="grid"><div class="card"><div class="subjecticon">∑</div><h2>Maths warm-up</h2><p class="muted">Quick number and algebra questions.</p><button class="btn" onclick="subject='math';track='core';startLesson(0)">Start practice</button></div><div class="card"><div class="subjecticon">⌘</div><h2>Coding basics</h2><p class="muted">Programming concepts and Python fundamentals.</p><button class="btn" onclick="subject='coding';track='coding';startLesson(0)">Start practice</button></div></div>`)}
 function league(){shell(`<div class="eyebrow">WEEKLY LEAGUE</div><h1>Leaderboard</h1><div class="card"><h2>Learn alongside others</h2><p class="muted">You're using a guest profile. Guest progress is saved only in this browser and isn't eligible for leaderboard placement. Account-based leagues will appear once the live ranking service is connected.</p><button class="btn" onclick="go('profile')">Account settings</button></div>`)}
 function profile(){shell(`<div class="eyebrow">YOUR PROGRESS</div><h1>Profile</h1><div class="card"><div class="profile-row"><div><b>${state.name}</b><div class="muted small">Guest · This browser only</div></div><button class="btn alt" onclick="editName()">Edit name</button></div><div class="profile-row"><b>Total XP</b><strong>${state.xp}</strong></div><div class="profile-row"><b>Gems</b><strong>${state.gems}</strong></div><div class="profile-row"><b>Completed lessons</b><strong>${state.done.length}</strong></div><div class="profile-row"><b>Appearance</b><button class="btn alt" onclick="toggleTheme()">${state.dark?'Dark mode':'Light mode'}</button></div><div class="profile-row"><b>Account</b><button class="btn alt" onclick="authInfo()">Sign in options</button></div><div style="padding-top:18px"><button class="btn alt" style="background:#fff0ee;color:#a33" onclick="resetProgress()">Reset learning progress</button></div></div>`)}
 function render(){save();({home,learn,practice,league,profile}[page]||home)()}
