@@ -1107,39 +1107,18 @@ function codePack(t,stage){
  return base;
 }
 function curriculumUnits(t){
- const map={
-  coding:[
-   {title:'Programming foundations',items:codePack('coding',s*5)},
-   {title:'Control flow and loops',items:bank.coding[0].items},
-   {title:'Functions and collections',items:bank.coding[0].items},
-   {title:'Algorithms and testing',items:bank.coding[0].items}
-  ],
-  python:[
-   {title:'Python foundations',items:codePack('python',s*5)},
-   {title:'Conditions and loops',items:bank.python[0].items},
-   {title:'Functions and collections',items:bank.python[0].items},
-   {title:'Files, exceptions and classes',items:bank.python[0].items}
-  ],
-  javascript:[
-   {title:'JavaScript foundations',items:codePack('javascript',s*5)},
-   {title:'Functions, arrays and objects',items:bank.javascript[0].items},
-   {title:'DOM and browser events',items:bank.javascript[0].items},
-   {title:'Async JavaScript and APIs',items:bank.javascript[0].items}
-  ],
-  c:[
-   {title:'C foundations',items:codePack('c',s*5)},
-   {title:'Functions and control flow',items:bank.c[0].items},
-   {title:'Arrays and strings',items:bank.c[0].items},
-   {title:'Pointers, structs and memory',items:bank.c[0].items}
-  ],
-  mixed:[
-   {title:'Core programming ideas',items:codePack('mixed',s*5)},
-   {title:'Control flow and repetition',items:bank.mixed[0].items},
-   {title:'Data structures',items:bank.mixed[0].items},
-   {title:'Algorithms and testing',items:bank.mixed[0].items}
-  ]
+ if(t==='core'||t==='math')return bank.math;
+ if(t==='olympiad')return bank.olympiad;
+ const titles={
+  coding:['Programming foundations','Control flow and loops','Functions and collections','Algorithms and testing'],
+  python:['Python foundations','Conditions and loops','Functions and collections','Files, exceptions and classes'],
+  javascript:['JavaScript foundations','Functions, arrays and objects','DOM and browser events','Async JavaScript and APIs'],
+  c:['C foundations','Functions and control flow','Arrays and strings','Pointers, structs and memory'],
+  mixed:['Core programming ideas','Control flow and repetition','Data structures','Algorithms and testing']
  };
- return map[t]||bank[t]||bank.math;
+ const names=titles[t];
+ if(!names)return bank.math;
+ return names.map((title,unitIndex)=>({title,items:codePack(t,unitIndex*5)}));
 }
 function lessonItems(t,s,l){
  if(t==='core'||t==='math')return l===0?(bank.math[s].items):mathPack(s,l);
@@ -1166,7 +1145,7 @@ function unitMarkup(u,s){
  const palette=['#36ad69','#4c9fe0','#9c72dc','#e6a744','#dc6f9a','#2ba6a4','#d16e51','#7793d4','#88aa42','#b06ac7','#3995ac','#d18c3b','#597dba','#c35d66','#4f9b77','#8f73c9'];
  const title=u.title;
  return '<section class="unit" style="--unit-a:'+palette[s%palette.length]+';--unit-b:'+palette[(s+1)%palette.length]+'">'+
-  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+'</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit info"></button></div>'+
+  '<div class="unitbar"><div><div class="eyebrow">UNIT '+(s+1)+'</div><h3>'+title+'</h3><p>'+unitSubtitle(track,s)+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="Unit info">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
   '<div class="path-scene">'+
    '<svg class="path-wire" viewBox="0 0 540 680" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/><path class="dots" d="M270 42 C270 92 157 112 157 185 C157 245 383 255 383 320 C383 385 157 395 157 455 C157 515 270 535 270 590"/></svg>'+
    '<span class="path-star" style="left:15%;top:18%">✦</span><span class="path-star" style="right:14%;top:53%;animation-delay:-1s">✧</span>'+
