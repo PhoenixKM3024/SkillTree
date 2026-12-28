@@ -851,6 +851,53 @@ const idExtraPhrases=[
  ['JSON is commonly used to exchange structured data.','JSON biasanya digunakan untuk bertukar data terstruktur.']
 ];
 
+
+const idQuestionAdditions={
+ 'An algorithm is an ordered set of steps to solve a task.':'Algoritma adalah kumpulan langkah berurutan untuk menyelesaikan suatu tugas.',
+ 'Output instructions show information to the user or developer.':'Instruksi output menampilkan informasi kepada pengguna atau pengembang.',
+ 'A variable gives a name to a stored value.':'Variabel memberikan nama pada suatu nilai yang disimpan.',
+ 'A string is a sequence of text characters.':'String adalah rangkaian karakter teks.',
+ 'Comment markers tell the language to ignore that text as an instruction.':'Penanda komentar memberi tahu bahasa pemrograman agar mengabaikan teks tersebut sebagai instruksi.',
+ '== compares values in many languages.':'== digunakan untuk membandingkan nilai dalam banyak bahasa pemrograman.',
+ 'An if statement runs code when its condition is true.':'Pernyataan if menjalankan kode ketika kondisinya bernilai benar.',
+ 'else provides the alternative path.':'else menyediakan jalur alternatif.',
+ 'Eight is greater than three, so the comparison is true.':'Delapan lebih besar dari tiga, sehingga perbandingannya bernilai benar.',
+ '&& is the common logical AND operator in C and JavaScript.':'&& adalah operator AND logika yang umum digunakan dalam C dan JavaScript.',
+ 'The greater-than-or-equal operator includes 13 and larger values.':'Operator lebih besar dari atau sama dengan mencakup 13 dan nilai yang lebih besar.',
+ 'Nested conditions put one decision inside another.':'Kondisi bersarang menempatkan satu keputusan di dalam keputusan lainnya.',
+ 'A local variable is available only in its declared scope.':'Variabel lokal hanya tersedia dalam cakupan tempat variabel tersebut dideklarasikan.',
+ 'A call runs the function body.':'Pemanggilan fungsi menjalankan isi fungsi tersebut.',
+ 'Recursive functions solve problems by calling themselves on smaller cases.':'Fungsi rekursif menyelesaikan masalah dengan memanggil dirinya sendiri pada kasus yang lebih kecil.',
+ 'The greater-than-or-equal operator includes 13 and larger values.':'Operator lebih besar dari atau sama dengan mencakup 13 dan nilai yang lebih besar.',
+ 'A for loop is commonly used when iterating a known range.':'Perulangan for umumnya digunakan saat mengulang rentang yang sudah diketahui.',
+ 'The loop keeps running if its stopping condition is never reached.':'Perulangan akan terus berjalan jika kondisi berhentinya tidak pernah tercapai.',
+ 'break exits the nearest loop.':'break menghentikan perulangan terdalam yang sedang berjalan.',
+ 'continue moves to the next loop iteration.':'continue melanjutkan eksekusi ke iterasi perulangan berikutnya.',
+ 'Parameters let a function receive input values.':'Parameter memungkinkan fungsi menerima nilai masukan.',
+ 'return sends a value from a function to its caller.':'return mengirimkan nilai dari fungsi kembali ke bagian program yang memanggilnya.',
+ 'Functions make programs easier to reuse, test and understand.':'Fungsi membuat program lebih mudah digunakan kembali, diuji, dan dipahami.',
+ 'A function call is an instruction to run a function.':'Pemanggilan fungsi adalah instruksi untuk menjalankan suatu fungsi.',
+ 'A bug is an error or defect in software.':'Bug adalah kesalahan atau cacat pada perangkat lunak.',
+ 'A test case checks whether a program behaves as expected.':'Test case memeriksa apakah program berperilaku sesuai harapan.',
+ 'Edge cases check behaviour at unusual or boundary inputs.':'Edge case memeriksa perilaku program pada masukan yang tidak biasa atau berada di batas.',
+ 'Refactoring improves internal structure while preserving behaviour.':'Refactoring memperbaiki struktur internal kode tanpa mengubah perilakunya.',
+ 'Binary search requires sorted data.':'Pencarian biner memerlukan data yang sudah diurutkan.',
+ 'A unit test checks a small piece of code in isolation.':'Unit test memeriksa bagian kecil kode secara terpisah.',
+ 'An assertion checks whether a condition is true.':'Assertion memeriksa apakah suatu kondisi bernilai benar.',
+ 'Regression testing checks that existing behaviour still works after a change.':'Pengujian regresi memastikan fitur yang sudah ada tetap berfungsi setelah perubahan.',
+ 'An exception represents an error or unusual condition during execution.':'Exception mewakili kesalahan atau kondisi tidak biasa saat program dijalankan.',
+ 'JSON is commonly used to exchange structured data.':'JSON umumnya digunakan untuk bertukar data terstruktur.',
+ 'Which growth rate is generally faster for large n?':'Laju pertumbuhan manakah yang umumnya lebih cepat untuk nilai n yang besar?',
+ 'What is the typical time complexity of reading an array element by index?':'Berapa kompleksitas waktu yang umumnya diperlukan untuk membaca elemen array berdasarkan indeks?',
+ 'An array index identifies an element position.':'Indeks array menunjukkan posisi suatu elemen.',
+ 'A queue removes the earliest added item first.':'Queue menghapus elemen yang paling awal dimasukkan terlebih dahulu.',
+ 'A stack removes the most recently added item first.':'Stack menghapus elemen yang paling akhir dimasukkan terlebih dahulu.',
+ 'A hash table is designed for fast key-based lookup.':'Hash table dirancang untuk pencarian cepat berdasarkan kunci.',
+ 'The average time complexity of binary search is logarithmic.':'Kompleksitas waktu rata-rata pencarian biner bersifat logaritmik.',
+ 'Big O describes how resource use grows with input size.':'Big O menjelaskan pertumbuhan penggunaan sumber daya seiring bertambahnya ukuran masukan.'
+};
+Object.assign(idQuestionMap,idQuestionAdditions);
+
 function progressForTrack(t){const data=curriculumUnits(t),total=data.reduce((sum,u,index)=>sum+unitNodeCount(t,index),0),done=completedCount(t,data);return {total,done,pct:total?Math.round(done/total*100):0}}
 function nextLessonForTrack(t){const data=curriculumUnits(t);for(let section=0;section<data.length;section++){for(let level=0;level<unitNodeCount(t,section);level++){if(!lessonDone(t,section,level)&&unlocked(t,section,level))return {section,level}}}return null}
 function continueLearning(){const next=nextLessonForTrack(track);if(next){startLesson(next.section,next.level);return}go('learn')}
