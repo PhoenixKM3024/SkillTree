@@ -1846,7 +1846,7 @@ function pauseMusic(){
  if(!musicPlaying){updateMusicDock();return}
  musicOffset=musicPosition();musicPlaying=false;clearInterval(musicScheduler);clearInterval(musicUiTimer);
  stopMusicVoices();
- setTimeout(()=>{if(localMusicContext&&localMusicContext.state==='running')localMusicContext.suspend().catch(()=>{})},90);
+ setTimeout(()=>{if(musicUserPaused&&!musicPlaying&&localMusicContext&&localMusicContext.state==='running')localMusicContext.suspend().catch(()=>{})},90);
  updateMusicDock();
 }
 function musicToggle(){if(musicPlaying)pauseMusic();else{musicUserPaused=false;startMusic()}}
