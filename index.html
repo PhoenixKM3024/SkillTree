@@ -396,6 +396,68 @@ body{padding-bottom:154px}
 .music-dock{bottom:calc(145px + env(safe-area-inset-bottom))!important}
 @media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:22px}.home-hero-character{position:absolute;right:-13px;bottom:-22px;min-height:0;opacity:.35;transform:scale(.9);pointer-events:none}.home-hero-copy{max-width:84%}.home-hero h1{font-size:32px}.home-active-track{max-width:100%}.home-stats{gap:7px}.home-stat{padding:11px 8px;gap:5px;flex-wrap:wrap}.home-stat>span{font-size:18px}.home-stat b{font-size:17px}.home-stat small{width:100%;margin-left:0;text-align:left;font-size:8px}.home-worlds{grid-template-columns:1fr}.home-bottom-grid{grid-template-columns:1fr}.world-card{grid-template-columns:92px 1fr}.language-switch{right:10px;bottom:calc(88px + env(safe-area-inset-bottom))}.music-dock{bottom:calc(145px + env(safe-area-inset-bottom))!important}}
 @media(max-width:430px){.home-section-head{align-items:flex-start;flex-direction:column}.home-section-head h2{font-size:21px}.home-hero-copy{max-width:100%}.home-hero-character{opacity:.17}.home-stat{justify-content:center}.home-stat small{text-align:center}.world-card{grid-template-columns:74px 1fr}.world-content{padding:14px}.home-hero-actions .btn{padding:10px 12px;font-size:12px}}
+
+/* VISUAL UPGRADE — richer world cards, atmospheric learning trail, and deeper lesson controls. */
+.home-wrap{max-width:960px}
+.home-hero{min-height:315px;background:radial-gradient(circle at 82% 18%,#ffffffbd 0 5%,transparent 5.5%),radial-gradient(circle at 89% 78%,#ffffff91 0 3%,transparent 3.5%),linear-gradient(118deg,#dff8e8 0%,#eaf7e9 46%,#e8efff 100%);box-shadow:0 7px 0 #d0e7d6,0 18px 40px #2b8c4b14}
+.home-hero:before{content:"";position:absolute;width:310px;height:310px;right:8%;top:-120px;border-radius:50%;border:1px solid #ffffffa8;box-shadow:0 0 0 18px #ffffff36,0 0 0 42px #ffffff22,0 0 0 70px #ffffff13;pointer-events:none}
+.home-hero:after{content:"✦  ·  ✧";position:absolute;right:28%;bottom:25px;color:#e0ae49;font-size:23px;letter-spacing:24px;opacity:.75;animation:homeSparkle 4.5s ease-in-out infinite}
+.dark .home-hero{background:radial-gradient(circle at 82% 18%,#ffffff14 0 5%,transparent 5.5%),linear-gradient(118deg,#1b402b 0%,#203b2e 46%,#202e46 100%)}
+@keyframes homeSparkle{50%{transform:translateY(-8px);opacity:1}}
+.home-hero h1{max-width:600px;text-wrap:balance}
+.home-hero-character .mascot{transform:scale(1.12);filter:drop-shadow(0 13px 11px #172d2724);animation:heroMascotFloat 3.8s ease-in-out infinite}
+@keyframes heroMascotFloat{50%{transform:translateY(-8px) scale(1.12)}}
+.home-stats{gap:14px}
+.home-stat{position:relative;overflow:hidden;min-height:83px;border-radius:20px;box-shadow:0 4px 0 var(--line),0 10px 24px #193d2410;transition:transform .18s,box-shadow .18s}
+.home-stat:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-28px;top:-31px;background:var(--soft);opacity:.8}
+.home-stat:hover{transform:translateY(-4px);box-shadow:0 7px 0 var(--line),0 16px 28px #193d241a}
+.home-stat>span,.home-stat b,.home-stat small{position:relative;z-index:1}
+.home-worlds{gap:19px}
+.world-card{border-radius:26px;min-height:274px;box-shadow:0 5px 0 var(--line),0 13px 30px #183d2511;transition:transform .22s,box-shadow .22s,border-color .22s}
+.world-card:hover{transform:translateY(-5px);box-shadow:0 9px 0 var(--line),0 20px 38px #183d251b;border-color:#b8e3c3}
+.world-art{isolation:isolate;font-size:48px;min-width:112px}
+.world-art:before{content:"";position:absolute;z-index:-1;width:118px;height:118px;border:1px solid #ffffffb5;border-radius:50%;box-shadow:0 0 0 12px #ffffff40,0 0 0 27px #ffffff25;animation:worldOrbit 17s linear infinite}
+.world-art:after{content:"";position:absolute;width:23px;height:23px;right:17px;bottom:24px;border-radius:7px;transform:rotate(28deg);background:#ffffff8a;box-shadow:0 0 0 8px #ffffff2b}
+.code-world .world-art:before{animation-direction:reverse}
+@keyframes worldOrbit{to{transform:rotate(360deg)}}
+.world-content{padding:21px 21px 18px}
+.world-content h3{font-size:24px;letter-spacing:-.8px}
+.world-content p{line-height:1.55}
+.world-content .btn{width:100%;margin-top:2px;border-radius:12px}
+.world-sub-link{font-size:12px}
+.home-tip{border-radius:22px;box-shadow:0 4px 0 var(--line);transition:transform .18s,box-shadow .18s}
+.home-tip:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--line)}
+.home-tip .tip-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:15px;background:var(--soft)}
+.unit{border-radius:26px;box-shadow:0 5px 0 var(--line),0 15px 32px #173b2310;transition:box-shadow .2s}
+.unit:hover{box-shadow:0 7px 0 var(--line),0 20px 40px #173b2318}
+.unitbar{background:linear-gradient(112deg,color-mix(in srgb,var(--unit-a) 17%,var(--panel)),color-mix(in srgb,var(--unit-b) 13%,var(--panel)) 72%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--unit-a) 20%,var(--line));padding:21px 24px}
+.unitbar h3{font-size:22px;letter-spacing:-.65px}
+.unitbar p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.unit-emblem{width:51px;height:51px;border-radius:17px;background:linear-gradient(145deg,#fff,var(--soft));border:1px solid color-mix(in srgb,var(--unit-a) 22%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--unit-a) 28%,var(--line)),0 9px 17px #172c1718;font-size:23px;transition:transform .18s}
+.unit-emblem:hover{transform:translateY(-3px) rotate(-5deg)}
+.path-scene{border-top:1px solid #ffffff88;background:radial-gradient(ellipse at 50% 10%,#ffffffd9 0%,#ffffff00 49%),radial-gradient(circle at 8% 24%,color-mix(in srgb,var(--unit-a) 11%,transparent) 0 9%,transparent 9.5%),radial-gradient(circle at 92% 67%,color-mix(in srgb,var(--unit-b) 11%,transparent) 0 11%,transparent 11.5%),linear-gradient(180deg,color-mix(in srgb,var(--unit-a) 4%,var(--panel)),color-mix(in srgb,var(--unit-b) 6%,var(--panel))}
+.path-scene:before{content:"";position:absolute;inset:14px 16px;z-index:0;pointer-events:none;border-radius:28px;background-image:radial-gradient(#9ab6a044 .8px,transparent .8px);background-size:19px 19px;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);opacity:.45}
+.path-wire .under{stroke-width:20;stroke:color-mix(in srgb,var(--unit-a) 20%,#d9e8db)}
+.path-wire .dots{stroke:color-mix(in srgb,var(--unit-a) 72%,#fff);stroke-width:7;stroke-dasharray:1 18;filter:drop-shadow(0 1px 1px #fff9)}
+.lesson-node{width:89px;height:86px;border-radius:46% 46% 48% 48%;box-shadow:0 9px 0 #20894b,0 15px 22px #184d2b28,inset 0 4px 0 #ffffffd8,inset 0 -4px 0 #248a4c55;filter:saturate(1.07);transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s,box-shadow .2s}
+.lesson-node:before{inset:8px 15px auto;height:15px;background:linear-gradient(90deg,#ffffff25,#ffffffb5,#ffffff25)}
+.lesson-node .node-icon{font-size:30px;text-shadow:0 1px 0 #ffffff5a}
+.lesson-node:hover{transform:translate(-50%,-58%) scale(1.1);filter:saturate(1.16) drop-shadow(0 8px 12px #35b76655);box-shadow:0 12px 0 #20894b,0 19px 28px #184d2b35,inset 0 4px 0 #ffffffdf}
+.lesson-node.current{animation:currentLessonPulse 2.8s ease-in-out infinite}
+@keyframes currentLessonPulse{50%{filter:saturate(1.18) drop-shadow(0 0 12px #56d78070)}}
+.lesson-node.done{background:linear-gradient(150deg,#fff0a9,#ffd15a 55%,#eda92c);box-shadow:0 9px 0 #bf861c,0 15px 22px #8e651f29,inset 0 4px 0 #ffffffd8}
+.lesson-node.locked{filter:grayscale(.12);opacity:.9}
+.path-companion{filter:drop-shadow(0 8px 8px #122b1e19)}
+.path-companion .mascot{transform-origin:50% 80%;animation:companionCharacter 3.4s ease-in-out infinite}
+.path-companion.right .mascot{animation-delay:-1.2s}
+@keyframes companionCharacter{50%{transform:translateY(-5px) rotate(2deg)}}
+.path-companion .mascot-bubble{border-radius:15px 15px 15px 5px;box-shadow:0 7px 18px #142b1b20;border-color:color-mix(in srgb,var(--unit-a) 18%,var(--line))}
+.question{line-height:1.35;text-wrap:pretty}
+.answer{min-height:56px;border-radius:17px;box-shadow:0 3px 0 var(--line);transition:transform .16s,border-color .16s,box-shadow .16s}
+.answer:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 var(--line),0 9px 18px #1d422118}
+.finish-card{padding:28px;border-radius:27px;background:radial-gradient(circle at 50% 0%,var(--soft),transparent 48%),var(--panel);box-shadow:0 7px 0 var(--line),0 18px 36px #193d2414}
+@media(max-width:620px){.home-hero{min-height:285px;padding:24px 21px}.home-stat{min-height:74px}.unitbar{padding:17px}.lesson-node{width:78px;height:76px}}
+@media(prefers-reduced-motion:reduce){.home-hero:after,.home-hero-character .mascot,.world-art:before,.lesson-node.current,.path-companion .mascot{animation:none!important}.home-stat,.world-card,.home-tip,.lesson-node,.answer{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
@@ -592,6 +654,7 @@ function translateLearningText(value){
  const original=String(value??'');if(state.language!=='id'||!original)return original;
  if(Object.prototype.hasOwnProperty.call(idQuestionMap,original))return idQuestionMap[original];
  if(Object.prototype.hasOwnProperty.call(idPhraseMap,original))return idPhraseMap[original];
+ const extraExact=idExtraPhrases.find(([en])=>en===original);if(extraExact)return extraExact[1];
  let text=original;
  const patterns=[
   [/^What is (.+) of (.+)\?$/i,(m,a,b)=>'Berapakah '+a+' dari '+b+'?'],
@@ -617,6 +680,110 @@ function translateLearningText(value){
  for(const [re,repl] of cleanup)text=text.replace(re,repl);
  return text.replace(/[ \t]{2,}/g,' ').replace(/\s+([,.;!?])/g,'$1').trim();
 }
+
+const idExtraPhrases=[
+ ['Convert the percentage to a decimal, then multiply.','Ubah persentase menjadi desimal, lalu kalikan.'],
+ ['Divide by 4, then multiply by the numerator.','Bagi dengan 4, lalu kalikan dengan pembilang.'],
+ ['Adding a positive number moves right on the number line.','Menambahkan bilangan positif menggeser posisi ke kanan pada garis bilangan.'],
+ ['The scale factor is 3, so multiply the second ratio part by 3.','Faktor skalanya 3, jadi kalikan bagian kedua perbandingan dengan 3.'],
+ ['Add the whole-number and decimal parts carefully.','Jumlahkan bagian bilangan bulat dan desimal dengan cermat.'],
+ ['List the common factors and choose the greatest.','Tuliskan faktor persekutuannya, lalu pilih yang terbesar.'],
+ ['Multiply before subtracting.','Lakukan perkalian sebelum pengurangan.'],
+ ['Discount = original price × discount rate.','Diskon = harga awal × persentase diskon.'],
+ ['Divide both sides by the coefficient of x.','Bagi kedua ruas dengan koefisien x.'],
+ ['Collect the coefficients of the like terms.','Gabungkan koefisien dari suku-suku sejenis.'],
+ ['Multiply the number outside the bracket by every term inside.','Kalikan bilangan di luar kurung dengan setiap suku di dalam kurung.'],
+ ['Substitute the value of x, then follow the order of operations.','Substitusikan nilai x, lalu ikuti urutan operasi.'],
+ ['Add the constant to both sides, then divide by the coefficient.','Tambahkan konstanta pada kedua ruas, lalu bagi dengan koefisiennya.'],
+ ['The sequence increases by 3 each time.','Barisan tersebut bertambah 3 pada setiap suku.'],
+ ['Take out the highest common factor.','Keluarkan faktor persekutuan terbesar.'],
+ ['Angles on a straight line add to 180°.','Jumlah sudut pada garis lurus adalah 180°'],
+ ['Area of a triangle = ½ × base × perpendicular height.','Luas segitiga = ½ × alas × tinggi tegak lurus.'],
+ ['A square has four equal sides.','Persegi memiliki empat sisi sama panjang.'],
+ ['Area = length × width.','Luas = panjang × lebar.'],
+ ['Circumference is 2πr, or πd.','Keliling lingkaran adalah 2πr atau πd.'],
+ ['Volume = length × width × height.','Volume = panjang × lebar × tinggi.'],
+ ['Use a² + b² = c².','Gunakan rumus a² + b² = c².'],
+ ['The interior angles of a triangle add to 180°.','Jumlah sudut dalam segitiga adalah 180°'],
+ ['At constant speed, distance increases in the same ratio as time.','Pada kecepatan tetap, jarak bertambah sebanding dengan waktu.'],
+ ['The product xy is constant.','Hasil kali xy bernilai konstan.'],
+ ['Average speed equals distance divided by time.','Kecepatan rata-rata sama dengan jarak dibagi waktu.'],
+ ['Convert the percentage to a decimal and multiply.','Ubah persentase menjadi desimal lalu kalikan.'],
+ ['A 25% increase is multiplication by 1.25.','Kenaikan 25% berarti mengalikan dengan 1,25.'],
+ ['Subtract 15% of the original price.','Kurangi harga awal sebesar 15%.'],
+ ['The tax-inclusive price is 120% of the original.','Harga setelah pajak adalah 120% dari harga awal.'],
+ ['Simple interest is principal × rate × time.','Bunga tunggal = modal × suku bunga × waktu.'],
+ ['Apply the second discount to the already reduced price.','Terapkan diskon kedua pada harga yang sudah dikurangi.'],
+ ['In y = mx + c, m is the gradient and c is the intercept.','Pada y = mx + c, m adalah gradien dan c adalah titik potong sumbu-y.'],
+ ['The gradient is (7 − 3)/2 = 2, and the intercept is 3.','Gradiennya adalah (7 − 3)/2 = 2, dan titik potong sumbu-y adalah 3.'],
+ ['The second sequence has a constant difference of 4.','Barisan kedua memiliki beda tetap sebesar 4.'],
+ ['A circle centred at the origin has x² + y² = r².','Lingkaran yang berpusat di titik asal memiliki persamaan x² + y² = r².'],
+ ['Magnitude = √(3² + 4²) = 5.','Panjang vektor = √(3² + 4²) = 5.'],
+ ['Gradient = change in y divided by change in x.','Gradien = perubahan y dibagi perubahan x.'],
+ ['Set f′(x) = 2x − 4 equal to zero: x = 2.','Samakan f′(x) = 2x − 4 dengan nol: x = 2.'],
+ ['The region is a rectangle with width 4 and height 3.','Daerah tersebut berupa persegi panjang dengan lebar 4 dan tinggi 3.'],
+ ['The pigeonhole principle needs one more person than the 12 categories.','Prinsip rumah merpati memerlukan satu orang lebih banyak daripada 12 kategori.'],
+ ['Order does not matter, so use combinations rather than permutations.','Urutan tidak diperhitungkan, jadi gunakan kombinasi, bukan permutasi.'],
+ ['The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','Jumlah faktornya adalah (2+1)(1+1)(1+1) = 12 untuk p²qr.'],
+ ['An exterior angle equals the sum of the two remote interior angles.','Sudut luar sama dengan jumlah dua sudut dalam yang tidak berdekatan dengannya.'],
+ ['Area scales as the square of the side ratio.','Perbandingan luas merupakan kuadrat dari perbandingan sisi.'],
+ ['Opposite angles in a cyclic quadrilateral add to 180°.','Sudut-sudut berhadapan pada segi empat siklik berjumlah 180°'],
+ ['Count factors of 5.','Hitung banyak faktor 5.'],
+ ['Any common divisor of a and a+b also divides b, so it must be 1.','Setiap pembagi persekutuan a dan a+b juga membagi b, sehingga nilainya harus 1.'],
+ ['Every odd square is congruent to 1 modulo 8.','Kuadrat setiap bilangan ganjil kongruen dengan 1 modulo 8.'],
+ ['Input allows a program to receive information.','Input memungkinkan program menerima informasi.'],
+ ['Conditions evaluate to true or false.','Kondisi menghasilkan nilai benar atau salah.'],
+ ['The five values are 0, 1, 2, 3 and 4.','Kelima nilainya adalah 0, 1, 2, 3, dan 4.'],
+ ['A for loop is commonly used when iterating a known range.','Perulangan for biasanya digunakan saat mengiterasi rentang yang sudah diketahui.'],
+ ['The loop keeps running if its stopping condition is never reached.','Perulangan terus berjalan jika kondisi berhentinya tidak pernah tercapai.'],
+ ['break exits the nearest loop.','break keluar dari perulangan terdalam yang sedang berjalan.'],
+ ['continue moves to the next loop iteration.','continue melanjutkan ke iterasi perulangan berikutnya.'],
+ ['Parameters let a function receive input values.','Parameter memungkinkan fungsi menerima nilai masukan.'],
+ ['return sends a value from a function to its caller.','return mengirimkan nilai dari fungsi kembali ke pemanggilnya.'],
+ ['Functions make programs easier to reuse, test and understand.','Fungsi membuat program lebih mudah digunakan kembali, diuji, dan dipahami.'],
+ ['A local variable is available only in its declared scope.','Variabel lokal hanya tersedia dalam cakupan tempat variabel itu dideklarasikan.'],
+ ['A call runs the function body.','Pemanggilan fungsi menjalankan isi fungsi tersebut.'],
+ ['Recursive functions solve problems by calling themselves on smaller cases.','Fungsi rekursif menyelesaikan masalah dengan memanggil dirinya sendiri pada kasus yang lebih kecil.'],
+ ['Lists and arrays hold ordered groups of values.','List dan array menyimpan kumpulan nilai yang berurutan.'],
+ ['An index identifies an element position.','Indeks menunjukkan posisi suatu elemen.'],
+ ['Many languages start array indices at zero.','Banyak bahasa pemrograman memulai indeks array dari nol.'],
+ ['Sorting arranges items according to an ordering rule.','Pengurutan menyusun elemen berdasarkan aturan urutan tertentu.'],
+ ['A bug is an error or defect in software.','Bug adalah kesalahan atau cacat pada perangkat lunak.'],
+ ['A test case checks whether a program behaves as expected.','Test case memeriksa apakah program berperilaku sesuai harapan.'],
+ ['Edge cases check behaviour at unusual or boundary inputs.','Edge case memeriksa perilaku program pada masukan yang tidak biasa atau berada di batas.'],
+ ['Refactoring improves internal structure while preserving behaviour.','Refactoring memperbaiki struktur internal kode tanpa mengubah perilakunya.'],
+ ['The inner decision is evaluated only within the outer branch.','Keputusan di bagian dalam hanya diperiksa di dalam cabang luar.'],
+ ['An else-if chain checks further alternatives.','Rangkaian else-if memeriksa pilihan alternatif berikutnya.'],
+ ['Guard clauses handle special cases early and reduce nesting.','Guard clause menangani kasus khusus lebih awal dan mengurangi kondisi bersarang.'],
+ ['AND is evaluated before OR: false OR true is true.','AND dievaluasi sebelum OR: false OR true menghasilkan true.'],
+ ['The negation of greater than five is less than or equal to five.','Negasi dari lebih besar dari lima adalah lebih kecil dari atau sama dengan lima.'],
+ ['Truth tables systematically list Boolean input combinations and results.','Tabel kebenaran mencantumkan kombinasi masukan Boolean dan hasilnya secara sistematis.'],
+ ['Assignment changes a value; comparison tests a relationship.','Penugasan mengubah nilai; perbandingan menguji hubungan antar nilai.'],
+ ['A sentinel marks a condition such as the end of input.','Sentinel menandai kondisi tertentu, misalnya akhir masukan.'],
+ ['An accumulator is updated repeatedly to combine values.','Akumulator diperbarui berulang kali untuk menggabungkan nilai.'],
+ ['The inner body runs 3 × 4 = 12 times.','Bagian dalam perulangan berjalan 3 × 4 = 12 kali.'],
+ ['The loop must make progress toward its stopping condition.','Perulangan harus terus bergerak menuju kondisi berhentinya.'],
+ ['Iteration processes collection elements one at a time.','Iterasi memproses elemen koleksi satu per satu.'],
+ ['Default values provide fallback arguments.','Nilai bawaan menyediakan argumen pengganti jika argumen tidak diberikan.'],
+ ['Pure functions are predictable and do not change external state.','Fungsi murni dapat diprediksi dan tidak mengubah state eksternal.'],
+ ['Side effects include modifying external variables, files or the DOM.','Efek samping mencakup perubahan variabel eksternal, file, atau DOM.'],
+ ['Descriptive names make function purpose easier to recognise.','Nama yang deskriptif memudahkan kita mengenali tujuan fungsi.'],
+ ['return transfers control back to the caller.','return mengembalikan kendali ke pemanggil fungsi.'],
+ ['Scope determines where a binding is visible.','Cakupan menentukan bagian program tempat suatu nama variabel dapat diakses.'],
+ ['Shared mutable state creates hidden dependencies.','State bersama yang dapat berubah menciptakan dependensi tersembunyi.'],
+ ['Direct indexing takes constant time in a standard array.','Mengakses elemen berdasarkan indeks membutuhkan waktu konstan pada array standar.'],
+ ['These methods add an element at the end of common list/array types.','Metode ini menambahkan elemen ke akhir list atau array.'],
+ ['Slicing selects a portion of a sequence.','Slicing memilih sebagian elemen dari suatu urutan.'],
+ ['Rows and columns make a grid representation.','Baris dan kolom membentuk representasi kisi.'],
+ ['An empty collection has length zero.','Koleksi kosong memiliki panjang nol.'],
+ ['Binary search requires sorted data.','Pencarian biner memerlukan data yang sudah terurut.'],
+ ['A unit test checks a small piece of code in isolation.','Unit test memeriksa bagian kecil kode secara terpisah.'],
+ ['An assertion checks whether a condition is true.','Assertion memeriksa apakah suatu kondisi bernilai benar.'],
+ ['Regression testing checks that existing behaviour still works after a change.','Pengujian regresi memastikan perilaku yang sudah ada tetap bekerja setelah perubahan.'],
+ ['An exception represents an error or unusual condition during execution.','Exception mewakili kesalahan atau kondisi tidak biasa saat program dijalankan.'],
+ ['JSON is commonly used to exchange structured data.','JSON biasanya digunakan untuk bertukar data terstruktur.']
+];
+
 function progressForTrack(t){const data=curriculumUnits(t),total=data.reduce((sum,u,index)=>sum+unitNodeCount(t,index),0),done=completedCount(t,data);return {total,done,pct:total?Math.round(done/total*100):0}}
 function nextLessonForTrack(t){const data=curriculumUnits(t);for(let section=0;section<data.length;section++){for(let level=0;level<unitNodeCount(t,section);level++){if(!lessonDone(t,section,level)&&unlocked(t,section,level))return {section,level}}}return null}
 function continueLearning(){const next=nextLessonForTrack(track);if(next){startLesson(next.section,next.level);return}go('learn')}
@@ -972,16 +1139,17 @@ function sayLine(line,speaker){
  if(!state.voice)return;
  const src=characterLines[speaker]&&characterLines[speaker][line];
  try{
-  if(src){
+  if(src&&state.language!=='id'){
    if(currentVoiceAudio){currentVoiceAudio.pause();currentVoiceAudio.currentTime=0}
    currentVoiceAudio=new Audio(src);currentVoiceAudio.volume=.82;currentVoiceAudio.play().catch(()=>{});return;
   }
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
   const profile=voiceProfiles[speaker]||voiceProfiles.jak;
-  const u=new SpeechSynthesisUtterance(line);u.rate=profile.rate;u.pitch=profile.pitch;u.volume=.8;
+  const spoken=state.language==='id'?translateLearningText(line):line;
+  const u=new SpeechSynthesisUtterance(spoken);u.rate=profile.rate;u.pitch=profile.pitch;u.volume=.8;u.lang=state.language==='id'?'id-ID':'en-US';
   const voices=speechSynthesis.getVoices();
-  const chosen=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&profile.voiceHint.some(h=>v.name.toLowerCase().includes(h)));
+  const chosen=state.language==='id'?voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('id')):voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&profile.voiceHint.some(h=>v.name.toLowerCase().includes(h)));
   if(chosen)u.voice=chosen;
   speechSynthesis.speak(u);
  }catch(e){}
@@ -1846,7 +2014,7 @@ function unitSubtitle(t,s){
   c:['Learn C syntax, types and input/output.','Use conditions, loops and functions.','Work with arrays and strings.','Understand pointers, structs and memory.'],
   mixed:['Learn core programming concepts.','Use conditions and loops to control a program.','Choose useful data structures.','Reason about algorithms and test software.']
  };
- return (hints[t]||hints.coding)[s]||'Strengthen your skills with a new set of ideas.';
+ return translateLearningText((hints[t]||hints.coding)[s]||'Strengthen your skills with a new set of ideas.');
 }
 
 function learn(){
@@ -1874,9 +2042,9 @@ function renderQuestion(){
  const it=items[q],timed=track==='olympiad',seconds=timed?(it[4]==='quick'?20:it[4]==='hard'?600:60):0;
  const progress=(q/items.length)*100;
  const hearts='<div class="lesson-hearts" aria-label="'+lessonHearts+' '+tr('hearts remaining','nyawa tersisa')+'">'+[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('')+'</div>';
- const header=reviewMode?tr('MEMORY GARDEN REVIEW','ULASAN TAMAN MEMORI'):lessonTitles[lesson%lessonTitles.length].toUpperCase();
+ const header=reviewMode?tr('MEMORY GARDEN REVIEW','ULASAN TAMAN MEMORI'):translateLearningText(lessonTitles[lesson%lessonTitles.length]).toUpperCase();
  const companion=randomPick(['robot','girl','lumi','milo']);
- shell('<div class="lessonbox question-enter"><button class="tab" onclick="go(\'learn\')">← '+tr('Learning path','Jalur belajar')+'</button><div class="lesson-topline"><div class="eyebrow">'+header+' · '+localUnitTitle(curriculumUnits(track)[unit].title)+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(reviewMode?tr('BRING OLD IDEAS BACK','INGAT KEMBALI MATERI LAMA'):tr('KEEP YOUR STREAK','JAGA KONSISTENSIMU'))+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+it[0]+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+a+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+mascotMarkup(companion)+'</div><div class="speech" id="feedback">'+tr('Choose your answer.','Pilih jawabanmu.')+'</div></div><div class="lesson-actions"><button class="btn hidden" id="next">'+tr('Continue','Lanjut')+' →</button></div></div>');
+ shell('<div class="lessonbox question-enter"><button class="tab" onclick="go(\'learn\')">← '+tr('Learning path','Jalur belajar')+'</button><div class="lesson-topline"><div class="eyebrow">'+header+' · '+localUnitTitle(curriculumUnits(track)[unit].title)+'</div>'+hearts+'</div><div class="progress"><span id="lessonProgress" style="width:'+progress+'%"></span></div><div class="pathhead"><div class="eyebrow">'+(reviewMode?tr('BRING OLD IDEAS BACK','INGAT KEMBALI MATERI LAMA'):tr('KEEP YOUR STREAK','JAGA KONSISTENSIMU'))+'</div>'+(timed?'<div class="pill" id="timer">⏱ '+seconds+'s</div>':'')+'</div><div class="question">'+translateLearningText(it[0])+'</div><div class="answers">'+it[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+translateLearningText(a)+'</button>').join('')+'</div><div id="feedbackArea" class="character-feedback"><div class="avatar">'+mascotMarkup(companion)+'</div><div class="speech" id="feedback">'+tr('Choose your answer.','Pilih jawabanmu.')+'</div></div><div class="lesson-actions"><button class="btn hidden" id="next">'+tr('Continue','Lanjut')+' →</button></div></div>');
  let answered=false,remaining=seconds;
  const finish=(choice,expired)=>{
   if(answered)return;answered=true;if(activeLessonTimer){clearInterval(activeLessonTimer);activeLessonTimer=null}
@@ -1884,7 +2052,7 @@ function renderQuestion(){
   document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===it[2])x.classList.add('correct')});
   if(!correct&&!expired){const wrong=document.querySelector('[data-answer="'+choice+'"]');if(wrong)wrong.classList.add('wrong')}
   const fb=$('#feedback');
-  fb.textContent=expired?tr('Time is up. ','Waktu habis. ')+it[3]:correct?(score%3===0?tr('Aha! That is correct! ','Aha! Benar! '):tr('That is correct! ','Benar! '))+it[3]:tr('Not quite. ','Belum tepat. ')+it[3];
+  const explanation=translateLearningText(it[3]);fb.textContent=expired?tr('Time is up. ','Waktu habis. ')+explanation:correct?(score%3===0?tr('Aha! That is correct! ','Aha! Benar! '):tr('That is correct! ','Benar! '))+explanation:tr('Not quite. ','Belum tepat. ')+explanation;
   const area=$('#feedbackArea');area.classList.toggle('good',correct);area.classList.toggle('bad',!correct);
   document.querySelector('.lesson-hearts').innerHTML=[0,1,2,3,4].map(i=>'<span class="'+(i>=lessonHearts?'lost':'')+'">♥</span>').join('');
   const source=reviewMode?reviewSources[q]:{track,unit,lesson,qIndex:q};
