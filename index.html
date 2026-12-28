@@ -1699,7 +1699,7 @@ const studyPlaylist=[
 ];
 function musicDuration(index){const t=studyPlaylist[index];return t.bars*240/t.bpm}
 let musicIndex=0,localMusicContext=null,localMusicMaster=null,musicVoices=[];
-let musicPlaying=false,musicUserPaused=false,musicAutoplayBlocked=false;
+let musicPlaying=false,musicUserPaused=false,musicAutoplayBlocked=false,musicStartToken=0;
 let musicOffset=0,musicStartedAt=0,musicNextBar=0,musicScheduler=null,musicUiTimer=null;
 const musicFormat=seconds=>{const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 function musicPosition(){
@@ -1819,9 +1819,12 @@ function scheduleMusicAhead(){
  }
 }
 async function startMusic(){
+ if(musicPlaying)return;
  if(!ensureMusicContext())return;
+ const token=++musicStartToken;
  musicUserPaused=false;
- try{await localMusicContext.resume()}catch(error){musicAutoplayBlocked=true;updateMusicDock();return}
+ try{await localMusicContext.resume()}catch(error){if(token===musicStartToken){musicAutoplayBlocked=true;updateMusicDock()}return}
+ if(token!==musicStartToken)return;
  if(localMusicContext.state!=='running'){musicAutoplayBlocked=true;updateMusicDock();return}
  musicAutoplayBlocked=false;
  if(musicPlaying){updateMusicDock();return}
@@ -1839,13 +1842,14 @@ async function startMusic(){
  scheduleMusicAhead();updateMusicDock();
 }
 function pauseMusic(){
- if(!musicPlaying)return;
+ musicUserPaused=true;musicStartToken++;
+ if(!musicPlaying){updateMusicDock();return}
  musicOffset=musicPosition();musicPlaying=false;clearInterval(musicScheduler);clearInterval(musicUiTimer);
  stopMusicVoices();
  setTimeout(()=>{if(localMusicContext&&localMusicContext.state==='running')localMusicContext.suspend().catch(()=>{})},90);
  updateMusicDock();
 }
-function musicToggle(){if(musicPlaying)pauseMusic();else startMusic()}
+function musicToggle(){if(musicPlaying)pauseMusic();else{musicUserPaused=false;startMusic()}}
 function switchMusicTrack(index,autoplay){
  const shouldPlay=autoplay||musicPlaying;
  clearInterval(musicScheduler);clearInterval(musicUiTimer);
