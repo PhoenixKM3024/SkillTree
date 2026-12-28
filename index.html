@@ -532,7 +532,7 @@ function mathPack(section,stage){
   mc('Write 0.00072 in standard form.',['7.2 × 10⁻³','7.2 × 10⁻⁴','72 × 10⁻⁵','7.2 × 10⁴'],1,'Move the decimal point four places right: 7.2 × 10⁻⁴.')
  ];
  if(section===9)return [
-  mc('Factorise x² + '+(5+k)+'x + '+((2+k)*(3+k))+'.',['(x + '+(2+k)+')(x + 3)','(x + 2)(x + '+(3+k)+')','(x − 2)(x − '+(3+k)+')','(x + 1)(x + '+((2+k)*(3+k))+')'],0,'Find two numbers with the required product and sum.'),
+  mc('Factorise x² + '+(5+k)+'x + '+((2+k)*(3+k))+'.',['(x + '+(2+k)+')(x + '+(3+k)+')','(x + 2)(x + 3)','(x − 2)(x − '+(3+k)+')','(x + 1)(x + '+((2+k)*(3+k))+')'],0,'Find two numbers with the required product and sum.'),
   mc('Solve x² − 5x + 6 = 0.',['x = 1 or 6','x = 2 or 3','x = −2 or −3','x = −1 or −6'],1,'Factorise as (x − 2)(x − 3) = 0.'),
   mc('Expand (x + 5)(x − 2).',['x² + 7x − 10','x² + 3x − 10','x² − 3x + 10','x² + 10x − 7'],1,'Multiply each term to get x² + 3x − 10.'),
   mc('What is the discriminant of ax² + bx + c?',['b² − 4ac','b² + 4ac','a² − 4bc','4ac − b'],0,'The discriminant is b² − 4ac.'),
@@ -564,6 +564,9 @@ function mathPack(section,stage){
 }
 function olympiadPack(section,stage){
  const n=stage+1;
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const fact=x=>{let v=1;for(let i=2;i<=x;i++)v*=i;return v};
+ const choose=(x,r)=>fact(x)/(fact(r)*fact(x-r));
  if(section===0)return [
   mc('What is the remainder when '+(n+2)+'^'+(2*n+3)+' is divided by '+(n+3)+'?',[String(((n+2)**(2*n+3))%(n+3)+2),String(((n+2)**(2*n+3))%(n+3)+1),String(((n+2)**(2*n+3))%(n+3)),String(((n+2)**(2*n+3))%(n+3)-1)],2,'Reduce the base modulo the divisor, then use the repeating powers.','quick'),
   mc('How many positive divisors does p²q have when p and q are distinct primes?',['4','5','6','8'],2,'Its divisor count is (2 + 1)(1 + 1) = 6.','quick'),
@@ -571,16 +574,69 @@ function olympiadPack(section,stage){
   mc('What is the units digit of 7^'+(20+n)+'?',['1','3','7','9'],([0,2,3,1][((20+n)%4)]),'The units digits of powers of 7 repeat 7, 9, 3, 1.','quick'),
   numeric('How many integers from 1 to '+(60+20*n)+' are divisible by 4 or 6?',Math.floor((60+20*n)/4)+Math.floor((60+20*n)/6)-Math.floor((60+20*n)/12),'Use inclusion-exclusion: count each set, then subtract the overlap.','quick'),
   mc('Which is the prime factorisation of '+(2**(n%3+2)*3**2)+'?',['2² × 3²','2³ × 3²','2⁴ × 3²','2 × 3³'],n%3,'The exponents record how many times each prime occurs.','quick'),
-  numeric('If n leaves remainder '+(n+1)+' when divided by 7, what remainder does 3n leave?',(3*(n+1))%7,'Multiply the original congruence by 3 and reduce modulo 7.','quick'),
+  numeric('If an integer leaves remainder '+(n+1)+' when divided by 7, what remainder does three times that integer leave?',(3*(n+1))%7,'Multiply the congruence by 3 and reduce modulo 7.','quick'),
   mc('Which number has exactly 3 positive divisors?',['8','25','12','18'],1,'A square of a prime has exactly three divisors: 1, p and p².','quick')
+ ];
+ if(section===1){
+  const m=5+n, common=gcd(12,m),least=12*m/common;
+  return [
+   numeric('The sum of three consecutive integers is '+(60+6*n)+'. What is the middle integer?',(60+6*n)/3,'The middle of three consecutive integers is their average.','quick'),
+   numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
+   mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3, so the number is '+(10*(n+1)+(n+4))+'.','standard'),
+   numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
+   numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+m+'.',least+1,'It is one more than the least common multiple of 12 and '+m+'.','standard'),
+   mc('A fair coin is tossed four times. What is the probability of exactly one head?',['1/4','1/8','3/8','1/2'],0,'There are four choices for the position of the head among 16 equally likely outcomes.','standard'),
+   numeric('Find the sum of integers from 1 to '+(40+10*n)+' that are not divisible by 5.',(40+10*n)*(41+10*n)/2-5*(Math.floor((40+10*n)/5))*(Math.floor((40+10*n)/5)+1)/2,'Subtract the sum of multiples of 5 from the triangular sum.','hard'),
+   mc('Which prime-factor pattern gives exactly 12 positive divisors?',['p¹¹','p⁵q','p²qr','p³q²'],2,'The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','hard')
+  ];
+ }
+ if(section===2)return [
+  numeric('How many ways can '+(n+2)+' distinct finalists stand in a line?',fact(n+2),'Arrange all distinct objects: multiply the descending choices.','quick'),
+  numeric('How many pairs can be selected from '+(n+4)+' people?',choose(n+4,2),'Use the combinations formula n(n−1)/2.','quick'),
+  numeric('How many subsets does a set with '+(n+2)+' elements have?',2**(n+2),'Each element is either included or excluded.','quick'),
+  numeric('At least how many people guarantee that two share one of 12 birth months?',13,'The pigeonhole principle needs one more person than the 12 categories.','quick'),
+  numeric('How many two-digit codes can be made from '+(n+3)+' symbols without repetition?',(n+3)*(n+2),'There are n+3 choices for the first position and n+2 for the second.','quick'),
+  numeric('How many diagonals does a polygon with '+(n+6)+' sides have?',(n+6)*(n+3)/2,'Use n(n−3)/2.','standard'),
+  numeric('A code has '+(n+2)+' digits, each with 5 possible symbols. How many codes are possible?',5**(n+2),'Multiply the five independent choices for each position.','standard'),
+  numeric('How many ways can 3 students be selected from '+(n+5)+' students?',choose(n+5,3),'Order does not matter, so use combinations rather than permutations.','hard')
+ ];
+ if(section===3)return [
+  numeric('If x+y = '+(8+n)+' and xy = '+(8+n), (8+n)*(8+n)-2*(8+n),'Use x²+y² = (x+y)²−2xy.','standard'),
+  mc('For positive a and b, which inequality is always true?',['a²+b² < 2ab','a²+b² ≥ 2ab','a²+b² = ab','a+b < 2ab'],1,'(a−b)² ≥ 0 gives a²+b² ≥ 2ab.','standard'),
+  mc('If 2x − 3 < '+(7+n)+', what is the solution?',['x < '+(2+n/2),'x < '+(5+n/2),'x > '+(5+n/2),'x > '+(2+n/2)],1,'Add 3 and divide both sides by 2.','quick'),
+  numeric('What is the minimum value of x² − '+(4+n)+'x + '+(5+n)+' for real x?',(5+n)-((4+n)**2)/4,'Complete the square; the minimum occurs at x = (4+n)/2.','standard'),
+  numeric('If 3a + 2b = '+(12+2*n)+' and a = 2, find b.',(12+2*n-6)/2,'Substitute a = 2, then solve the resulting linear equation.','quick'),
+  numeric('If x and y are roots of t² − '+(6+n)+'t + '+(5+n)+' = 0, find x²+y².',(6+n)**2-2*(5+n),'Use sum and product of roots: x²+y² = (x+y)²−2xy.','standard'),
+  mc('Which expression is equal to (a+b)²?',['a²+b²','a²+2ab+b²','a²−2ab+b²','2a²+2b²'],1,'Expand the square of a binomial.','quick'),
+  numeric('For positive x, find the minimum of x + '+((n+2)*(n+2))+'/x.',2*(n+2),'By AM-GM, x + c²/x ≥ 2c.','hard')
+ ];
+ if(section===4)return [
+  numeric('A regular polygon has each exterior angle '+(360/(n+4))+'°. How many sides does it have?',n+4,'The exterior angles of a convex polygon sum to 360°.','quick'),
+  mc('Two similar triangles have side ratio 2:3. What is their area ratio?',['2:3','4:9','6:9','8:27'],1,'Area scales as the square of the side ratio.','standard'),
+  numeric('The interior angles of a quadrilateral are 80°, 95°, 100° and x°. Find x.',85,'The interior angle sum is 360°.','quick','°'),
+  numeric('A chord is 8 cm long and 3 cm from the centre of a circle. Find the radius.',5,'The perpendicular from the centre bisects the chord: r² = 4² + 3².','standard',' cm'),
+  numeric('A triangle has side lengths 13, 14 and 15. Its area is…',84,'Heron’s formula gives √(21×8×7×6) = 84.','hard'),
+  numeric('A right triangle has legs '+(3*n)+' and '+(4*n)+'. Find its hypotenuse.',5*n,'Use Pythagoras’ theorem.','quick'),
+  mc('Opposite angles in a cyclic quadrilateral are…',['equal','supplementary','complementary','always 90°'],1,'Opposite angles in a cyclic quadrilateral add to 180°.','standard'),
+  numeric('A right triangle has legs 9 and 12. What is its inradius?',3,'For a right triangle, r = (a+b−c)/2 and c = 15.','hard')
+ ];
+ if(section===5)return [
+  mc('What is the remainder when 3^'+(8+n)+' is divided by 8?',['1','3','5','7'],0,'Since 3² ≡ 1 (mod 8), every even power is 1 modulo 8.','quick'),
+  numeric('How many trailing zeroes does '+(20+5*n)+'! have?',(()=>{let x=20+5*n,s=0;while(x>=5){x=Math.floor(x/5);s+=x}return s})(),'Count factors of 5 in the factorial.','quick'),
+  mc('If n is odd, what is the remainder of n² modulo 8?',['0','1','3','7'],1,'Every odd square is congruent to 1 modulo 8.','hard'),
+  mc('If p is a prime greater than 3, which statement is always true?',['p is even','p is divisible by 3','p²−1 is divisible by 24','p²+1 is divisible by 8'],2,'p is odd and not divisible by 3, so both 8 and 3 divide p²−1.','standard'),
+  mc('If gcd(a,b)=1, what is gcd(a,a+b)?',['1','a','b','a+b'],0,'Any common divisor of a and a+b also divides b, so it must be 1.','standard'),
+  numeric('How many integers from 1 to '+(100+20*n)+' are relatively prime to 10?',(100+20*n)*.4,'They are not divisible by 2 or 5; apply inclusion-exclusion.','standard'),
+  numeric('How many positive divisors does p³q² have when p and q are distinct primes?',(3+1)*(2+1),'Multiply (exponent + 1) for each prime power.','quick'),
+  mc('What is the remainder when 10^100 is divided by 9?',['0','1','8','10'],1,'10 ≡ 1 (mod 9), so every positive power is 1 modulo 9.','quick')
  ];
  return [
   numeric('The sum of three consecutive integers is '+(60+6*n)+'. What is the middle integer?',(60+6*n)/3,'The middle of three consecutive integers is their average.','quick'),
   numeric('How many diagonals does a polygon with '+(5+n)+' sides have?',(5+n)*(2+n)/2,'Use n(n − 3) / 2.','quick'),
-  mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3, so the number is '+(10*(n+1)+(n+4))+'.','standard'),
+  mc('A two-digit number has digit sum '+(5+2*n)+'. Reversing its digits increases it by 27. Which number fits?',[''+(10*(n+1)+(n+4)),''+(10*(n+2)+(n+3)),''+(10*(n+3)+(n+2)),''+(10*(n+4)+(n+1))],0,'Let the digits be a and b. Their sum is '+(5+2*n)+' and b − a = 3.','standard'),
   numeric('A rectangle has perimeter '+(30+2*n)+' and integer side lengths. How many unordered positive side pairs are possible?',Math.floor((15+n)/2),'For perimeter 2(a+b), count positive unordered pairs with a+b fixed.','standard'),
-  numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+(5+n)+'.',((5+n)%2===0?1:0)+1,'It is one more than the least common multiple of the divisors.','standard'),
-  mc('A fair coin is tossed '+(2+n)+' times. What is the probability of exactly one head?',['1/4',''+(2+n)+'/'+(2**(2+n)),'1/2','3/8'],1,'Choose the position of the single head, then divide by all equally likely outcomes.','standard'),
+  numeric('Find the smallest positive integer that leaves remainder 1 on division by 2, 3, 4 and '+(5+n)+'.',1+12*(5+n)/gcd(12,5+n),'It is one more than the least common multiple of 12 and '+(5+n)+'.','standard'),
+  mc('A fair coin is tossed four times. What is the probability of exactly one head?',['1/4','1/8','3/8','1/2'],0,'There are four choices for the head among 16 equally likely outcomes.','standard'),
   numeric('Find the sum of integers from 1 to '+(40+10*n)+' that are not divisible by 5.',(40+10*n)*(41+10*n)/2-5*(Math.floor((40+10*n)/5))*(Math.floor((40+10*n)/5)+1)/2,'Subtract the sum of multiples of 5 from the triangular sum.','hard'),
   mc('Which prime-factor pattern gives exactly 12 positive divisors?',['p¹¹','p⁵q','p²qr','p³q²'],2,'The divisor count is (2+1)(1+1)(1+1) = 12 for p²qr.','hard')
  ];
