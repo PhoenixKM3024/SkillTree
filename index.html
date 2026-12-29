@@ -1562,23 +1562,130 @@ main#app.wrap{width:94vw!important;max-width:1480px!important;margin:28px auto 1
  #languageSwitch#languageSwitch{left:10px!important;bottom:86px!important;padding:7px 9px!important}
  .bottom{bottom:8px!important}
 }
+
+/* SKILLTREE UI PASS — true full-width desktop map, dependable player, drawn flags */
+html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body{overflow-x:hidden!important;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#234b34 0,transparent 46%),var(--bg)!important}
+main#app.wrap{width:97vw!important;max-width:none!important;margin:clamp(20px,2.7vw,42px) auto 170px!important}
+#app>.page{width:100%!important;max-width:none!important}
+#app .home-wrap{width:100%!important;max-width:none!important;margin:0 auto!important}
+#app .home-hero{min-height:clamp(320px,26vw,430px)!important;padding:clamp(32px,4vw,64px)!important;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr)!important;border-radius:34px!important;box-shadow:0 8px 0 #071c11,0 25px 65px #06170e66,inset 0 1px 0 #ffffff30!important}
+#app .home-hero h1{font-size:clamp(42px,4.4vw,70px)!important;max-width:960px;letter-spacing:-2.6px!important}
+#app .home-hero p{font-size:clamp(16px,1.25vw,19px)!important;max-width:850px!important;line-height:1.65}
+#app .home-hero-character{min-height:290px!important}
+#app .home-hero-character .mascot{transform:scale(1.35);transform-origin:center}
+#app .home-stats{gap:clamp(12px,1.4vw,22px)!important;margin:30px 0 46px!important}
+#app .home-stat{min-height:98px!important;padding:22px 27px!important;border-radius:22px!important}
+#app .home-worlds{gap:clamp(18px,1.7vw,28px)!important}
+#app .world-card{grid-template-columns:clamp(130px,11.5vw,190px) minmax(0,1fr)!important;min-height:290px!important;border-radius:28px!important;box-shadow:0 6px 0 var(--line),0 18px 38px #0002,inset 0 1px 0 #ffffff18!important}
+#app .world-content{padding:clamp(22px,2vw,34px)!important}
+#app .world-content h3{font-size:clamp(26px,2.15vw,36px)!important}
+#app .world-content p{font-size:14px!important;line-height:1.65;min-height:68px}
+#app .home-tip,#app .practice-card,#app .card,#app .home-stat{box-shadow:0 5px 0 color-mix(in srgb,var(--line) 78%,transparent),0 15px 35px #06170e16,inset 0 1px 0 #ffffff24}
+#app .btn{border-radius:15px!important;box-shadow:0 5px 0 #21834b,0 11px 24px #1d8f4b27,inset 0 1px 0 #ffffff80!important;transition:transform .18s,filter .18s,box-shadow .18s!important}
+#app .btn:hover{transform:translateY(-3px)!important;filter:brightness(1.06)}
+#app .tab{border-radius:15px!important;box-shadow:0 4px 0 var(--line),inset 0 1px 0 #ffffff35!important}
+#app .unit{width:100%!important;max-width:none!important;margin:34px 0 54px!important;border-radius:31px!important;overflow:hidden!important;box-shadow:0 7px 0 color-mix(in srgb,var(--line) 84%,transparent),0 22px 50px #0002,inset 0 1px 0 #ffffff20!important}
+#app .unitbar{min-height:130px!important;padding:clamp(25px,2.6vw,42px)!important}
+#app .unitbar h3{font-size:clamp(25px,2vw,34px)!important}
+#app .unitbar p{font-size:14px!important}
+#app .path-scene{width:100%!important;max-width:none!important;min-height:0!important;margin:0 auto!important;overflow:visible!important;contain:none!important;border-radius:0 0 30px 30px!important}
+#app .path-scene .lesson-node{width:148px!important;height:148px!important;min-width:148px!important;min-height:148px!important;border-radius:50%!important}
+#app .path-scene .lesson-node .node-icon{font-size:48px!important}
+#app .path-scene .path-wire .under{stroke-width:31px!important}
+#app .path-scene .path-wire .dots{stroke-width:10px!important;stroke-dasharray:1 23!important}
+#app .path-scene .path-wire .glow{stroke-width:54px!important;filter:blur(13px)!important}
+#app .chapter-checkpoint{margin:22px 28px 0!important;padding:23px 26px!important;border-radius:23px!important}
+#app .lessonbox{width:min(100%,900px)!important;max-width:900px!important;border-radius:30px!important;box-shadow:0 7px 0 var(--line),0 24px 55px #0002,inset 0 1px 0 #ffffff35!important}
+#app .answer{min-height:62px!important;border-radius:18px!important}
+.top{box-shadow:0 1px 0 #ffffff12,0 8px 28px #0002!important;backdrop-filter:blur(24px) saturate(1.4)!important}
+.bottom{z-index:900!important;width:min(690px,calc(100vw - 30px))!important;height:82px!important;border-radius:27px!important;box-shadow:0 10px 0 #0b170f,0 22px 50px #0008!important}
+.bottom button{font-size:23px!important}.bottom button span{font-size:11px!important}
+.language-switch{position:fixed!important;left:20px!important;right:auto!important;bottom:20px!important;top:auto!important;z-index:1001!important;display:flex!important;align-items:center!important;gap:9px!important;padding:10px 13px!important;border:1px solid color-mix(in srgb,var(--line) 80%,#fff)!important;border-radius:17px!important;background:color-mix(in srgb,var(--panel) 94%,transparent)!important;box-shadow:0 13px 34px #0004,inset 0 1px 0 #ffffff35!important;backdrop-filter:blur(20px) saturate(1.5)!important}
+.language-switch .language-option{display:flex!important;align-items:center!important;gap:7px!important;padding:5px 8px!important;border-radius:10px!important;color:var(--muted)!important}
+.language-switch .language-option.selected{background:var(--soft)!important;color:var(--deep)!important}
+.language-switch .language-flag{position:relative!important;display:inline-block!important;width:23px!important;height:16px!important;flex:0 0 23px!important;border-radius:3px!important;overflow:hidden!important;box-shadow:0 1px 3px #0005!important;font-size:0!important;line-height:0!important}
+.language-switch .flag-id{background:linear-gradient(to bottom,#e62937 0 50%,#fff 50% 100%)!important}
+.language-switch .flag-us{background:repeating-linear-gradient(to bottom,#b22234 0 7.69%,#fff 7.69% 15.38%)!important}
+.language-switch .flag-us:before{content:"";position:absolute;left:0;top:0;width:43%;height:54%;background-color:#3c3b6e;background-image:radial-gradient(#fff 0 .65px,transparent .8px);background-size:4px 4px}
+#musicDock#musicDock{position:fixed!important;right:20px!important;left:auto!important;bottom:20px!important;top:auto!important;z-index:1000!important;width:315px!important;max-width:calc(100vw - 28px)!important;padding:12px!important;display:block!important;border:1px solid color-mix(in srgb,var(--deep) 26%,var(--line))!important;border-radius:22px!important;background:color-mix(in srgb,var(--panel) 94%,transparent)!important;box-shadow:0 18px 46px #0005,inset 0 1px 0 #ffffff38!important;backdrop-filter:blur(24px) saturate(1.5)!important;transform:none!important}
+#musicDock[hidden],#musicLauncher[hidden]{display:none!important}
+#musicDock .music-dock-head{display:flex!important;align-items:center!important;gap:9px!important;min-height:43px!important}
+#musicDock .music-mini-mark{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:13px!important;background:linear-gradient(145deg,#8af0ae,#1a8c50)!important;color:white!important;font-size:22px!important;box-shadow:0 4px 0 #11663a,0 8px 16px #0002!important}
+#musicDock .music-info{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:3px!important}
+#musicDock .music-title{font-size:13px!important;line-height:1.2!important;font-weight:950!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:var(--ink)!important}
+#musicDock .music-status{margin:0!important;text-align:left!important;font-size:9px!important;letter-spacing:.7px!important;font-weight:950!important;color:var(--muted)!important}
+#musicDock .music-action{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;flex:0 0 31px!important;padding:0!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--soft)!important;color:var(--deep)!important;font-weight:1000!important;font-size:16px!important;line-height:1!important;box-shadow:none!important}
+#musicDock .music-play{width:38px!important;height:38px!important;flex-basis:38px!important;border:0!important;border-radius:13px!important;background:linear-gradient(145deg,#72e79b,#25a75d)!important;color:#083a20!important;font-size:17px!important;box-shadow:0 4px 0 #187c43!important}
+#musicDock .music-play:hover,#musicDock .music-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#musicDock .music-details{display:grid!important;grid-template-rows:1fr!important;margin-top:9px!important}
+#musicDock.collapsed .music-details{display:none!important}
+#musicDock .music-meta{display:flex!important;justify-content:space-between!important;align-items:center!important}
+#musicDock .music-time{font-size:10px!important;font-weight:900!important;color:var(--muted)!important;font-variant-numeric:tabular-nums!important}
+#musicDock .music-live{font-size:8px!important;letter-spacing:1px!important;font-weight:1000!important;color:var(--deep)!important}
+#musicDock .music-seek{display:block!important;width:100%!important;height:15px!important;margin:7px 0 8px!important;accent-color:#3dc477!important}
+#musicDock .music-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+#musicDock .music-controls button{width:34px!important;height:31px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--panel)!important;color:var(--ink)!important;font-weight:950!important}
+#musicDock #musicTrack{flex:1!important;min-width:0!important;height:32px!important;padding:0 8px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--panel)!important;color:var(--ink)!important;font-size:10px!important;font-weight:850!important}
+#musicDock.is-playing .music-play{background:linear-gradient(145deg,#a5f2bd,#4dca7a)!important}
+#musicLauncher{position:fixed!important;right:20px!important;left:auto!important;bottom:20px!important;top:auto!important;z-index:1000!important;display:flex!important;align-items:center!important;gap:8px!important;min-height:47px!important;padding:8px 14px!important;border:1px solid #ffffff36!important;border-radius:16px!important;background:linear-gradient(145deg,#194b30,#102c1e)!important;color:#eaffef!important;box-shadow:0 5px 0 #091d12,0 16px 35px #0006!important}
+#musicLauncher[hidden]{display:none!important}
+#musicLauncher>span{font-size:22px!important;color:#8ef0ad!important}
+#musicLauncher b{font-size:12px!important}
+#musicLauncher i{font-style:normal!important;font-size:9px!important;color:#b6d8c1!important}
+@media(min-width:900px){
+ main#app.wrap{width:98vw!important;max-width:none!important}
+ #app .pathhead,#app .unit,#app .path-scene{width:100%!important;max-width:none!important}
+ #app .path-scene .lesson-node{width:148px!important;height:148px!important;min-width:148px!important;min-height:148px!important}
+ #app .path-scene .lesson-node .node-icon{font-size:48px!important}
+ #app .path-scene .path-wire .under{stroke-width:31px!important}
+ #app .path-scene .path-wire .dots{stroke-width:10px!important}
+}
+@media(max-width:760px){
+ body{padding-bottom:150px}
+ main#app.wrap{width:calc(100vw - 22px)!important;max-width:none!important;margin:18px auto 160px!important}
+ #app .home-hero{grid-template-columns:1fr!important;min-height:0!important;padding:23px!important}
+ #app .home-hero-character{min-height:130px!important}
+ #app .home-hero-character .mascot{transform:scale(.9)}
+ #app .home-stats{gap:9px!important;margin:18px 0 25px!important}
+ #app .world-card{grid-template-columns:82px minmax(0,1fr)!important;min-height:0!important}
+ #app .world-content{padding:15px!important}
+ #app .unit{margin:20px 0 29px!important;border-radius:21px!important}
+ #app .path-scene{width:100%!important;max-width:none!important;overflow:visible!important}
+ #app .path-scene .lesson-node{width:78px!important;height:76px!important;min-width:78px!important;min-height:76px!important}
+ #app .path-scene .lesson-node .node-icon{font-size:28px!important}
+ #musicDock#musicDock{right:10px!important;bottom:88px!important;width:min(315px,calc(100vw - 20px))!important}
+ #musicLauncher{right:10px!important;bottom:88px!important}
+ #languageSwitch#languageSwitch{left:10px!important;bottom:88px!important;padding:7px 9px!important}
+ #languageSwitch .language-flag{width:21px!important;height:15px!important;flex-basis:21px!important}
+ .bottom{bottom:8px!important;width:calc(100vw - 16px)!important;height:68px!important}
+}
+@media(prefers-reduced-motion:reduce){#musicDock,#musicLauncher{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
-<aside class="music-dock waiting collapsed" id="musicDock" style="position:fixed!important;right:20px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important" aria-label="Background music">
- <div class="music-dock-head"><div class="music-mini-mark">♫</div><div class="music-row"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-time" id="musicTime">0:00 / 1:00</div></div><button class="music-collapse" id="musicCollapse" type="button" aria-label="Expand music player" title="Expand player" onclick="toggleMusicDock()">⌃</button></div>
+<aside class="music-dock collapsed" id="musicDock" style="position:fixed!important;right:20px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important" aria-label="Background music" aria-expanded="false">
+ <div class="music-dock-head">
+  <div class="music-mini-mark" aria-hidden="true">♫</div>
+  <div class="music-info"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-status" id="musicStatus" aria-live="polite">Press play to start</div></div>
+  <button class="music-action music-play" id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
+  <button class="music-action music-collapse" id="musicCollapse" type="button" aria-label="Expand music player" title="Expand player" onclick="toggleMusicDock()">⌄</button>
+  <button class="music-action music-close" id="musicClose" type="button" aria-label="Close music player" title="Close player" onclick="closeMusicDock()">×</button>
+ </div>
  <div class="music-details" id="musicDetails">
+  <div class="music-meta"><span class="music-time" id="musicTime">0:00 / 1:30</span><span class="music-live" id="musicLive">READY</span></div>
   <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
   <div class="music-controls">
    <button id="musicPrev" type="button" aria-label="Play previous song" title="Previous song">|◀</button>
-   <button id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
+   <select id="musicTrack" aria-label="Choose a background music track"><option value="0">Classical Study</option><option value="1">Lo-fi Study</option><option value="2">Chill Ambient</option></select>
    <button id="musicNext" type="button" aria-label="Play next song" title="Next song">▶|</button>
   </div>
-  <div class="music-status" id="musicStatus" aria-live="polite">Tap play to listen</div>
  </div>
 </aside>
-<button class="language-switch" id="languageSwitch" style="position:fixed!important;left:20px!important;right:auto!important;bottom:20px!important;top:auto!important;z-index:1001!important" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-option"><span class="language-flag">🇺🇸</span> EN</span><span class="language-divider">·</span><span class="language-option"><span class="language-flag">🇮🇩</span> ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
+<button class="music-launcher" id="musicLauncher" type="button" hidden onclick="openMusicDock()" aria-label="Open music player"><span>♫</span><b>Music</b><i id="musicLauncherState">Ready</i></button>
+<button class="language-switch" id="languageSwitch" style="position:fixed!important;left:20px!important;right:auto!important;bottom:20px!important;top:auto!important;z-index:1001!important" type="button" aria-label="Switch language" onclick="toggleLanguage()"><span class="language-option"><span class="language-flag flag-us" aria-hidden="true"></span> EN</span><span class="language-divider">·</span><span class="language-option"><span class="language-flag flag-id" aria-hidden="true"></span> ID</span></button><div class="fade" id="fade"></div><div id="modal"></div>
 <script>
 const $=s=>document.querySelector(s);
 positionFloatingControls();let page='home',track='core',subject='math',unit=0,lesson=0,q=0,score=0;
@@ -3026,24 +3133,24 @@ function pathRandom(t,s){
  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 }
 function buildPathPoints(t,s,count){
- const rnd=pathRandom(t,s),points=[],gap=window.innerWidth>=900?174:128;
+ const rnd=pathRandom(t,s),points=[],desktop=window.innerWidth>=900,gap=desktop?214:128;
  let previousSide=0;
  for(let i=0;i<count;i++){
   let x;
   if(i===0)x=270;
-  else if(rnd()<.2){
-   x=270+(rnd()-.5)*118;
+  else if(rnd()<(desktop?.13:.2)){
+   x=270+(rnd()-.5)*(desktop?150:118);
    previousSide=0;
   }else{
-   const side=previousSide===0?(rnd()<.5?-1:1):(rnd()<.22?previousSide:-previousSide);
+   const side=previousSide===0?(rnd()<.5?-1:1):(rnd()<(desktop?.18:.22)?previousSide:-previousSide);
    previousSide=side;
-   const spread=132+rnd()*72;
-   x=270+side*spread+(rnd()-.5)*38;
+   const spread=desktop?202+rnd()*62:132+rnd()*72;
+   x=270+side*spread+(rnd()-.5)*(desktop?32:38);
   }
-  x=Math.max(104,Math.min(436,x));
+  x=Math.max(desktop?52:104,Math.min(desktop?488:436,x));
   points.push({x,y:72+i*gap});
  }
- return {points,height:points[points.length-1].y+190};
+ return {points,height:points[points.length-1].y+220};
 }
 function pathCurve(points){
  if(!points.length)return '';
@@ -3412,27 +3519,49 @@ function musicPosition(){
  if(!localMusicContext)return musicOffset;
  return Math.min(musicDuration(musicIndex),Math.max(0,musicOffset+(musicPlaying?localMusicContext.currentTime-musicStartedAt:0)));
 }
-function positionFloatingControls(){const mobile=window.matchMedia('(max-width:760px)').matches;const lang=$('#languageSwitch'),music=$('#musicDock');if(lang){lang.style.setProperty('left',mobile?'10px':'20px','important');lang.style.setProperty('right','auto','important');lang.style.setProperty('bottom',mobile?'86px':'20px','important');lang.style.setProperty('top','auto','important')}if(music){music.style.setProperty('right',mobile?'10px':'20px','important');music.style.setProperty('left','auto','important');music.style.setProperty('bottom',mobile?'86px':'18px','important');music.style.setProperty('top','auto','important')}}
+function positionFloatingControls(){
+ const mobile=window.matchMedia('(max-width:760px)').matches;
+ const lang=$('#languageSwitch'),music=$('#musicDock'),launcher=$('#musicLauncher');
+ if(lang){lang.style.setProperty('position','fixed','important');lang.style.setProperty('left',mobile?'10px':'20px','important');lang.style.setProperty('right','auto','important');lang.style.setProperty('bottom',mobile?'88px':'20px','important');lang.style.setProperty('top','auto','important')}
+ [music,launcher].filter(Boolean).forEach(el=>{el.style.setProperty('position','fixed','important');el.style.setProperty('right',mobile?'10px':'20px','important');el.style.setProperty('left','auto','important');el.style.setProperty('bottom',mobile?'88px':'20px','important');el.style.setProperty('top','auto','important')});
+}
 window.addEventListener('resize',positionFloatingControls,{passive:true});
-function toggleMusicDock(){const dock=$('#musicDock');if(!dock)return;const collapsed=dock.classList.toggle('collapsed');const button=$('#musicCollapse');if(button){button.textContent=collapsed?'⌃':'⌄';button.setAttribute('aria-label',collapsed?'Expand music player':'Collapse music player');button.title=collapsed?'Expand player':'Collapse player'}dock.setAttribute('aria-expanded',String(!collapsed))}
+function toggleMusicDock(){
+ const dock=$('#musicDock');if(!dock)return;
+ const collapsed=dock.classList.toggle('collapsed'),button=$('#musicCollapse');
+ if(button){button.textContent=collapsed?'⌄':'⌃';button.setAttribute('aria-label',collapsed?'Expand music player':'Collapse music player');button.title=collapsed?'Expand player':'Collapse player'}
+ dock.setAttribute('aria-expanded',String(!collapsed));
+}
+function closeMusicDock(){
+ const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
+ dock.hidden=true;launcher.hidden=false;positionFloatingControls();
+}
+function openMusicDock(){
+ const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
+ dock.hidden=false;launcher.hidden=true;positionFloatingControls();
+}
 function updateMusicDock(){
- const trackInfo=studyPlaylist[musicIndex],title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay');
+ const trackInfo=studyPlaylist[musicIndex],title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay'),trackSelect=$('#musicTrack');
  if(!trackInfo)return;
  const duration=musicDuration(musicIndex),current=musicPosition();
  if(title)title.textContent=trackInfo.name;
  if(time)time.textContent=musicFormat(current)+' / '+musicFormat(duration);
  if(seek&&!seek.matches(':active'))seek.value=String(Math.round(Math.min(1,current/Math.max(1,duration))*1000));
- if(play){play.textContent=musicPlaying?'Ⅱ':'▶';play.setAttribute('aria-label',musicPlaying?'Pause music':'Play music');play.title=musicPlaying?'Pause':'Play'}
+ if(trackSelect)trackSelect.value=String(musicIndex);
+ if(play){play.textContent=musicPlaying?'Ⅱ':'▶';play.setAttribute('aria-label',musicPlaying?'Pause music':'Play music');play.title=musicPlaying?'Pause':'Play';play.setAttribute('aria-pressed',String(musicPlaying))}
  if(dock){dock.classList.toggle('is-playing',musicPlaying);dock.classList.toggle('waiting',!musicPlaying&&!musicUserPaused)}
- const status=$('#musicStatus');
- if(status)status.textContent=musicPlaying?tr('NOW PLAYING','SEDANG DIPUTAR'):musicUserPaused?tr('PAUSED','DIJEDA'):musicAutoplayBlocked?tr('Tap play to enable audio','Ketuk putar untuk mengaktifkan audio'):tr('Tap play to listen','Ketuk putar untuk mendengarkan');
+ const status=$('#musicStatus'),live=$('#musicLive'),launcherState=$('#musicLauncherState');
+ const message=musicPlaying?tr('PLAYING NOW','SEDANG DIPUTAR'):musicUserPaused?tr('PAUSED','DIJEDA'):musicAutoplayBlocked?tr('Tap play to enable audio','Ketuk putar untuk mengaktifkan audio'):tr('Press play to start','Tekan putar untuk memulai');
+ if(status)status.textContent=message;
+ if(live)live.textContent=musicPlaying?tr('LIVE','DIPUTAR'):musicUserPaused?tr('PAUSED','JEDA'):tr('READY','SIAP');
+ if(launcherState)launcherState.textContent=musicPlaying?tr('Playing','Diputar'):tr('Ready','Siap');
 }
 function ensureMusicContext(){
  if(localMusicContext&&localMusicContext.state!=='closed')return true;
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtor){musicAutoplayBlocked=true;updateMusicDock();return false}
  try{
-  localMusicContext=new AudioCtor();
+  localMusicContext=new AudioCtor({latencyHint:'interactive'});
   localMusicMaster=localMusicContext.createGain();
   localMusicCompressor=localMusicContext.createDynamicsCompressor();
   localMusicCompressor.threshold.value=-18;
@@ -3461,7 +3590,7 @@ function musicTone(midi,when,duration,volume,wave,opts){
  const pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
  osc.type=wave||'sine';osc.frequency.setValueAtTime(440*Math.pow(2,(midi-69)/12),when);
  filter.type='lowpass';filter.frequency.setValueAtTime(opts.cutoff||6500,when);filter.Q.value=0.45;
- const attack=Math.min(opts.attack||0.04,duration*0.45),peak=Math.max(0.0003,Math.min(0.16,volume*3.5));
+ const attack=Math.min(opts.attack||0.04,duration*0.45),peak=Math.max(0.0003,Math.min(0.18,volume*4.7));
  env.gain.setValueAtTime(0.0001,when);
  env.gain.exponentialRampToValueAtTime(peak,when+Math.max(0.012,attack));
  env.gain.exponentialRampToValueAtTime(0.0001,when+duration);
@@ -3556,7 +3685,7 @@ async function startMusic(){
  musicNextBar=Math.floor(musicOffset/bar);
  const firstBarStart=musicStartedAt-(musicOffset-musicNextBar*bar);
  localMusicMaster.gain.cancelScheduledValues(localMusicContext.currentTime);
- localMusicMaster.gain.setTargetAtTime(0.78,localMusicContext.currentTime,0.08);
+ localMusicMaster.gain.setTargetAtTime(0.9,localMusicContext.currentTime,0.07);
  if(musicNextBar<studyPlaylist[musicIndex].bars)scheduleMusicBar(musicIndex,musicNextBar,firstBarStart);
  musicNextBar++;
  musicScheduler=setInterval(scheduleMusicAhead,110);
@@ -3596,24 +3725,20 @@ function seekMusic(value){
  if(wasPlaying)startMusic();else updateMusicDock();
 }
 function initMusic(){
- const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek');
- if(prev)prev.onclick=musicPrevious;if(play)play.onclick=musicToggle;if(next)next.onclick=musicNext;
- if(seek)seek.addEventListener('input',event=>seekMusic(event.target.value));
- document.addEventListener('pointerdown',event=>{
-  if((event.target instanceof Element&&event.target.closest('#musicDock'))||musicUserPaused||musicPlaying)return;
-  startMusic();
- },{capture:true,passive:true});
- document.addEventListener('keydown',event=>{
-  if(event.target instanceof Element&&event.target.closest('#musicDock'))return;
-  if(musicUserPaused||musicPlaying)return;
-  if(['Tab','Enter',' ','ArrowDown','ArrowUp'].includes(event.key))startMusic();
- },{capture:true});
+ const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek'),trackSelect=$('#musicTrack');
+ if(prev)prev.addEventListener('click',musicPrevious);
+ if(play)play.addEventListener('click',musicToggle);
+ if(next)next.addEventListener('click',musicNext);
+ if(seek)seek.addEventListener('change',event=>seekMusic(event.target.value));
+ if(trackSelect)trackSelect.addEventListener('change',event=>switchMusicTrack(Number(event.target.value),musicPlaying));
  document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'&&musicPlaying&&localMusicContext&&localMusicContext.state==='suspended')localMusicContext.resume().catch(()=>{});
+  if(document.visibilityState==='visible'&&musicPlaying&&localMusicContext&&localMusicContext.state==='suspended'){
+   localMusicContext.resume().then(()=>scheduleMusicAhead()).catch(()=>{musicAutoplayBlocked=true;updateMusicDock()});
+  }
  });
  updateMusicDock();
- // Try immediately; browsers that block audible autoplay start on the first user gesture.
- startMusic();
+ // Browsers require a user gesture for audible playback; keep Play visible even when collapsed.
+ positionFloatingControls();
 }
 
 
