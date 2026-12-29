@@ -3590,19 +3590,13 @@ function profile(){
 }
 
 const studyPlaylist=[
- {name:'Classical Study',bpm:96,bars:36,kind:'classical'},
- {name:'Lo-fi Study',bpm:84,bars:34,kind:'lofi'},
- {name:'Chill Ambient',bpm:72,bars:29,kind:'ambient'}
+ {name:'Curious Beginnings I',url:'https://cdn1.suno.ai/5b0b6a23-986b-4609-a9f1-a8f4c583dbb8.mp3',fallback:119.96},
+ {name:'Curious Beginnings II',url:'https://cdn1.suno.ai/357a1b59-2974-4b01-9bec-18bf1ee5b2b4.mp3',fallback:119.84}
 ];
-function musicDuration(index){const t=studyPlaylist[index];return t.bars*240/t.bpm}
-let musicIndex=0,localMusicContext=null,localMusicMaster=null,localMusicCompressor=null,musicVoices=[];
-let musicPlaying=false,musicUserPaused=false,musicAutoplayBlocked=false,musicStartToken=0;
-let musicOffset=0,musicStartedAt=0,musicNextBar=0,musicScheduler=null,musicUiTimer=null;
+let musicIndex=0,musicAudio=null,musicPlaying=false,musicUserPaused=false,musicAutoplayBlocked=false,musicUiTimer=null;
 const musicFormat=seconds=>{const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
-function musicPosition(){
- if(!localMusicContext)return musicOffset;
- return Math.min(musicDuration(musicIndex),Math.max(0,musicOffset+(musicPlaying?localMusicContext.currentTime-musicStartedAt:0)));
-}
+function musicDuration(index){const t=musicAudio&&index===musicIndex&&Number.isFinite(musicAudio.duration)?musicAudio.duration:studyPlaylist[index].fallback;return Math.max(1,t||120)}
+function musicPosition(){return musicAudio?Math.max(0,musicAudio.currentTime||0):0}
 function positionFloatingControls(){
  const mobile=window.matchMedia('(max-width:760px)').matches;
  const lang=$('#languageSwitch'),music=$('#musicDock'),launcher=$('#musicLauncher');
@@ -3641,187 +3635,55 @@ function updateMusicDock(){
  if(live)live.textContent=musicPlaying?tr('LIVE','DIPUTAR'):musicUserPaused?tr('PAUSED','JEDA'):tr('READY','SIAP');
  if(launcherState)launcherState.textContent=musicPlaying?tr('Playing','Diputar'):tr('Ready','Siap');
 }
-function ensureMusicContext(){
- if(localMusicContext&&localMusicContext.state!=='closed')return true;
- const AudioCtor=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtor){musicAutoplayBlocked=true;updateMusicDock();return false}
- try{
-  localMusicContext=new AudioCtor({latencyHint:'interactive'});
-  localMusicMaster=localMusicContext.createGain();
-  localMusicCompressor=localMusicContext.createDynamicsCompressor();
-  localMusicCompressor.threshold.value=-18;
-  localMusicCompressor.knee.value=18;
-  localMusicCompressor.ratio.value=5;
-  localMusicCompressor.attack.value=0.004;
-  localMusicCompressor.release.value=0.2;
-  localMusicMaster.gain.value=0.0001;
-  localMusicMaster.connect(localMusicCompressor);
-  localMusicCompressor.connect(localMusicContext.destination);
-  return true;
- }catch(error){
-  musicAutoplayBlocked=true;
-  console.warn('Skilltree music could not initialize:',error);
-  updateMusicDock();return false;
- }
-}
-function addMusicVoice(node){
- musicVoices.push(node);
- node.addEventListener('ended',()=>{musicVoices=musicVoices.filter(item=>item!==node)},{once:true});
-}
-function musicTone(midi,when,duration,volume,wave,opts){
- const ctx=localMusicContext;if(!ctx||duration<=0)return;
- opts=opts||{};
- const osc=ctx.createOscillator(),env=ctx.createGain(),filter=ctx.createBiquadFilter();
- const pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
- osc.type=wave||'sine';osc.frequency.setValueAtTime(440*Math.pow(2,(midi-69)/12),when);
- filter.type='lowpass';filter.frequency.setValueAtTime(opts.cutoff||6500,when);filter.Q.value=0.45;
- const attack=Math.min(opts.attack||0.04,duration*0.45),peak=Math.max(0.0003,Math.min(0.18,volume*4.7));
- env.gain.setValueAtTime(0.0001,when);
- env.gain.exponentialRampToValueAtTime(peak,when+Math.max(0.012,attack));
- env.gain.exponentialRampToValueAtTime(0.0001,when+duration);
- osc.connect(filter);filter.connect(env);
- if(pan){pan.pan.setValueAtTime(opts.pan||0,when);env.connect(pan);pan.connect(localMusicMaster)}
- else env.connect(localMusicMaster);
- osc.start(when);osc.stop(when+duration+0.025);addMusicVoice(osc);
-}
-function musicNoise(when,duration,volume,cutoff){
- const ctx=localMusicContext;if(!ctx)return;
- const length=Math.max(1,Math.floor(ctx.sampleRate*duration));
- const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
- for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(ctx.sampleRate*0.055));
- const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();
- filter.type='highpass';filter.frequency.setValueAtTime(cutoff||1800,when);
- env.gain.setValueAtTime(0.0001,when);
- env.gain.exponentialRampToValueAtTime(Math.max(0.0003,Math.min(0.075,volume*4)),when+0.008);
- env.gain.exponentialRampToValueAtTime(0.0001,when+duration);
- source.buffer=buffer;source.connect(filter);filter.connect(env);env.connect(localMusicMaster);
- source.start(when);source.stop(when+duration+0.02);addMusicVoice(source);
-}
-function musicKick(when){
- const ctx=localMusicContext,osc=ctx.createOscillator(),env=ctx.createGain();
- osc.type='sine';osc.frequency.setValueAtTime(105,when);osc.frequency.exponentialRampToValueAtTime(48,when+0.13);
- env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.095,when+0.008);env.gain.exponentialRampToValueAtTime(0.0001,when+0.19);
- osc.connect(env);env.connect(localMusicMaster);osc.start(when);osc.stop(when+0.21);addMusicVoice(osc);
-}
-const musicChords=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
-const musicMelody=[72,74,76,79,76,74,71,67,69,72,76,81,79,76,74,72];
-function scheduleMusicBar(trackIndex,barNumber,barStart){
- const ctx=localMusicContext,trackInfo=studyPlaylist[trackIndex],beat=60/trackInfo.bpm,bar=beat*4,now=ctx.currentTime+0.018;
- const start=Math.max(barStart,now),remaining=Math.max(0.08,barStart+bar-start);
- const chord=musicChords[Math.floor(barNumber/2)%musicChords.length];
- if(trackInfo.kind==='classical'){
-  chord.forEach((n,i)=>musicTone(n-12,start,remaining*0.94,0.018,'triangle',{attack:0.11,cutoff:1800,pan:(i-1)*0.22}));
-  for(let step=0;step<8;step++){
-   const at=barStart+step*beat/2;if(at<now)continue;
-   const note=musicMelody[(barNumber*3+step*2+(barNumber%3))%musicMelody.length];
-   musicTone(note,at,beat*0.42,step%2===0?0.018:0.012,'triangle',{attack:0.018,cutoff:4200,pan:step%2?0.18:-0.16});
-  }
- }else if(trackInfo.kind==='lofi'){
-  chord.forEach((n,i)=>musicTone(n-12,start,remaining*0.91,0.021,'sine',{attack:0.12,cutoff:1250,pan:(i-1)*0.2}));
-  chord.forEach((n,i)=>musicTone(n,start,remaining*0.78,0.008,'triangle',{attack:0.16,cutoff:2100,pan:(i-1)*0.24}));
-  for(let beatNo=0;beatNo<4;beatNo++){
-   const at=barStart+beatNo*beat;if(at<now)continue;
-   const note=musicMelody[(barNumber*2+beatNo*3+4)%musicMelody.length];
-   if(beatNo===0||beatNo===2)musicKick(at);
-   else musicNoise(at,0.13,0.006,1600);
-   musicNoise(at+beat*0.5,0.045,0.0028,5700);
-   if(beatNo===1||beatNo===3)musicTone(note,at+beat*0.5,beat*0.35,0.009,'triangle',{attack:0.02,cutoff:3000,pan:beatNo===1?-0.2:0.2});
-  }
- }else{
-  chord.forEach((n,i)=>musicTone(n-12,start,remaining,0.014,'sawtooth',{attack:0.75,cutoff:700,pan:(i-1)*0.25}));
-  musicTone(chord[1]+12,start,remaining*0.9,0.006,'sine',{attack:0.9,cutoff:2100});
-  [0,2].forEach((beatNo,i)=>{
-   const at=barStart+beat*beatNo;if(at<now)return;
-   musicTone(musicMelody[(barNumber+i*4+7)%musicMelody.length]+12,at,beat*1.4,0.008,'sine',{attack:0.02,cutoff:3600,pan:i?0.28:-0.28});
-  });
- }
-}
-function stopMusicVoices(){
- if(!localMusicContext||!localMusicMaster)return;
- const now=localMusicContext.currentTime;
- localMusicMaster.gain.cancelScheduledValues(now);
- localMusicMaster.gain.setTargetAtTime(0.0001,now,0.012);
- const voices=musicVoices.slice();musicVoices=[];
- voices.forEach(node=>{try{node.stop(now+0.045)}catch(error){}});
-}
-function scheduleMusicAhead(){
- if(!musicPlaying||!localMusicContext)return;
- const duration=musicDuration(musicIndex),position=musicPosition(),trackInfo=studyPlaylist[musicIndex],bar=240/trackInfo.bpm;
- if(position>=duration-0.06){finishMusicTrack();return}
- while(musicNextBar<trackInfo.bars&&musicNextBar*bar<position+0.85){
-  const barStart=musicStartedAt+(musicNextBar*bar-musicOffset);
-  scheduleMusicBar(musicIndex,musicNextBar,barStart);
-  musicNextBar++;
- }
+function loadMusicTrack(index){
+ musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;
+ if(!musicAudio)return;
+ musicAudio.pause();musicAudio.src=studyPlaylist[musicIndex].url;musicAudio.load();musicPlaying=false;
+ updateMusicDock();
 }
 async function startMusic(){
- if(musicPlaying)return;
- if(!ensureMusicContext())return;
- const token=++musicStartToken;
- musicUserPaused=false;
- try{await localMusicContext.resume()}catch(error){if(token===musicStartToken){musicAutoplayBlocked=true;updateMusicDock()}return}
- if(token!==musicStartToken)return;
- if(localMusicContext.state!=='running'){musicAutoplayBlocked=true;updateMusicDock();return}
- musicAutoplayBlocked=false;
- if(musicPlaying){updateMusicDock();return}
- if(musicOffset>=musicDuration(musicIndex))musicOffset=0;
- musicPlaying=true;musicStartedAt=localMusicContext.currentTime;
- const bar=240/studyPlaylist[musicIndex].bpm;
- musicNextBar=Math.floor(musicOffset/bar);
- const firstBarStart=musicStartedAt-(musicOffset-musicNextBar*bar);
- localMusicMaster.gain.cancelScheduledValues(localMusicContext.currentTime);
- localMusicMaster.gain.setTargetAtTime(0.9,localMusicContext.currentTime,0.07);
- if(musicNextBar<studyPlaylist[musicIndex].bars)scheduleMusicBar(musicIndex,musicNextBar,firstBarStart);
- musicNextBar++;
- musicScheduler=setInterval(scheduleMusicAhead,110);
- musicUiTimer=setInterval(updateMusicDock,220);
- scheduleMusicAhead();updateMusicDock();
+ if(!musicAudio)return;
+ musicUserPaused=false;musicAutoplayBlocked=false;
+ try{await musicAudio.play();musicPlaying=true;musicAutoplayBlocked=false}
+ catch(error){musicPlaying=false;musicAutoplayBlocked=true;console.warn('Skilltree Suno soundtrack could not play:',error)}
+ updateMusicDock();
 }
 function pauseMusic(){
- musicUserPaused=true;musicStartToken++;
- if(!musicPlaying){updateMusicDock();return}
- musicOffset=musicPosition();musicPlaying=false;clearInterval(musicScheduler);clearInterval(musicUiTimer);
- stopMusicVoices();
- setTimeout(()=>{if(musicUserPaused&&!musicPlaying&&localMusicContext&&localMusicContext.state==='running')localMusicContext.suspend().catch(()=>{})},90);
+ musicUserPaused=true;musicPlaying=false;
+ if(musicAudio)musicAudio.pause();
  updateMusicDock();
 }
-function musicToggle(){if(musicPlaying)pauseMusic();else{musicUserPaused=false;startMusic()}}
+function musicToggle(){if(musicPlaying)pauseMusic();else startMusic()}
 function switchMusicTrack(index,autoplay){
  const shouldPlay=autoplay||musicPlaying;
- clearInterval(musicScheduler);clearInterval(musicUiTimer);
- if(musicPlaying)musicOffset=musicPosition();
- musicPlaying=false;stopMusicVoices();
- musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;musicOffset=0;musicNextBar=0;
- updateMusicDock();
+ loadMusicTrack(index);
  if(shouldPlay)startMusic();
 }
 function musicNext(){switchMusicTrack(musicIndex+1,true)}
 function musicPrevious(){switchMusicTrack(musicIndex-1,true)}
-function finishMusicTrack(){
- clearInterval(musicScheduler);clearInterval(musicUiTimer);
- musicPlaying=false;musicOffset=0;stopMusicVoices();
- musicIndex=(musicIndex+1)%studyPlaylist.length;
- setTimeout(()=>startMusic(),100);
-}
 function seekMusic(value){
- const wasPlaying=musicPlaying,ratio=Math.max(0,Math.min(1,Number(value)/1000));
- if(wasPlaying){musicOffset=musicPosition();musicPlaying=false;clearInterval(musicScheduler);clearInterval(musicUiTimer);stopMusicVoices()}
- musicOffset=musicDuration(musicIndex)*ratio;
- if(wasPlaying)startMusic();else updateMusicDock();
+ if(!musicAudio)return;
+ const ratio=Math.max(0,Math.min(1,Number(value)/1000));
+ musicAudio.currentTime=musicDuration(musicIndex)*ratio;
+ updateMusicDock();
 }
 function initMusic(){
+ musicAudio=document.createElement('audio');
+ musicAudio.preload='metadata';
+ musicAudio.volume=0.42;
+ musicAudio.src=studyPlaylist[musicIndex].url;
+ musicAudio.addEventListener('play',()=>{musicPlaying=true;musicUserPaused=false;musicAutoplayBlocked=false;updateMusicDock()});
+ musicAudio.addEventListener('pause',()=>{musicPlaying=false;updateMusicDock()});
+ musicAudio.addEventListener('timeupdate',updateMusicDock);
+ musicAudio.addEventListener('loadedmetadata',updateMusicDock);
+ musicAudio.addEventListener('ended',musicNext);
+ musicAudio.addEventListener('error',()=>{musicPlaying=false;musicAutoplayBlocked=true;updateMusicDock();console.warn('Could not load Suno soundtrack track:',studyPlaylist[musicIndex].name)});
  const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek');
  if(prev)prev.addEventListener('click',musicPrevious);
  if(play)play.addEventListener('click',musicToggle);
  if(next)next.addEventListener('click',musicNext);
- if(seek)seek.addEventListener('change',event=>seekMusic(event.target.value));
- document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'&&musicPlaying&&localMusicContext&&localMusicContext.state==='suspended'){
-   localMusicContext.resume().then(()=>scheduleMusicAhead()).catch(error=>{musicAutoplayBlocked=true;updateMusicDock()});
-  }
- });
- updateMusicDock();
- positionFloatingControls();
+ if(seek)seek.addEventListener('input',event=>seekMusic(event.target.value));
+ updateMusicDock();positionFloatingControls();
 }
 
 
