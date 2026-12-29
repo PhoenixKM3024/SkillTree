@@ -2229,40 +2229,51 @@ html::-webkit-scrollbar-corner,body::-webkit-scrollbar-corner{display:none!impor
  #musicDock{right:10px!important;left:auto!important;bottom:84px!important;width:min(270px,calc(100vw - 20px))!important}
  #musicLauncher{right:10px!important;left:auto!important;bottom:84px!important}
 }
+
+/* Official Suno embed player: browser-native playback is provided by Suno */
+#skilltreeMusicDock{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#skilltreeMusicDock[hidden],#musicLauncher[hidden]{display:none!important}
+#skilltreeMusicDock button:hover{filter:brightness(1.12)!important;transform:translateY(-1px)!important}
+#skilltreeMusicDock button:active{transform:translateY(1px)!important}
+#skilltreeMusicDock iframe{color-scheme:dark!important}
+@media(max-width:760px){
+ #skilltreeMusicDock{right:10px!important;left:auto!important;bottom:88px!important;width:min(300px,calc(100vw - 20px))!important}
+ #musicLauncher{right:10px!important;left:auto!important;bottom:88px!important}
+}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 </head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
-<aside id="musicDock" aria-label="Background music" aria-expanded="false"
- style="position:fixed!important;right:18px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important;display:block!important;box-sizing:border-box!important;width:276px!important;max-width:calc(100vw - 28px)!important;padding:11px!important;border:1px solid #ffffff25!important;border-radius:19px!important;background:linear-gradient(145deg,#1c3829,#102219)!important;color:#effff2!important;box-shadow:0 15px 38px #0007,0 4px 0 #09170f,inset 0 1px 0 #ffffff20!important;backdrop-filter:blur(18px)!important">
- <div id="musicDockHead" style="display:grid!important;grid-template-columns:42px minmax(0,1fr) 29px!important;grid-template-rows:42px!important;align-items:center!important;gap:10px!important;width:100%!important;height:42px!important;min-height:42px!important">
-  <button id="musicPlay" type="button" aria-label="Play music" title="Play"
-   style="all:unset!important;box-sizing:border-box!important;grid-column:1!important;grid-row:1!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;border-radius:13px!important;background:linear-gradient(145deg,#b5f5c8,#4acb7d)!important;color:#07391f!important;font:900 18px/1 system-ui,sans-serif!important;box-shadow:0 4px 0 #187c43,inset 0 1px 0 #ffffffc9!important;cursor:pointer!important;user-select:none!important">▶</button>
-  <div id="musicStatus" role="button" tabindex="0" aria-label="Show music controls" title="Show music controls"
-   onclick="toggleMusicDock()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMusicDock()}"
-   style="all:unset!important;box-sizing:border-box!important;grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:4px!important;width:100%!important;min-width:0!important;height:42px!important;padding:0!important;background:transparent!important;color:#f0fff3!important;cursor:pointer!important;user-select:none!important;overflow:hidden!important">
-   <span id="musicStatusMain" style="display:block!important;width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#f4fff5!important;font:900 11px/1.15 system-ui,sans-serif!important;letter-spacing:.8px!important">READY</span>
-   <span id="musicStatusHint" style="display:block!important;width:100%!important;white-space:nowrap!important;color:#9ab9a3!important;font:800 8px/1 system-ui,sans-serif!important;letter-spacing:1px!important">SHOW CONTROLS</span>
+<aside id="skilltreeMusicDock" aria-label="Skilltree soundtrack" aria-expanded="false"
+ style="position:fixed!important;right:18px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important;display:block!important;box-sizing:border-box!important;width:300px!important;max-width:calc(100vw - 28px)!important;padding:13px!important;border:1px solid #ffffff26!important;border-radius:20px!important;background:linear-gradient(145deg,#1c3829,#102219)!important;color:#effff2!important;box-shadow:0 16px 40px #0007,0 4px 0 #09170f,inset 0 1px 0 #ffffff20!important;backdrop-filter:blur(18px)!important">
+ <div style="display:grid!important;grid-template-columns:42px minmax(0,1fr) 30px!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:44px!important">
+  <div aria-hidden="true" style="display:grid!important;place-items:center!important;width:42px!important;height:42px!important;border-radius:13px!important;background:linear-gradient(145deg,#b5f5c8,#4acb7d)!important;color:#07391f!important;font:900 22px/1 system-ui,sans-serif!important;box-shadow:0 4px 0 #187c43,inset 0 1px 0 #ffffffc9!important">♫</div>
+  <div role="button" tabindex="0" onclick="toggleMusicDock()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMusicDock()}"
+   style="display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;min-width:0!important;cursor:pointer!important">
+   <strong style="font:950 12px/1.1 system-ui,sans-serif!important;letter-spacing:.45px!important;color:#f4fff5!important">SKILLTREE SOUNDTRACK</strong>
+   <span id="sunoCurrentTitle" style="font:800 9px/1.1 system-ui,sans-serif!important;color:#a7c8b0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important">Curious Beginnings · 1 of 2</span>
   </div>
-  <button id="musicClose" type="button" aria-label="Close music player" title="Close player" onclick="closeMusicDock()"
-   style="all:unset!important;box-sizing:border-box!important;grid-column:3!important;grid-row:1!important;display:grid!important;place-items:center!important;justify-self:end!important;align-self:start!important;width:29px!important;height:29px!important;border:1px solid #d7797955!important;border-radius:9px!important;background:#773d4055!important;color:#f2aaaa!important;font:700 18px/1 system-ui,sans-serif!important;cursor:pointer!important">×</button>
+  <button type="button" aria-label="Close music player" title="Close player" onclick="closeMusicDock()"
+   style="all:unset!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;width:29px!important;height:29px!important;border:1px solid #d7797955!important;border-radius:9px!important;background:#773d4055!important;color:#f2aaaa!important;font:700 18px/1 system-ui,sans-serif!important;cursor:pointer!important">×</button>
  </div>
- <div id="musicDetails" style="display:none!important;box-sizing:border-box!important;width:100%!important;margin:9px 0 0!important;padding:9px 0 0!important;border-top:1px solid #ffffff1a!important">
-  <div style="display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important">
-   <span id="musicTime" style="color:#aac4b1!important;font:800 10px/1.2 system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important">0:00 / 2:00</span>
-   <span id="musicLive" style="color:#8fe9aa!important;font:900 8px/1 system-ui,sans-serif!important;letter-spacing:1px!important">READY</span>
+ <div id="skilltreeMusicDetails" style="display:none!important;box-sizing:border-box!important;width:100%!important;margin:12px 0 0!important;padding:11px 0 0!important;border-top:1px solid #ffffff1a!important">
+  <div style="display:flex!important;gap:7px!important;margin-bottom:10px!important">
+   <button id="sunoTrack0" type="button" onclick="setSunoTrack(0)" style="all:unset!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:1!important;min-height:31px!important;padding:5px 8px!important;border:1px solid #ffffff25!important;border-radius:10px!important;background:#ffffff12!important;color:#eaffef!important;font:850 9px/1.1 system-ui,sans-serif!important;text-align:center!important;cursor:pointer!important">TRACK 01</button>
+   <button id="sunoTrack1" type="button" onclick="setSunoTrack(1)" style="all:unset!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:1!important;min-height:31px!important;padding:5px 8px!important;border:1px solid #ffffff25!important;border-radius:10px!important;background:#ffffff08!important;color:#b3cbb8!important;font:850 9px/1.1 system-ui,sans-serif!important;text-align:center!important;cursor:pointer!important">TRACK 02</button>
   </div>
-  <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song"
-   style="appearance:auto!important;display:block!important;width:100%!important;height:15px!important;margin:6px 0 9px!important;padding:0!important;accent-color:#56d68a!important;cursor:pointer!important">
-  <div id="musicControls" style="display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important">
-   <button id="musicPrev" type="button" aria-label="Play previous track" title="Previous track"
-    style="all:unset!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;width:38px!important;height:32px!important;border:1px solid #ffffff22!important;border-radius:10px!important;background:#ffffff0d!important;color:#edfff1!important;font:900 15px/1 system-ui,sans-serif!important;cursor:pointer!important">|◀</button>
-   <button id="musicNext" type="button" aria-label="Play next track" title="Next track"
-    style="all:unset!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;width:38px!important;height:32px!important;border:1px solid #ffffff22!important;border-radius:10px!important;background:#ffffff0d!important;color:#edfff1!important;font:900 15px/1 system-ui,sans-serif!important;cursor:pointer!important">▶|</button>
-  </div>
+  <iframe id="sunoEmbed" title="Suno music player" src="about:blank" loading="lazy"
+   allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+   referrerpolicy="strict-origin-when-cross-origin"
+   style="display:block!important;width:100%!important;height:190px!important;border:0!important;border-radius:13px!important;background:#14251c!important;overflow:hidden!important"></iframe>
+  <a id="sunoSongLink" href="https://suno.com/song/5b0b6a23-986b-4609-a9f1-a8f4c583dbb8" target="_blank" rel="noopener noreferrer"
+   style="display:inline-flex!important;align-items:center!important;gap:5px!important;margin-top:8px!important;color:#9be9b2!important;font:850 9px/1 system-ui,sans-serif!important;text-decoration:none!important">OPEN SONG ON SUNO ↗</a>
  </div>
 </aside>
+<button id="musicLauncher" type="button" hidden onclick="openMusicDock()" aria-label="Open music player"
+ style="position:fixed!important;right:18px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important;display:none!important;align-items:center!important;gap:8px!important;padding:9px 13px!important;border:1px solid #ffffff25!important;border-radius:15px!important;background:linear-gradient(145deg,#1c3829,#102219)!important;color:#eaffef!important;box-shadow:0 5px 0 #09170f,0 15px 32px #0006!important;cursor:pointer!important">
+ <span style="font-size:20px!important;color:#8fe9aa!important">♫</span><b style="font-size:11px!important">Music</b>
+</button>
 <button id="musicLauncher" type="button" hidden onclick="openMusicDock()" aria-label="Open music player"
  style="position:fixed!important;right:18px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important;display:none!important;align-items:center!important;gap:8px!important;padding:9px 13px!important;border:1px solid #ffffff25!important;border-radius:15px!important;background:linear-gradient(145deg,#1c3829,#102219)!important;color:#eaffef!important;box-shadow:0 5px 0 #09170f,0 15px 32px #0006!important;cursor:pointer!important">
  <span style="font-size:20px!important;color:#8fe9aa!important">♫</span><b style="font-size:11px!important">Music</b><i id="musicLauncherState" style="font-size:9px!important;font-style:normal!important;color:#a9c2b0!important">Ready</i>
@@ -4089,112 +4100,80 @@ function profile(){
 }
 
 const studyPlaylist=[
- {name:'Curious Beginnings I',url:'https://cdn1.suno.ai/5b0b6a23-986b-4609-a9f1-a8f4c583dbb8.mp3',fallback:119.96},
- {name:'Curious Beginnings II',url:'https://cdn1.suno.ai/357a1b59-2974-4b01-9bec-18bf1ee5b2b4.mp3',fallback:119.84}
+ {name:'Curious Beginnings',id:'5b0b6a23-986b-4609-a9f1-a8f4c583dbb8'},
+ {name:'Curious Beginnings (Take 2)',id:'357a1b59-2974-4b01-9bec-18bf1ee5b2b4'}
 ];
-let musicIndex=0,musicAudio=null,musicPlaying=false,musicUserPaused=false,musicAutoplayBlocked=false,musicUiTimer=null;
-const musicFormat=seconds=>{const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
-function musicDuration(index){const t=musicAudio&&index===musicIndex&&Number.isFinite(musicAudio.duration)?musicAudio.duration:studyPlaylist[index].fallback;return Math.max(1,t||120)}
-function musicPosition(){return musicAudio?Math.max(0,musicAudio.currentTime||0):0}
+let musicIndex=0,musicExpanded=false;
 function positionFloatingControls(){
  const mobile=window.matchMedia('(max-width:760px)').matches;
- const lang=$('#languageSwitch'),music=$('#musicDock'),launcher=$('#musicLauncher');
+ const lang=$('#languageSwitch'),music=$('#skilltreeMusicDock'),launcher=$('#musicLauncher');
  if(lang){lang.style.setProperty('position','fixed','important');lang.style.setProperty('left',mobile?'10px':'20px','important');lang.style.setProperty('right','auto','important');lang.style.setProperty('bottom',mobile?'88px':'20px','important');lang.style.setProperty('top','auto','important')}
- [music,launcher].filter(Boolean).forEach(el=>{el.style.setProperty('position','fixed','important');el.style.setProperty('right',mobile?'10px':'20px','important');el.style.setProperty('left','auto','important');el.style.setProperty('bottom',mobile?'88px':'20px','important');el.style.setProperty('top','auto','important')});
+ [music,launcher].filter(Boolean).forEach(el=>{el.style.setProperty('position','fixed','important');el.style.setProperty('right',mobile?'10px':'18px','important');el.style.setProperty('left','auto','important');el.style.setProperty('bottom',mobile?'88px':'18px','important');el.style.setProperty('top','auto','important')});
 }
 window.addEventListener('resize',positionFloatingControls,{passive:true});
+function updateMusicDock(){
+ const title=$('#sunoCurrentTitle'),link=$('#sunoSongLink'),b0=$('#sunoTrack0'),b1=$('#sunoTrack1');
+ const current=studyPlaylist[musicIndex];
+ if(title)title.textContent=current.name+' · '+(musicIndex+1)+' of '+studyPlaylist.length;
+ if(link){link.href='https://suno.com/song/'+current.id;link.textContent=tr('OPEN SONG ON SUNO ↗','BUKA LAGU DI SUNO ↗')}
+ [[b0,0],[b1,1]].forEach(([button,index])=>{
+  if(!button)return;
+  const active=index===musicIndex;
+  button.style.setProperty('background',active?'linear-gradient(145deg,#3b8a58,#25633f)':'#ffffff08','important');
+  button.style.setProperty('border-color',active?'#84d99b':'#ffffff25','important');
+  button.style.setProperty('color',active?'#f4fff5':'#b3cbb8','important');
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+function loadSunoEmbed(){
+ const frame=$('#sunoEmbed');if(!frame)return;
+ const song=studyPlaylist[musicIndex];
+ const target='https://suno.com/embed/'+song.id;
+ if(frame.src!==target)frame.src=target;
+}
+function setSunoTrack(index){
+ musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;
+ updateMusicDock();
+ if(musicExpanded)loadSunoEmbed();
+}
 function toggleMusicDock(){
- const dock=$('#musicDock'),details=$('#musicDetails'),status=$('#musicStatus'),hint=$('#musicStatusHint');
+ const dock=$('#skilltreeMusicDock'),details=$('#skilltreeMusicDetails'),launcher=$('#musicLauncher');
  if(!dock||!details)return;
- const expanded=details.style.getPropertyValue('display')!=='none'&&getComputedStyle(details).display!=='none';
- details.style.setProperty('display',expanded?'none':'block','important');
- dock.setAttribute('aria-expanded',String(!expanded));
- if(status){status.setAttribute('aria-label',expanded?'Show music controls':'Hide music controls');status.title=expanded?'Show music controls':'Hide music controls'}
- if(hint)hint.textContent=expanded?tr('SHOW CONTROLS','TAMPILKAN KONTROL'):tr('HIDE CONTROLS','SEMBUNYIKAN KONTROL');
+ musicExpanded=!musicExpanded;
+ details.style.setProperty('display',musicExpanded?'block':'none','important');
+ dock.setAttribute('aria-expanded',String(musicExpanded));
+ if(musicExpanded)loadSunoEmbed();
+ else{
+  const frame=$('#sunoEmbed');if(frame)frame.src='about:blank';
+ }
+ updateMusicDock();
+ positionFloatingControls();
 }
 function closeMusicDock(){
- const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
+ const dock=$('#skilltreeMusicDock'),launcher=$('#musicLauncher'),frame=$('#sunoEmbed');
+ if(!dock||!launcher)return;
+ if(frame)frame.src='about:blank';
  dock.hidden=true;dock.style.setProperty('display','none','important');
  launcher.hidden=false;launcher.style.setProperty('display','flex','important');
+ musicExpanded=false;
+ const details=$('#skilltreeMusicDetails');if(details)details.style.setProperty('display','none','important');
+ dock.setAttribute('aria-expanded','false');
  positionFloatingControls();
 }
 function openMusicDock(){
- const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
+ const dock=$('#skilltreeMusicDock'),launcher=$('#musicLauncher');
+ if(!dock||!launcher)return;
  dock.hidden=false;dock.style.setProperty('display','block','important');
  launcher.hidden=true;launcher.style.setProperty('display','none','important');
- positionFloatingControls();
-}
-function updateMusicDock(){
- const time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay'),statusMain=$('#musicStatusMain'),status=$('#musicStatus'),hint=$('#musicStatusHint');
- const duration=musicDuration(musicIndex),current=musicPosition();
- if(time)time.textContent=musicFormat(current)+' / '+musicFormat(duration);
- if(seek&&!seek.matches(':active'))seek.value=String(Math.round(Math.min(1,current/Math.max(1,duration))*1000));
- if(play){play.textContent=musicPlaying?'Ⅱ':'▶';play.setAttribute('aria-label',musicPlaying?'Pause music':'Play music');play.title=musicPlaying?'Pause':'Play';play.setAttribute('aria-pressed',String(musicPlaying))}
- if(dock){dock.dataset.playing=String(musicPlaying)}
- const message=musicPlaying?tr('NOW PLAYING','SEDANG DIPUTAR'):musicUserPaused?tr('PAUSED','DIJEDA'):musicAutoplayBlocked?tr('PRESS PLAY','TEKAN PUTAR'):tr('READY','SIAP');
- if(statusMain)statusMain.textContent=message;
- const details=$('#musicDetails'),expanded=details&&getComputedStyle(details).display!=='none';
- if(status)status.setAttribute('aria-label',expanded?'Hide music controls':'Show music controls');
- if(hint)hint.textContent=expanded?tr('HIDE CONTROLS','SEMBUNYIKAN KONTROL'):tr('SHOW CONTROLS','TAMPILKAN KONTROL');
- const live=$('#musicLive'),launcherState=$('#musicLauncherState');
- if(live)live.textContent=musicPlaying?tr('PLAYING','DIPUTAR'):musicUserPaused?tr('PAUSED','JEDA'):tr('READY','SIAP');
- if(launcherState)launcherState.textContent=musicPlaying?tr('Playing','Diputar'):tr('Ready','Siap');
-}
-function loadMusicTrack(index){
- musicIndex=(index+studyPlaylist.length)%studyPlaylist.length;
- if(!musicAudio)return;
- musicAudio.pause();musicAudio.src=studyPlaylist[musicIndex].url;musicAudio.load();musicPlaying=false;
- updateMusicDock();
-}
-async function startMusic(){
- if(!musicAudio)return;
- musicUserPaused=false;musicAutoplayBlocked=false;
- try{await musicAudio.play();musicPlaying=true;musicAutoplayBlocked=false}
- catch(error){musicPlaying=false;musicAutoplayBlocked=true;console.warn('Skilltree Suno soundtrack could not play:',error)}
- updateMusicDock();
-}
-function pauseMusic(){
- musicUserPaused=true;musicPlaying=false;
- if(musicAudio)musicAudio.pause();
- updateMusicDock();
-}
-function musicToggle(){if(musicPlaying)pauseMusic();else startMusic()}
-function switchMusicTrack(index,autoplay){
- const shouldPlay=autoplay||musicPlaying;
- loadMusicTrack(index);
- if(shouldPlay)startMusic();
-}
-function musicNext(){switchMusicTrack(musicIndex+1,true)}
-function musicPrevious(){switchMusicTrack(musicIndex-1,true)}
-function seekMusic(value){
- if(!musicAudio)return;
- const ratio=Math.max(0,Math.min(1,Number(value)/1000));
- musicAudio.currentTime=musicDuration(musicIndex)*ratio;
- updateMusicDock();
+ musicExpanded=true;
+ const details=$('#skilltreeMusicDetails');if(details)details.style.setProperty('display','block','important');
+ loadSunoEmbed();updateMusicDock();positionFloatingControls();
 }
 function initMusic(){
- musicAudio=document.createElement('audio');
- musicAudio.preload='metadata';
- musicAudio.volume=0.42;
- musicAudio.src=studyPlaylist[musicIndex].url;
- musicAudio.addEventListener('play',()=>{musicPlaying=true;musicUserPaused=false;musicAutoplayBlocked=false;updateMusicDock()});
- musicAudio.addEventListener('pause',()=>{musicPlaying=false;updateMusicDock()});
- musicAudio.addEventListener('timeupdate',updateMusicDock);
- musicAudio.addEventListener('loadedmetadata',updateMusicDock);
- musicAudio.addEventListener('ended',musicNext);
- musicAudio.addEventListener('error',()=>{musicPlaying=false;musicAutoplayBlocked=true;updateMusicDock();console.warn('Could not load Suno soundtrack track:',studyPlaylist[musicIndex].name)});
- const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek');
- if(prev)prev.addEventListener('click',musicPrevious);
- if(play)play.addEventListener('click',musicToggle);
- if(next)next.addEventListener('click',musicNext);
- if(seek)seek.addEventListener('input',event=>seekMusic(event.target.value));
- updateMusicDock();positionFloatingControls();
+ musicExpanded=false;
+ updateMusicDock();
+ positionFloatingControls();
 }
-
-
-
-
-
 function render(){
  save();document.body.classList.toggle('dark',!!state.dark);
  const nav=document.querySelector('.bottom');if(nav)nav.style.display=page==='welcome'?'none':'grid';
