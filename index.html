@@ -2083,6 +2083,135 @@ nav.bottom,.bottom{
 @media(max-width:760px){
  nav.bottom,.bottom{left:50%!important;right:auto!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;bottom:8px!important}
 }
+
+/* WIDE MAP REBUILD — actual unit and SVG trail now span the desktop viewport */
+html body #app>.page{width:100%!important;max-width:none!important;min-width:0!important;overflow:visible!important}
+html body #app .unit{
+ width:min(96vw,1800px)!important;max-width:none!important;min-width:0!important;
+ position:relative!important;left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;box-sizing:border-box!important;
+ margin:32px 0 58px!important;overflow:visible!important;
+ border-radius:32px!important;border:1px solid color-mix(in srgb,var(--unit-a) 40%,#31543e)!important;
+ background:linear-gradient(180deg,#14271c 0%,#102017 100%)!important;
+ box-shadow:0 8px 0 #09170f,0 25px 70px #0005,inset 0 1px 0 #ffffff20!important;
+ isolation:isolate!important;
+}
+html body #app .unit:before{
+ content:"";position:absolute;z-index:0;inset:130px 0 0;pointer-events:none;border-radius:0 0 32px 32px;
+ background:
+  radial-gradient(ellipse at 18% 22%,color-mix(in srgb,var(--unit-a) 13%,transparent),transparent 35%),
+  radial-gradient(ellipse at 84% 76%,color-mix(in srgb,var(--unit-b) 11%,transparent),transparent 37%),
+  radial-gradient(circle at 50% 50%,#b9e9c50a 0 1px,transparent 1.6px);
+ background-size:auto,auto,25px 25px;opacity:.95;
+}
+html body #app .unitbar{
+ position:relative!important;z-index:2!important;width:100%!important;min-height:142px!important;
+ padding:clamp(24px,2.7vw,44px) clamp(24px,4vw,66px)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:28px!important;
+ border-radius:31px 31px 0 0!important;
+ border-bottom:1px solid #ffffff1d!important;
+ background:
+  radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--unit-b) 32%,transparent),transparent 35%),
+  linear-gradient(105deg,color-mix(in srgb,var(--unit-a) 28%,#152b1f),#193326 65%,#192f29)!important;
+ box-shadow:inset 0 1px 0 #ffffff22!important;
+}
+html body #app .unitbar-copy{min-width:0!important;max-width:1200px!important}
+html body #app .unitbar-meta{display:flex!important;align-items:center!important;gap:13px!important;flex-wrap:wrap!important;margin-bottom:10px!important}
+html body #app .unitbar .eyebrow{font-size:10px!important;letter-spacing:1.5px!important;color:#a9e5b7!important}
+html body #app .unitbar h3{font-size:clamp(26px,2.25vw,38px)!important;letter-spacing:-1.4px!important;line-height:1.1!important;color:#f3fff5!important;margin:5px 0 7px!important}
+html body #app .unitbar p{font-size:clamp(12px,1vw,15px)!important;line-height:1.55!important;color:#b2cbb9!important;max-width:850px!important}
+html body #app .unit-emblem{width:66px!important;height:66px!important;flex:0 0 66px!important;border-radius:20px!important;background:linear-gradient(145deg,#f3fff5,#b7ddc1)!important;color:#235f3b!important;border:1px solid #ffffffa0!important;font-size:29px!important;box-shadow:0 5px 0 #668b6e,0 12px 24px #0004,inset 0 2px 0 white!important}
+html body #app .path-scene{
+ position:relative!important;z-index:1!important;display:block!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:0!important;overflow:visible!important;contain:none!important;
+ border-radius:0 0 31px 31px!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,#8bd5a20c 0,transparent 46%),
+  radial-gradient(ellipse at 5% 56%,color-mix(in srgb,var(--unit-a) 10%,transparent),transparent 30%),
+  radial-gradient(ellipse at 95% 76%,color-mix(in srgb,var(--unit-b) 9%,transparent),transparent 33%)!important;
+}
+html body #app .path-scene .path-wire{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;overflow:visible!important;
+ z-index:1!important;pointer-events:none!important;
+}
+html body #app .path-scene .path-wire .glow{stroke-width:70px!important;opacity:.14!important;filter:blur(19px)!important}
+html body #app .path-scene .path-wire .under{stroke-width:34px!important;opacity:.94!important}
+html body #app .path-scene .path-wire .dots{stroke-width:10px!important;stroke-dasharray:1 26!important;opacity:.98!important}
+html body #app .path-scene .lesson-node{
+ width:clamp(120px,7.6vw,154px)!important;height:clamp(120px,7.6vw,154px)!important;
+ min-width:clamp(120px,7.6vw,154px)!important;min-height:clamp(120px,7.6vw,154px)!important;
+ border-width:4px!important;z-index:5!important;
+ box-shadow:0 10px 0 color-mix(in srgb,var(--unit-a) 55%,#17452e),0 21px 36px #0008,inset 0 5px 0 #ffffffd9,inset 0 -5px 0 #071b1040!important;
+}
+html body #app .path-scene .lesson-node .node-icon{font-size:clamp(34px,2.7vw,48px)!important}
+html body #app .path-scene .lesson-node.current:after{inset:-12px!important;border-width:3px!important;box-shadow:0 0 35px #62e99477!important}
+html body #app .path-scene .chest-node,html body #app .path-scene .review-node{z-index:6!important;filter:drop-shadow(0 10px 12px #0005)!important}
+html body #app .path-scene .path-star{z-index:2!important;text-shadow:0 0 20px #f3d475a0!important;opacity:.9!important}
+html body #app .chapter-checkpoint{
+ position:relative!important;z-index:3!important;width:calc(100% - 56px)!important;
+ margin:20px 28px 0!important;padding:22px 26px!important;gap:18px!important;
+ border:1px solid #63c98555!important;border-radius:23px!important;
+ background:linear-gradient(110deg,#214b32,#1b3b2b 65%,#1d3731)!important;
+ box-shadow:0 5px 0 #102a1b,0 15px 32px #0003,inset 0 1px 0 #ffffff22!important;
+}
+html body #app .chapter-checkpoint-copy strong{font-size:17px!important;color:#f0fff3!important}
+html body #app .chapter-checkpoint-copy p{font-size:12px!important;color:#bed6c4!important}
+html body #app .chapter-checkpoint-kicker{font-size:9px!important;letter-spacing:1.2px!important;color:#96e2aa!important}
+html body #app .chapter-checkpoint-icon{background:#ffffff12!important;border:1px solid #ffffff28!important;color:#b9f2c7!important}
+html body #app .chapter-checkpoint-button{border:0!important;border-radius:13px!important;background:linear-gradient(145deg,#89edaa,#40bf73)!important;color:#0e3b22!important;box-shadow:0 4px 0 #21834b!important;font-weight:1000!important}
+
+/* More deliberate lesson and dashboard surfaces */
+html body #app .lessonbox,html body #app .practice-card,html body #app .card{
+ border-radius:26px!important;border:1px solid var(--app-line)!important;
+ box-shadow:0 6px 0 var(--app-line),0 20px 45px #0002,inset 0 1px 0 #ffffff22!important;
+}
+html body #app .question{font-size:clamp(24px,2.3vw,34px)!important;line-height:1.3!important;letter-spacing:-.8px!important}
+html body #app .answer{min-height:62px!important;border-radius:17px!important;font-size:15px!important}
+html body #app .practice-card{padding:30px!important;min-height:300px!important}
+html body #app .home-stat{border-radius:23px!important}
+html body #app .world-card{border-radius:28px!important;min-height:300px!important}
+html body #app .home-hero{border-radius:36px!important;min-height:360px!important}
+
+/* Music toggle is now a non-button control, so browser/global button themes cannot paint it grey. */
+html body #musicDock{width:292px!important;max-width:calc(100vw - 28px)!important;padding:12px 13px!important;border-radius:21px!important;border:1px solid #ffffff28!important;background:linear-gradient(145deg,#1d392a,#12251c)!important;box-shadow:0 18px 45px #0008,0 5px 0 #09170f,inset 0 1px 0 #ffffff23!important;overflow:visible!important}
+html body #musicDock .music-dock-head{display:grid!important;grid-template-columns:46px minmax(0,1fr) 32px!important;grid-template-rows:46px!important;align-items:center!important;gap:10px!important;width:100%!important;height:46px!important;min-height:46px!important;position:relative!important;overflow:visible!important}
+html body #musicDock .music-play{position:static!important;grid-column:1!important;grid-row:1!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:14px!important;background:linear-gradient(145deg,#b9f7cb,#4acb7d)!important;color:#07391f!important;font:900 19px/1 system-ui,sans-serif!important;box-shadow:0 4px 0 #187c43,0 8px 18px #06190e45,inset 0 1px 0 #ffffffc9!important}
+html body #musicDock .music-status-toggle{position:static!important;grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important;height:44px!important;margin:0!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;background-color:transparent!important;color:#f0fff3!important;box-shadow:none!important;outline:0!important;text-align:left!important;cursor:pointer!important;overflow:hidden!important}
+html body #musicDock .music-status-toggle:hover,html body #musicDock .music-status-toggle:focus,html body #musicDock .music-status-toggle:active{background:transparent!important;background-color:transparent!important;box-shadow:none!important;transform:none!important}
+html body #musicDock .music-status-main{display:block!important;width:100%!important;white-space:nowrap!important;color:#f0fff3!important;font:1000 11px/1.15 system-ui,sans-serif!important;letter-spacing:.8px!important}
+html body #musicDock .music-status-hint{display:block!important;width:100%!important;white-space:nowrap!important;color:#a5c6ae!important;font:850 8px/1.1 system-ui,sans-serif!important;letter-spacing:1px!important}
+html body #musicDock .music-close{position:static!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:start!important;display:grid!important;place-items:center!important;width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important;padding:0!important;border:1px solid #df777755!important;border-radius:10px!important;background:#713b3d55!important;background-color:#713b3d55!important;color:#f1a0a0!important;font:700 19px/1 system-ui,sans-serif!important;box-shadow:none!important}
+html body #musicDock .music-details{display:block!important;width:100%!important;margin:10px 0 0!important;padding:10px 0 0!important;border-top:1px solid #ffffff1e!important}
+html body #musicDock.collapsed .music-details{display:none!important}
+html body #musicDock .music-time{font-size:10px!important;color:#aac4b1!important}
+html body #musicDock .music-live{font-size:8px!important;color:#8fe9aa!important}
+html body #musicDock .music-seek{display:block!important;width:100%!important;margin:6px 0 9px!important;accent-color:#56d68a!important}
+html body #musicDock .music-controls{display:flex!important;justify-content:center!important;gap:15px!important}
+html body #musicDock .music-controls button{display:grid!important;place-items:center!important;width:39px!important;height:33px!important;margin:0!important;padding:0!important;border:1px solid #ffffff25!important;border-radius:11px!important;background:#ffffff0d!important;background-color:#ffffff0d!important;color:#edfff1!important;font:900 15px/1 system-ui,sans-serif!important;box-shadow:none!important}
+html body #musicDock .music-controls button:hover{background:#2e704630!important;border-color:#64c98a!important}
+html body #languageSwitch{left:20px!important;right:auto!important;bottom:20px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:9px 13px!important;border:1px solid #ffffff26!important;border-radius:16px!important;background:linear-gradient(145deg,#1e3a2b,#14251c)!important;color:#eaffef!important;box-shadow:0 13px 30px #0005,0 4px 0 #0a190f!important}
+html body #languageSwitch .language-option{display:flex!important;align-items:center!important;gap:7px!important;padding:4px 7px!important;color:#b4cbb9!important}
+html body #languageSwitch .language-option.selected{background:#ffffff15!important;color:#9ce9b1!important}
+html body #languageSwitch .language-flag{display:inline-block!important;visibility:visible!important;opacity:1!important;width:23px!important;height:16px!important;flex:0 0 23px!important;border-radius:3px!important;overflow:hidden!important;box-shadow:0 1px 4px #0008!important}
+html body #languageSwitch .flag-id{background:linear-gradient(to bottom,#e62937 0 50%,#fff 50% 100%)!important}
+html body #languageSwitch .flag-us{position:relative!important;background:repeating-linear-gradient(to bottom,#b22234 0 7.69%,#fff 7.69% 15.38%)!important}
+html body #languageSwitch .flag-us:before{content:"";position:absolute;left:0;top:0;width:43%;height:54%;background-color:#3c3b6e;background-image:radial-gradient(#fff 0 .65px,transparent .8px);background-size:4px 4px}
+
+@media(max-width:760px){
+ html body #app .unit{width:96vw!important;margin:20px 0 32px!important;border-radius:22px!important}
+ html body #app .unitbar{min-height:95px!important;padding:16px 15px!important;border-radius:21px 21px 0 0!important}
+ html body #app .unitbar h3{font-size:20px!important}
+ html body #app .unitbar p{font-size:10px!important}
+ html body #app .unit-emblem{width:44px!important;height:44px!important;flex-basis:44px!important;border-radius:14px!important;font-size:21px!important}
+ html body #app .path-scene .lesson-node{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important}
+ html body #app .path-scene .lesson-node .node-icon{font-size:27px!important}
+ html body #app .chapter-checkpoint{width:calc(100% - 22px)!important;margin:12px 11px 0!important;padding:13px!important}
+ html body #musicDock{right:10px!important;bottom:84px!important;width:min(270px,calc(100vw - 20px))!important}
+ html body #languageSwitch{left:10px!important;bottom:84px!important;padding:7px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #app .path-scene .lesson-node{transition:none!important}}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 </head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
@@ -2091,10 +2220,10 @@ nav.bottom,.bottom{
 <aside class="music-dock collapsed" id="musicDock" style="position:fixed!important;right:20px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important" aria-label="Background music" aria-expanded="false">
  <div class="music-dock-head">
   <button class="music-action music-play" id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
-  <button class="music-status-toggle" id="musicStatus" type="button" aria-label="Show music details" title="Show music details" onclick="toggleMusicDock()">
+  <div class="music-status-toggle" id="musicStatus" role="button" tabindex="0" aria-label="Show music details" title="Show music details" onclick="toggleMusicDock()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMusicDock()}">
    <span class="music-status-main" id="musicStatusMain" aria-live="polite">READY TO PLAY</span>
    <span class="music-status-hint" id="musicStatusHint">SHOW DETAILS</span>
-  </button>
+  </div>
   <button class="music-action music-close" id="musicClose" type="button" aria-label="Close music player" title="Close player" onclick="closeMusicDock()">×</button>
  </div>
  <div class="music-details" id="musicDetails">
@@ -3577,7 +3706,7 @@ function buildPathPoints(t,s,count){
 function pathCurve(points){
  if(!points.length)return '';
  let d='M '+points[0].x+' '+points[0].y;
- const tension=1.12;
+ const tension=1.2;
  for(let i=0;i<points.length-1;i++){
   const p=points[i],q=points[i+1],prev=points[i-1]||p,next=points[i+2]||q;
   const c1x=p.x+(q.x-prev.x)/6*tension;
@@ -3640,11 +3769,11 @@ function unitMarkup(u,s){
  const statusClass=cleared?'cleared':checkpointUnlocked?'skipped':skipped?'locked':isCurrent?'current':canCheckpoint?'upcoming':'locked';
  const checkpoint=canCheckpoint?
   '<div class="chapter-checkpoint"><div class="chapter-checkpoint-icon">📘</div><div class="chapter-checkpoint-copy"><div class="chapter-checkpoint-kicker">'+tr('CHAPTER CHECKPOINT','TES BAB')+' · '+tr('UNIT','BAB')+' '+(s+1)+'</div><strong>'+tr('Already know this chapter?','Sudah menguasai bab ini?')+'</strong><p>'+tr('Take a 10-question test covering','Kerjakan tes 10 soal yang merangkum')+' <b>'+chapterSkipText(localUnitTitle(data[s].title))+'</b>. '+tr('Score 8/10 to unlock it.','Raih nilai 8/10 untuk membukanya.')+'</p></div><button class="chapter-checkpoint-button" onclick="showChapterSkip('+s+')">'+tr('Take test','Mulai tes')+' <span>→</span></button></div>':'';
- return '<section class="unit '+(isCurrent?'unit-current':'')+' '+(canCheckpoint?'unit-upcoming':'')+'" style="--unit-a:'+theme+';--unit-b:'+next+'">'+
+ return '<section class="unit '+(isCurrent?'unit-current':'')+' '+(canCheckpoint?'unit-upcoming':'')+'" style="--unit-a:'+theme+';--unit-b:'+next+';width:min(96vw,1800px)!important;max-width:none!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important">'+
   '<div class="unitbar"><div class="unitbar-copy"><div class="unitbar-meta"><span class="eyebrow">'+tr('UNIT','BAB')+' '+(s+1)+' · '+done+' / '+count+' '+tr('STARS','BINTANG')+'</span><span class="unit-status '+statusClass+'">'+status+'</span></div><h3>'+localUnitTitle(u.title)+'</h3><p>'+ (state.language==='id'?tr('Build knowledge step by step.','Bangun pemahaman selangkah demi selangkah.'):unitSubtitle(track,s))+'</p></div><button class="unit-emblem" onclick="showUnitInfo('+s+')" aria-label="'+tr('Unit guidebook','Panduan unit')+'">'+(['🌱','🧩','📐','🚀','🏆','🧭','📚','⚡','🌌','🎯','🪄','🔭','🧮','📈','🗺️','✨'][s%16])+'</button></div>'+
   checkpoint+
-  '<div class="path-scene" style="height:'+height+'px">'+
-   '<svg class="path-wire" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="glow" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/><path class="under" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/><path class="dots" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/></svg>'+
+  '<div class="path-scene" style="height:'+height+'px;width:100%!important;max-width:none!important;min-width:0!important;position:relative!important">'+
+   '<svg class="path-wire" style="display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important" viewBox="0 0 540 '+height+'" preserveAspectRatio="none" aria-hidden="true"><path class="glow" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/><path class="under" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/><path class="dots" fill="none" vector-effect="non-scaling-stroke" d="'+pathCurve(points)+'"/></svg>'+
    '<span class="path-star" style="left:13%;top:13%">✦</span><span class="path-star" style="right:12%;top:48%;animation-delay:-1s">✧</span>'+
    randomCompanions(s,height)+nodes+reviews+chests+
   '</div></section>';
