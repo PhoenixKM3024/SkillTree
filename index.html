@@ -1662,25 +1662,50 @@ main#app.wrap{width:97vw!important;max-width:none!important;margin:clamp(20px,2.
  .bottom{bottom:8px!important;width:calc(100vw - 16px)!important;height:68px!important}
 }
 @media(prefers-reduced-motion:reduce){#musicDock,#musicLauncher{transition:none!important}}
+
+/* Music dock refinement: compact two-row player, no song title, dropdown or caret */
+#musicDock#musicDock{width:300px!important;max-width:calc(100vw - 28px)!important;padding:12px 14px 11px!important;border-radius:20px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 98%,#fff 2%),color-mix(in srgb,var(--panel) 92%,var(--soft) 8%))!important;border:1px solid color-mix(in srgb,var(--line) 78%,#8de4a8 22%)!important;box-shadow:0 16px 38px #0004,0 4px 0 color-mix(in srgb,var(--line) 75%,transparent),inset 0 1px 0 #ffffff28!important}
+#musicDock .music-dock-head{display:grid!important;grid-template-columns:46px minmax(0,1fr) 34px!important;align-items:center!important;gap:11px!important;min-height:46px!important}
+#musicDock .music-play{grid-column:1!important;grid-row:1!important;appearance:none!important;-webkit-appearance:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:0!important;border-radius:14px!important;display:grid!important;place-items:center!important;font-family:inherit!important;font-size:18px!important;font-weight:1000!important;line-height:1!important;color:#07391f!important;background:linear-gradient(145deg,#a5f3bd,#43c878)!important;box-shadow:0 4px 0 #1b8749,0 9px 16px #06190e35,inset 0 1px 0 #ffffffb8!important;cursor:pointer!important;transition:transform .16s,filter .16s!important}
+#musicDock .music-play:hover{transform:translateY(-2px)!important;filter:brightness(1.06)}
+#musicDock .music-play:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #1b8749!important}
+#musicDock .music-status-toggle{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;height:43px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:4px!important;padding:3px 0!important;border:0!important;background:transparent!important;color:var(--ink)!important;text-align:left!important;font:inherit!important;cursor:pointer!important;box-shadow:none!important;appearance:none!important}
+#musicDock .music-status-main{font-size:12px!important;font-weight:1000!important;letter-spacing:.75px!important;line-height:1.1!important;color:var(--ink)!important}
+#musicDock .music-status-hint{font-size:8px!important;letter-spacing:1.05px!important;font-weight:900!important;color:var(--muted)!important;line-height:1!important}
+#musicDock .music-status-toggle:hover .music-status-hint{color:var(--deep)!important}
+#musicDock .music-close{grid-column:3!important;grid-row:1!important;align-self:start!important;justify-self:end!important;appearance:none!important;-webkit-appearance:none!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid color-mix(in srgb,#e77b7b 30%,var(--line))!important;border-radius:10px!important;background:color-mix(in srgb,#e77b7b 10%,var(--panel))!important;color:var(--muted)!important;font-family:inherit!important;font-size:18px!important;font-weight:700!important;line-height:1!important;cursor:pointer!important;box-shadow:none!important}
+#musicDock .music-close:hover{background:#a92c3730!important;color:#e86f78!important;border-color:#e86f78!important}
+#musicDock .music-details{display:grid!important;grid-template-rows:1fr!important;margin-top:12px!important;padding-top:10px!important;border-top:1px solid var(--line)!important}
+#musicDock.collapsed .music-details{display:none!important}
+#musicDock .music-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-bottom:1px!important}
+#musicDock .music-time{font-size:10px!important;font-weight:900!important;letter-spacing:.1px!important;color:var(--muted)!important;font-variant-numeric:tabular-nums!important}
+#musicDock .music-live{font-size:8px!important;letter-spacing:1.1px!important;font-weight:1000!important;color:var(--deep)!important}
+#musicDock .music-seek{display:block!important;width:100%!important;height:15px!important;margin:5px 0 9px!important;accent-color:#43c878!important;cursor:pointer!important}
+#musicDock .music-controls{display:flex!important;align-items:center!important;justify-content:center!important;gap:13px!important}
+#musicDock .music-controls button{appearance:none!important;-webkit-appearance:none!important;width:36px!important;height:31px!important;min-width:36px!important;min-height:31px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--soft)!important;color:var(--ink)!important;font:900 14px/1 inherit!important;cursor:pointer!important;box-shadow:none!important}
+#musicDock .music-controls button:hover{background:color-mix(in srgb,var(--deep) 14%,var(--soft))!important;color:var(--deep)!important;transform:translateY(-1px)}
+#musicDock .music-mini-mark,#musicDock .music-info,#musicDock .music-title,#musicDock .music-collapse,#musicDock #musicTrack{display:none!important}
+#musicDock .music-action{box-shadow:none!important}
+@media(max-width:760px){#musicDock#musicDock{right:10px!important;bottom:88px!important;width:min(300px,calc(100vw - 20px))!important;padding:10px 12px!important}#musicDock .music-dock-head{grid-template-columns:43px minmax(0,1fr) 30px!important;gap:9px!important}#musicDock .music-play{width:41px!important;height:41px!important;min-width:41px!important;min-height:41px!important}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
 <aside class="music-dock collapsed" id="musicDock" style="position:fixed!important;right:20px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important" aria-label="Background music" aria-expanded="false">
  <div class="music-dock-head">
-  <div class="music-mini-mark" aria-hidden="true">♫</div>
-  <div class="music-info"><div class="music-title" id="musicTitle">Classical Study</div><div class="music-status" id="musicStatus" aria-live="polite">Press play to start</div></div>
   <button class="music-action music-play" id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
-  <button class="music-action music-collapse" id="musicCollapse" type="button" aria-label="Expand music player" title="Expand player" onclick="toggleMusicDock()">⌄</button>
+  <button class="music-status-toggle" id="musicStatus" type="button" aria-label="Show music details" title="Show music details" onclick="toggleMusicDock()">
+   <span class="music-status-main" id="musicStatusMain" aria-live="polite">READY TO PLAY</span>
+   <span class="music-status-hint" id="musicStatusHint">SHOW DETAILS</span>
+  </button>
   <button class="music-action music-close" id="musicClose" type="button" aria-label="Close music player" title="Close player" onclick="closeMusicDock()">×</button>
  </div>
  <div class="music-details" id="musicDetails">
   <div class="music-meta"><span class="music-time" id="musicTime">0:00 / 1:30</span><span class="music-live" id="musicLive">READY</span></div>
   <input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek through the current song">
   <div class="music-controls">
-   <button id="musicPrev" type="button" aria-label="Play previous song" title="Previous song">|◀</button>
-   <select id="musicTrack" aria-label="Choose a background music track"><option value="0">Classical Study</option><option value="1">Lo-fi Study</option><option value="2">Chill Ambient</option></select>
-   <button id="musicNext" type="button" aria-label="Play next song" title="Next song">▶|</button>
+   <button id="musicPrev" type="button" aria-label="Play previous track" title="Previous track">|◀</button>
+   <button id="musicNext" type="button" aria-label="Play next track" title="Next track">▶|</button>
   </div>
  </div>
 </aside>
@@ -3528,9 +3553,11 @@ function positionFloatingControls(){
 window.addEventListener('resize',positionFloatingControls,{passive:true});
 function toggleMusicDock(){
  const dock=$('#musicDock');if(!dock)return;
- const collapsed=dock.classList.toggle('collapsed'),button=$('#musicCollapse');
- if(button){button.textContent=collapsed?'⌄':'⌃';button.setAttribute('aria-label',collapsed?'Expand music player':'Collapse music player');button.title=collapsed?'Expand player':'Collapse player'}
+ const collapsed=dock.classList.toggle('collapsed');
  dock.setAttribute('aria-expanded',String(!collapsed));
+ const status=$('#musicStatus'),hint=$('#musicStatusHint');
+ if(status){status.setAttribute('aria-label',collapsed?'Show music details':'Hide music details');status.title=collapsed?'Show music details':'Hide music details'}
+ if(hint)hint.textContent=collapsed?'SHOW DETAILS':'HIDE DETAILS';
 }
 function closeMusicDock(){
  const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
@@ -3541,18 +3568,17 @@ function openMusicDock(){
  dock.hidden=false;launcher.hidden=true;positionFloatingControls();
 }
 function updateMusicDock(){
- const trackInfo=studyPlaylist[musicIndex],title=$('#musicTitle'),time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay'),trackSelect=$('#musicTrack');
- if(!trackInfo)return;
+ const time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay'),statusMain=$('#musicStatusMain'),status=$('#musicStatus'),hint=$('#musicStatusHint');
  const duration=musicDuration(musicIndex),current=musicPosition();
- if(title)title.textContent=trackInfo.name;
  if(time)time.textContent=musicFormat(current)+' / '+musicFormat(duration);
  if(seek&&!seek.matches(':active'))seek.value=String(Math.round(Math.min(1,current/Math.max(1,duration))*1000));
- if(trackSelect)trackSelect.value=String(musicIndex);
  if(play){play.textContent=musicPlaying?'Ⅱ':'▶';play.setAttribute('aria-label',musicPlaying?'Pause music':'Play music');play.title=musicPlaying?'Pause':'Play';play.setAttribute('aria-pressed',String(musicPlaying))}
  if(dock){dock.classList.toggle('is-playing',musicPlaying);dock.classList.toggle('waiting',!musicPlaying&&!musicUserPaused)}
- const status=$('#musicStatus'),live=$('#musicLive'),launcherState=$('#musicLauncherState');
- const message=musicPlaying?tr('PLAYING NOW','SEDANG DIPUTAR'):musicUserPaused?tr('PAUSED','DIJEDA'):musicAutoplayBlocked?tr('Tap play to enable audio','Ketuk putar untuk mengaktifkan audio'):tr('Press play to start','Tekan putar untuk memulai');
- if(status)status.textContent=message;
+ const message=musicPlaying?tr('PLAYING NOW','SEDANG DIPUTAR'):musicUserPaused?tr('PAUSED','DIJEDA'):musicAutoplayBlocked?tr('TAP PLAY TO ENABLE AUDIO','KETUK PUTAR UNTUK MENGAKTIFKAN AUDIO'):tr('READY TO PLAY','SIAP DIPUTAR');
+ if(statusMain)statusMain.textContent=message;
+ if(status)status.setAttribute('aria-label',dock?.classList.contains('collapsed')?'Show music details':'Hide music details');
+ if(hint)hint.textContent=dock?.classList.contains('collapsed')?'SHOW DETAILS':'HIDE DETAILS';
+ const live=$('#musicLive'),launcherState=$('#musicLauncherState');
  if(live)live.textContent=musicPlaying?tr('LIVE','DIPUTAR'):musicUserPaused?tr('PAUSED','JEDA'):tr('READY','SIAP');
  if(launcherState)launcherState.textContent=musicPlaying?tr('Playing','Diputar'):tr('Ready','Siap');
 }
@@ -3725,21 +3751,20 @@ function seekMusic(value){
  if(wasPlaying)startMusic();else updateMusicDock();
 }
 function initMusic(){
- const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek'),trackSelect=$('#musicTrack');
+ const prev=$('#musicPrev'),play=$('#musicPlay'),next=$('#musicNext'),seek=$('#musicSeek');
  if(prev)prev.addEventListener('click',musicPrevious);
  if(play)play.addEventListener('click',musicToggle);
  if(next)next.addEventListener('click',musicNext);
  if(seek)seek.addEventListener('change',event=>seekMusic(event.target.value));
- if(trackSelect)trackSelect.addEventListener('change',event=>switchMusicTrack(Number(event.target.value),musicPlaying));
  document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&musicPlaying&&localMusicContext&&localMusicContext.state==='suspended'){
-   localMusicContext.resume().then(()=>scheduleMusicAhead()).catch(()=>{musicAutoplayBlocked=true;updateMusicDock()});
+   localMusicContext.resume().then(()=>scheduleMusicAhead()).catch(error=>{musicAutoplayBlocked=true;updateMusicDock()});
   }
  });
  updateMusicDock();
- // Browsers require a user gesture for audible playback; keep Play visible even when collapsed.
  positionFloatingControls();
 }
+
 
 
 
