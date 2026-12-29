@@ -1947,7 +1947,133 @@ html::-webkit-scrollbar-corner,body::-webkit-scrollbar-corner{background:#102018
  #musicDock .music-play{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;max-height:38px!important}
  #musicDock .music-close{width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;min-height:27px!important;max-height:27px!important}
  #musicDock .music-status-main{font-size:10px!important}
-}</style></head><body>
+}
+/* VIEWPORT REPAIR v2 — constrain the document itself, not just the app cards */
+html,body{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ overflow-x:hidden!important;overscroll-behavior-x:none!important;
+}
+html{scrollbar-width:thin!important;scrollbar-color:#4d9565 #102018!important}
+body{position:relative!important;left:0!important;right:0!important;margin:0!important;transform:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:10px!important;display:block!important;background:#102018!important}
+html::-webkit-scrollbar-track,body::-webkit-scrollbar-track{background:#102018!important;border-radius:20px!important}
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#77d091,#347d4d)!important;border:2px solid #102018!important;border-radius:20px!important}
+.top{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ left:0!important;right:0!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ justify-content:space-between!important;align-items:center!important;
+ overflow:hidden!important;
+}
+.top .brand{flex:0 1 auto!important;min-width:0!important}
+.top .stats{flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+main#app.wrap,.wrap{
+ display:block!important;float:none!important;position:relative!important;
+ left:0!important;right:0!important;transform:none!important;
+ width:calc(100% - 40px)!important;max-width:1720px!important;min-width:0!important;
+ margin:24px auto 160px!important;padding:0!important;box-sizing:border-box!important;
+}
+#app,#app>.page,#app .home-wrap{
+ display:block;position:relative!important;left:0!important;right:0!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+}
+#app .home-hero,#app .home-stats,#app .home-worlds,#app .home-bottom-grid,
+#app .pathhead,#app .unit,#app .practice-grid,#app .card,#app .lessonbox{
+ width:100%;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+#app .home-hero>* ,#app .world-card>*{min-width:0!important}
+#app img,#app svg{max-width:100%!important}
+#app .world-content,#app .home-hero-copy{min-width:0!important;overflow-wrap:anywhere}
+
+/* Switch to a fluid layout before desktop-width grids become cramped. */
+@media(max-width:1100px){
+ main#app.wrap,.wrap{width:calc(100% - 36px)!important;max-width:none!important;margin:20px auto 150px!important}
+ #app .home-hero{grid-template-columns:minmax(0,1fr) minmax(190px,.55fr)!important}
+ #app .home-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .home-worlds{grid-template-columns:1fr!important}
+ #app .world-card{grid-template-columns:clamp(90px,15vw,150px) minmax(0,1fr)!important}
+ #app .practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .path-scene{width:100%!important;max-width:100%!important}
+}
+@media(max-width:760px){
+ .top{height:62px!important;padding:0 9px!important;gap:6px!important}
+ .top .brand{font-size:16px!important;gap:6px!important;letter-spacing:-.5px!important}
+ .top .mark{width:32px!important;height:32px!important;flex:0 0 32px!important}
+ .top .stats{gap:3px!important}
+ .top .pill{min-width:0!important;min-height:29px!important;padding:3px 5px!important;font-size:9px!important;border-radius:9px!important;white-space:nowrap!important}
+ .top .iconbtn{width:30px!important;height:30px!important;flex:0 0 30px!important}
+ main#app.wrap,.wrap{width:calc(100% - 20px)!important;max-width:none!important;margin:15px auto 155px!important}
+ #app .home-hero{grid-template-columns:minmax(0,1fr) 82px!important;min-height:0!important;gap:7px!important;padding:21px 15px!important}
+ #app .home-hero h1{font-size:clamp(26px,6.4vw,38px)!important;letter-spacing:-1.2px!important;overflow-wrap:anywhere}
+ #app .home-hero p{font-size:11px!important}
+ #app .home-hero-character{min-width:0!important;width:auto!important;min-height:115px!important}
+ #app .home-hero-character:before{width:100px!important;border-width:7px!important}
+ #app .home-hero-character .mascot{transform:scale(.7)!important}
+ #app .home-hero-actions{gap:6px!important}
+ #app .home-hero-actions .btn{font-size:8px!important;padding:7px 8px!important;min-height:34px!important}
+ #app .home-active-track{max-width:100%!important;gap:7px!important;padding:8px!important}
+ #app .home-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #app .home-stat{min-width:0!important;padding:10px!important}
+ #app .home-stat small{font-size:7px!important}
+ #app .home-worlds{grid-template-columns:1fr!important}
+ #app .world-card{grid-template-columns:72px minmax(0,1fr)!important;min-height:0!important}
+ #app .world-content{padding:13px!important}
+ #app .world-content h3{font-size:18px!important}
+ #app .world-content p{font-size:10px!important;min-height:0!important}
+ #app .pathhead{display:flex!important;flex-wrap:wrap!important}
+ #app .pathhead-copy{width:100%!important;max-width:100%!important}
+ #app .unit{width:100%!important;max-width:100%!important}
+ #app .path-scene{width:100%!important;max-width:100%!important;overflow:visible!important}
+ #app .practice-grid{grid-template-columns:1fr!important}
+ #app .bottom{width:calc(100vw - 16px)!important;height:64px!important;bottom:8px!important}
+ #languageSwitch{left:10px!important;bottom:84px!important}
+ #musicDock{right:10px!important;bottom:84px!important;width:min(270px,calc(100vw - 20px))!important}
+ #musicLauncher{right:10px!important;bottom:84px!important}
+}
+@media(max-width:420px){
+ .top .brand{font-size:0!important;gap:0!important}
+ .top .mark{width:31px!important;height:31px!important}
+ .top .stats .pill{padding:3px 4px!important;font-size:8px!important}
+ #app .home-hero{grid-template-columns:minmax(0,1fr) 62px!important;padding:16px 11px!important}
+ #app .home-hero-character{min-height:95px!important}
+ #app .home-hero-character .mascot{transform:scale(.59)!important}
+ #app .home-hero-actions .btn{font-size:7px!important;padding:6px 7px!important}
+}
+
+/* Music dock: stable layout regardless of generic button styles */
+#musicDock{width:min(300px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important;box-sizing:border-box!important}
+#musicDock .music-dock-head{
+ position:relative!important;display:grid!important;
+ grid-template-columns:46px minmax(0,1fr) 32px!important;grid-template-rows:46px!important;
+ align-items:center!important;gap:10px!important;width:100%!important;height:46px!important;
+ min-height:46px!important;margin:0!important;padding:0!important;overflow:visible!important;
+}
+#musicDock .music-play{position:static!important;grid-column:1!important;grid-row:1!important;display:grid!important;place-items:center!important;float:none!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:14px!important;background:linear-gradient(145deg,#b4f6c8,#45ca7c)!important;color:#07391f!important;font:900 19px/1 system-ui,sans-serif!important;box-shadow:0 4px 0 #187c43,0 8px 18px #06190e45,inset 0 1px 0 #ffffffc9!important}
+#musicDock .music-status-toggle{position:static!important;grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;width:100%!important;min-width:0!important;height:44px!important;margin:0!important;padding:2px 0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:transparent!important;background-color:transparent!important;color:#f0fff3!important;text-align:left!important;white-space:normal!important;box-shadow:none!important;outline:none!important;appearance:none!important;-webkit-appearance:none!important}
+#musicDock .music-status-toggle:hover,#musicDock .music-status-toggle:focus,#musicDock .music-status-toggle:active{background:transparent!important;background-color:transparent!important;box-shadow:none!important;transform:none!important}
+#musicDock .music-status-main{display:block!important;width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#f0fff3!important;font:1000 11px/1.15 system-ui,sans-serif!important;letter-spacing:.8px!important}
+#musicDock .music-status-hint{display:block!important;width:100%!important;color:#9bb6a2!important;font:850 8px/1.1 system-ui,sans-serif!important;letter-spacing:1px!important}
+#musicDock .music-close{position:static!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:start!important;display:grid!important;place-items:center!important;float:none!important;width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important;padding:0!important;border:1px solid #df777755!important;border-radius:10px!important;background:#713b3d55!important;background-color:#713b3d55!important;color:#f1a0a0!important;font:700 19px/1 system-ui,sans-serif!important;box-shadow:none!important}
+#musicDock .music-close:hover{background:#a92c3755!important;background-color:#a92c3755!important;color:#ffb1b1!important}
+#musicDock .music-details{position:relative!important;display:block!important;width:100%!important;margin:9px 0 0!important;padding:9px 0 0!important;border-top:1px solid #ffffff18!important}
+#musicDock.collapsed .music-details{display:none!important}
+#musicDock .music-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+#musicDock .music-time{font:800 10px/1.2 system-ui,sans-serif!important;color:#a9c2b0!important}
+#musicDock .music-live{font:900 8px/1 system-ui,sans-serif!important;letter-spacing:1px!important;color:#8ce6a6!important}
+#musicDock .music-seek{display:block!important;width:100%!important;height:15px!important;margin:6px 0 9px!important;accent-color:#50d58a!important}
+#musicDock .music-controls{display:flex!important;align-items:center!important;justify-content:center!important;gap:15px!important}
+#musicDock .music-controls button{position:static!important;display:grid!important;place-items:center!important;width:38px!important;height:32px!important;min-width:38px!important;min-height:32px!important;margin:0!important;padding:0!important;border:1px solid #ffffff1e!important;border-radius:10px!important;background:#ffffff0c!important;background-color:#ffffff0c!important;color:#eaffef!important;font:900 15px/1 system-ui,sans-serif!important;box-shadow:none!important}
+#musicDock .music-info,#musicDock .music-title,#musicDock .music-collapse,#musicDock #musicTrack{display:none!important}
+@media(max-width:760px){
+ #musicDock{right:10px!important;left:auto!important;bottom:84px!important;width:min(270px,calc(100vw - 20px))!important;padding:9px 10px!important}
+ #musicDock .music-dock-head{grid-template-columns:40px minmax(0,1fr) 28px!important;gap:8px!important}
+ #musicDock .music-play{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;max-height:38px!important}
+ #musicDock .music-close{width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;min-height:27px!important;max-height:27px!important}
+ #musicDock .music-status-main{font-size:10px!important}
+}
+</style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+</head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="learn">✦<span>Learn</span></button><button data-page="practice">✳<span>Practice</span></button><button data-page="league">♛<span>League</span></button><button data-page="profile">◉<span>Profile</span></button></nav>
@@ -3918,22 +4044,25 @@ initMusic();
 </script><script>
 (function(){
  function repairSkilltreeViewport(){
-  const root=document.documentElement,body=document.body;
-  const width=Math.max(1,root.clientWidth||window.innerWidth||1);
-  root.classList.toggle('st-compact-viewport',width<=760);
-  root.style.setProperty('--st-viewport-width',width+'px');
+  const root=document.documentElement,body=document.body,scroller=document.scrollingElement;
   if(root.scrollLeft!==0)root.scrollLeft=0;
   if(body&&body.scrollLeft!==0)body.scrollLeft=0;
-  if(window.scrollX!==0)window.scrollTo({left:0,top:window.scrollY,behavior:'instant'});
-  const app=document.getElementById('app');
-  if(app){app.style.setProperty('max-width','100%','important');app.style.setProperty('min-width','0','important')}
-  const header=document.querySelector('.top');
-  if(header){header.style.setProperty('width','100%','important');header.style.setProperty('max-width','100%','important')}
+  if(scroller&&scroller.scrollLeft!==0)scroller.scrollLeft=0;
+  if(window.scrollX!==0)window.scrollTo(0,window.scrollY);
+  const width=Math.max(1,root.clientWidth||window.innerWidth||1);
+  const header=document.querySelector('.top'),app=document.getElementById('app');
+  if(header){header.style.setProperty('width','100%','important');header.style.setProperty('max-width','100%','important');header.style.setProperty('left','0','important')}
+  if(app){app.style.setProperty('width','100%','important');app.style.setProperty('max-width','100%','important');app.style.setProperty('min-width','0','important')}
+  root.dataset.stViewport=String(width);
  }
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
  repairSkilltreeViewport();
  window.addEventListener('load',repairSkilltreeViewport,{once:true});
  window.addEventListener('pageshow',repairSkilltreeViewport);
  window.addEventListener('resize',repairSkilltreeViewport,{passive:true});
  window.addEventListener('orientationchange',()=>setTimeout(repairSkilltreeViewport,50),{passive:true});
+ let passes=0;
+ const timer=setInterval(()=>{repairSkilltreeViewport();if(++passes>=20)clearInterval(timer)},100);
+ requestAnimationFrame(()=>requestAnimationFrame(repairSkilltreeViewport));
 })();
 </script></body></html>
