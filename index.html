@@ -1687,6 +1687,65 @@ main#app.wrap{width:97vw!important;max-width:none!important;margin:clamp(20px,2.
 #musicDock .music-mini-mark,#musicDock .music-info,#musicDock .music-title,#musicDock .music-collapse,#musicDock #musicTrack{display:none!important}
 #musicDock .music-action{box-shadow:none!important}
 @media(max-width:760px){#musicDock#musicDock{right:10px!important;bottom:88px!important;width:min(300px,calc(100vw - 20px))!important;padding:10px 12px!important}#musicDock .music-dock-head{grid-template-columns:43px minmax(0,1fr) 30px!important;gap:9px!important}#musicDock .music-play{width:41px!important;height:41px!important;min-width:41px!important;min-height:41px!important}}
+
+/* Definitive music dock layout: fixed absolute anchors prevent global button rules from reflowing controls */
+html body #musicDock .music-dock-head{
+ position:relative!important;display:block!important;width:100%!important;height:48px!important;min-height:48px!important;
+ padding:0!important;margin:0!important;overflow:visible!important;
+}
+html body #musicDock .music-play{
+ position:absolute!important;left:0!important;right:auto!important;top:1px!important;bottom:auto!important;
+ display:grid!important;place-items:center!important;float:none!important;
+ width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;
+ min-height:44px!important;max-height:44px!important;flex:none!important;
+ margin:0!important;padding:0!important;transform:none!important;
+ border:0!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#b4f6c8 0%,#55d88a 55%,#27a961 100%)!important;
+ color:#07391f!important;font:900 19px/1 system-ui,sans-serif!important;
+ box-shadow:0 4px 0 #187c43,0 8px 18px #06190e45,inset 0 1px 0 #ffffffc9!important;
+}
+html body #musicDock .music-status-toggle{
+ position:absolute!important;left:57px!important;right:42px!important;top:1px!important;bottom:1px!important;
+ width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+ gap:5px!important;margin:0!important;padding:0 2px!important;overflow:hidden!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ color:var(--ink)!important;text-align:left!important;white-space:normal!important;
+}
+html body #musicDock .music-status-main{
+ display:block!important;width:100%!important;max-width:100%!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ font:1000 12px/1.1 system-ui,sans-serif!important;letter-spacing:.9px!important;color:var(--ink)!important;
+}
+html body #musicDock .music-status-hint{
+ display:block!important;width:100%!important;
+ font:800 8px/1 system-ui,sans-serif!important;letter-spacing:1.1px!important;
+ color:var(--muted)!important;white-space:nowrap!important;
+}
+html body #musicDock .music-close{
+ position:absolute!important;right:0!important;left:auto!important;top:0!important;bottom:auto!important;
+ display:grid!important;place-items:center!important;float:none!important;
+ width:29px!important;height:29px!important;min-width:29px!important;max-width:29px!important;
+ min-height:29px!important;max-height:29px!important;flex:none!important;
+ margin:0!important;padding:0!important;transform:none!important;
+ border:1px solid #df777755!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#713b3d55,#40272c55)!important;
+ color:#f1a0a0!important;font:700 19px/1 system-ui,sans-serif!important;
+ box-shadow:inset 0 1px 0 #ffffff18!important;
+}
+html body #musicDock .music-close:hover{background:#a92c3755!important;color:#ffb1b1!important;border-color:#ef8888!important}
+html body #musicDock .music-details{position:relative!important;display:block!important;margin-top:9px!important;padding-top:10px!important;border-top:1px solid var(--line)!important}
+html body #musicDock.collapsed .music-details{display:none!important}
+html body #musicDock .music-meta{display:flex!important;align-items:center!important;justify-content:space-between!important}
+html body #musicDock .music-time{font:800 10px/1.2 system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;color:var(--muted)!important}
+html body #musicDock .music-live{font:900 8px/1 system-ui,sans-serif!important;letter-spacing:1px!important;color:var(--deep)!important}
+html body #musicDock .music-seek{display:block!important;width:100%!important;height:15px!important;margin:5px 0 8px!important;accent-color:#50d58a!important}
+html body #musicDock .music-controls{display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important}
+html body #musicDock .music-controls button{display:grid!important;place-items:center!important;width:38px!important;height:32px!important;min-width:38px!important;min-height:32px!important;margin:0!important;padding:0!important;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--soft)!important;color:var(--ink)!important;font:900 15px/1 system-ui,sans-serif!important;box-shadow:0 2px 0 color-mix(in srgb,var(--line) 80%,transparent)!important}
+html body #musicDock .music-controls button:hover{transform:translateY(-1px)!important;border-color:#50c985!important;color:#50c985!important}
+html body #musicDock .music-info,html body #musicDock .music-title,html body #musicDock .music-collapse,html body #musicDock #musicTrack{display:none!important}
+html body #musicDock{width:286px!important;box-sizing:border-box!important;padding:12px 13px 11px!important;border-radius:19px!important;background:linear-gradient(145deg,#1d3328f5,#14261ff7)!important;border:1px solid #ffffff20!important;box-shadow:0 18px 45px #0007,0 1px 0 #ffffff18 inset,0 5px 0 #0b1912!important;backdrop-filter:blur(18px)!important}
+@media(max-width:760px){html body #musicDock{right:10px!important;bottom:88px!important;width:min(286px,calc(100vw - 20px))!important}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
 <main class="wrap" id="app"></main>
