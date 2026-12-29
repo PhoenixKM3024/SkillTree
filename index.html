@@ -2264,7 +2264,7 @@ html::-webkit-scrollbar-corner,body::-webkit-scrollbar-corner{display:none!impor
  </div>
 </aside>
 <button id="musicLauncher" type="button" hidden onclick="openMusicDock()" aria-label="Open music player"
- style="position:fixed!important;right:18px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important;display:flex!important;align-items:center!important;gap:8px!important;padding:9px 13px!important;border:1px solid #ffffff25!important;border-radius:15px!important;background:linear-gradient(145deg,#1c3829,#102219)!important;color:#eaffef!important;box-shadow:0 5px 0 #09170f,0 15px 32px #0006!important;cursor:pointer!important">
+ style="position:fixed!important;right:18px!important;left:auto!important;bottom:18px!important;top:auto!important;z-index:1000!important;display:none!important;align-items:center!important;gap:8px!important;padding:9px 13px!important;border:1px solid #ffffff25!important;border-radius:15px!important;background:linear-gradient(145deg,#1c3829,#102219)!important;color:#eaffef!important;box-shadow:0 5px 0 #09170f,0 15px 32px #0006!important;cursor:pointer!important">
  <span style="font-size:20px!important;color:#8fe9aa!important">♫</span><b style="font-size:11px!important">Music</b><i id="musicLauncherState" style="font-size:9px!important;font-style:normal!important;color:#a9c2b0!important">Ready</i>
 </button>
 <button class="music-launcher" id="musicLauncher" type="button" hidden onclick="openMusicDock()" aria-label="Open music player"><span>♫</span><b>Music</b><i id="musicLauncherState">Ready</i></button>
@@ -4114,11 +4114,15 @@ function toggleMusicDock(){
 }
 function closeMusicDock(){
  const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
- dock.hidden=true;launcher.hidden=false;positionFloatingControls();
+ dock.hidden=true;dock.style.setProperty('display','none','important');
+ launcher.hidden=false;launcher.style.setProperty('display','flex','important');
+ positionFloatingControls();
 }
 function openMusicDock(){
  const dock=$('#musicDock'),launcher=$('#musicLauncher');if(!dock||!launcher)return;
- dock.hidden=false;launcher.hidden=true;positionFloatingControls();
+ dock.hidden=false;dock.style.setProperty('display','block','important');
+ launcher.hidden=true;launcher.style.setProperty('display','none','important');
+ positionFloatingControls();
 }
 function updateMusicDock(){
  const time=$('#musicTime'),seek=$('#musicSeek'),dock=$('#musicDock'),play=$('#musicPlay'),statusMain=$('#musicStatusMain'),status=$('#musicStatus'),hint=$('#musicStatusHint');
