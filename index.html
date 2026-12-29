@@ -2072,6 +2072,17 @@ main#app.wrap,.wrap{
  #musicDock .music-close{width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;min-height:27px!important;max-height:27px!important}
  #musicDock .music-status-main{font-size:10px!important}
 }
+
+/* Bottom nav is a sibling of #app, so constrain it independently. */
+nav.bottom,.bottom{
+ position:fixed!important;left:50%!important;right:auto!important;
+ width:min(700px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;
+ min-width:0!important;box-sizing:border-box!important;
+ transform:translateX(-50%)!important;
+}
+@media(max-width:760px){
+ nav.bottom,.bottom{left:50%!important;right:auto!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;bottom:8px!important}
+}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 </head><body>
 <header class="top"><div class="brand"><div class="mark">S</div>Skilltree</div><div class="stats"><div class="pill">🔥 <b id="streak">0</b></div><div class="pill">💎 <b id="gems">0</b></div><div class="pill">⚡ <b id="xp">0</b></div><button class="iconbtn" id="theme" aria-label="Toggle theme">☾</button></div></header>
